@@ -1,0 +1,154 @@
+import SwiftUI
+import SwiftData
+import DayliCore
+import DayliDesignSystem
+
+struct NotebooksView: View {
+    private static let notDeleted: Predicate<Notebook> = #Predicate { $0.deletedAt == nil }
+    private static let newestFirst: [SortDescriptor<Notebook>] = [
+        SortDescriptor(\.year, order: .reverse),
+        SortDescriptor(\.order),
+    ]
+
+    @Query(filter: notDeleted, sort: newestFirst)
+    private var notebooks: [Notebook]
+
+    @State private var isCreating = false
+
+    private let columns = [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 20)]
+
+    var body: some View {
+        Group {
+            if notebooks.isEmpty {
+                emptyState
+            } else {
+                ScrollView {
+                    LazyVGrid(columns: columns, spacing: 24) {
+                        ForEach(notebooks) { notebook in
+                            NavigationLink(value: Route.notebook(notebook)) {
+                                NotebookCover(notebook: notebook)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(24)
+                }
+            }
+        }
+        .dayliBackground()
+        .navigationTitle("Notebooks")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    isCreating = true
+                } label: {
+                    Label("New notebook", systemImage: "plus")
+                }
+            }
+        }
+        .sheet(isPresented: $isCreating) {
+            NewNotebookSheet()
+        }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 16) {
+            PageTitle("Your first notebook", size: 34)
+            Text("A notebook holds a year of pages: moods, thoughts, trackers and more.")
+                .font(DayliFont.body())
+                .foregroundStyle(DayliColor.mutedInk)
+                .multilineTextAlignment(.center)
+            Button("New notebook") { isCreating = true }
+                .buttonStyle(.dayliPrimary)
+        }
+        .padding(32)
+        .frame(maxWidth: 420)
+    }
+}
+
+struct NotebookCover: View {
+    let notebook: Notebook
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color(hex: notebook.accentHex))
+                .overlay(alignment: .bottomLeading) {
+                    Text(String(notebook.year))
+                        .font(DayliFont.title(34))
+                        .foregroundStyle(DayliColor.ink)
+                        .padding(16)
+                }
+                .aspectRatio(0.75, contentMode: .fit)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(DayliColor.ink, lineWidth: 1.5)
+                )
+            Text(notebook.title)
+                .font(DayliFont.body(17, weight: .bold))
+                .foregroundStyle(DayliColor.ink)
+                .lineLimit(1)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(notebook.title), \(notebook.year)")
+    }
+}
+
+struct NewNotebookSheet: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var title = ""
+    @State private var year = Calendar.current.component(.year, from: .now)
+    @State private var accentHex = NewNotebookSheet.accents[0]
+
+    static let accents = ["#F58A3C", "#1B6B61", "#5FB8A8", "#F5B83C", "#A8325E", "#6A4C9C"]
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Name") {
+                    TextField("e.g. My 2027", text: $title)
+                        .font(DayliFont.body())
+                }
+                Section("Year") {
+                    Stepper(String(year), value: $year, in: 2000...2100)
+                        .font(DayliFont.body())
+                }
+                Section("Cover color") {
+                    HStack(spacing: 12) {
+                        ForEach(Self.accents, id: \.self) { hex in
+                            Button {
+                                accentHex = hex
+                            } label: {
+                                Swatch(hex: hex, size: 40, isSelected: hex == accentHex)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(hex)
+                            .accessibilityAddTraits(hex == accentHex ? .isSelected : [])
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .dayliBackground()
+            .navigationTitle("New notebook")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Create", action: create)
+                }
+            }
+        }
+    }
+
+    private func create() {
+        let name = title.trimmingCharacters(in: .whitespaces)
+        DefaultContent.makeNotebook(title: name.isEmpty ? String(year) : name, year: year, accentHex: accentHex, in: context)
+        try? context.save()
+        dismiss()
+    }
+}

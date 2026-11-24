@@ -1,0 +1,82 @@
+import SwiftUI
+
+/// Brand colors from the "Fonts and colors" sheet in the design artifact.
+/// Pair text and backgrounds only as the sheet lists. No gradients, no emoji,
+/// orange as a fill only, danger always with a text label.
+public enum DayliColor {
+    // Core
+    /// Page background. Ink on it: 11.0:1.
+    public static let background = Color(hex: "#F9F4EA")
+    /// Cards and journal pages.
+    public static let paper = Color(hex: "#FFFCF4")
+    /// Body text, icons, outlines.
+    public static let ink = Color(hex: "#1F3A40")
+    /// Primary buttons, links, done states. White on it: 6.3:1.
+    public static let teal = Color(hex: "#1B6B61")
+    /// Fills, highlights, selected tool. Never text.
+    public static let orange = Color(hex: "#F58A3C")
+    /// Orange text and accents on paper.
+    public static let burntOrange = Color(hex: "#B4501A")
+    /// Captions and secondary text.
+    public static let mutedInk = Color(hex: "#546A6F")
+    /// Dividers and card edges.
+    public static let sand = Color(hex: "#E6DAC6")
+    /// Dashed and input outlines only.
+    public static let border = Color(hex: "#8A7F69")
+    /// Delete and warnings, always with a label.
+    public static let danger = Color(hex: "#A83A2A")
+
+    // Tints
+    public static let mintTint = Color(hex: "#DCEFEA")   // selected and info panels
+    public static let skyTint = Color(hex: "#D6E6F5")    // Best of pages
+    public static let butter = Color(hex: "#FBE7B5")     // Gratitude pages
+    public static let creamLight = Color(hex: "#FDF9EF") // text on ink toolbars
+
+    /// Week page day tabs, Monday first. Ink text sits on all of them.
+    public static let weekdays: [Color] = [
+        "#F2B8C6", "#F4A58A", "#F6C56F", "#D7E27A", "#8CCBF0", "#9DB4F0", "#BBA6EE",
+    ].map { Color(hex: $0) }
+
+    /// Writing and drawing inks offered in the color strip.
+    public static let inks: [(name: String, hex: String)] = [
+        ("Ink", "#1F3A40"),
+        ("Orange ink", "#B4501A"),
+        ("Teal ink", "#1B6B61"),
+        ("Purple ink", "#6A4C9C"),
+        ("Berry ink", "#A8325E"),
+        ("Drawing orange", "#E8741F"),
+    ]
+
+    /// Ink or white, whichever reads better on `hex` (used for day numbers on
+    /// mood colors).
+    public static func readableText(on hex: String) -> Color {
+        relativeLuminance(hex) > 0.18 ? ink : .white
+    }
+
+    static func relativeLuminance(_ hex: String) -> Double {
+        let (r, g, b) = rgb(hex)
+        func channel(_ c: Double) -> Double {
+            c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+    }
+
+    static func rgb(_ hex: String) -> (Double, Double, Double) {
+        var string = hex.trimmingCharacters(in: .whitespacesAndNewlines)
+        if string.hasPrefix("#") { string.removeFirst() }
+        guard string.count == 6, let value = UInt32(string, radix: 16) else { return (0, 0, 0) }
+        return (
+            Double((value >> 16) & 0xFF) / 255,
+            Double((value >> 8) & 0xFF) / 255,
+            Double(value & 0xFF) / 255
+        )
+    }
+}
+
+public extension Color {
+    /// "#RRGGBB". Invalid strings give black.
+    init(hex: String) {
+        let (r, g, b) = DayliColor.rgb(hex)
+        self.init(.sRGB, red: r, green: g, blue: b, opacity: 1)
+    }
+}
