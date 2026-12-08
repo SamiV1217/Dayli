@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Brand colors from the "Fonts and colors" sheet in the design artifact.
 /// Pair text and backgrounds only as the sheet lists. No gradients, no emoji,
@@ -78,5 +79,21 @@ public extension Color {
     init(hex: String) {
         let (r, g, b) = DayliColor.rgb(hex)
         self.init(.sRGB, red: r, green: g, blue: b, opacity: 1)
+    }
+
+    /// "#RRGGBB" in sRGB, ignoring opacity. Used to store colors the person
+    /// picks with the system `ColorPicker`. Wide-gamut picks are clamped.
+    var hexString: String {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        let srgb = UIColor(self).cgColor.converted(
+            to: CGColorSpace(name: CGColorSpace.sRGB)!, intent: .defaultIntent, options: nil
+        )
+        if let c = srgb?.components, c.count >= 3 {
+            (r, g, b) = (c[0], c[1], c[2])
+        } else {
+            UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a)
+        }
+        func byte(_ v: CGFloat) -> Int { Int((min(max(v, 0), 1) * 255).rounded()) }
+        return String(format: "#%02X%02X%02X", byte(r), byte(g), byte(b))
     }
 }
