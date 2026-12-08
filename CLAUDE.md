@@ -179,5 +179,5 @@ versions SignInPad / SignInNoICloudPad.
 
 ```sh
 xcodegen generate && open Dayli.xcodeproj
-cd Packages/DayliKit && xcodebuild test -scheme DayliKit-Package -destination 'platform=iOS Simulator,name=iPhone 16'
+cd Packages/DayliKit && xcodebuild test -scheme DayliKit -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
