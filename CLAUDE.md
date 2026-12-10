@@ -177,5 +177,9 @@ versions SignInPad / SignInNoICloudPad.
 
 ```sh
 xcodegen generate && open Dayli.xcodeproj
-cd Packages/DayliKit && xcodebuild test -scheme DayliKit-Package -destination 'platform=iOS Simulator,name=iPhone 16'
+cd Packages/DayliKit && xcodebuild test -scheme DayliKit -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
+
+CI: `.github/workflows/tests.yml` runs the DayliKit tests on every pull request
+and push to `main` (GitHub-hosted `macos-26` runner, whichever iPhone simulator
+the image has).
