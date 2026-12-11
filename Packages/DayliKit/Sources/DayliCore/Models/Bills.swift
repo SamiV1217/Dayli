@@ -44,7 +44,12 @@ public enum BillRecurrence: Codable, Hashable, Sendable {
         return nil
     }
 
-    public var summary: String {
+    /// A short description such as "Every month" or "Apr, Oct".
+    public var summary: String { summary(locale: .current) }
+
+    /// Month names follow `locale`. A bare `Calendar(identifier:)` has no
+    /// locale and falls back to "M04"-style symbols, so always set one.
+    public func summary(locale: Locale) -> String {
         switch self {
         case .oneTime: return "One time"
         case .monthly: return "Every month"
@@ -52,7 +57,9 @@ public enum BillRecurrence: Codable, Hashable, Sendable {
         case .everyNMonths(12): return "Every year"
         case .everyNMonths(let n): return "Every \(n) months"
         case .specificMonths(let months):
-            let symbols = Calendar(identifier: .gregorian).shortMonthSymbols
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.locale = locale
+            let symbols = calendar.shortMonthSymbols
             return months.sorted().compactMap { (1...12).contains($0) ? symbols[$0 - 1] : nil }.joined(separator: ", ")
         }
     }

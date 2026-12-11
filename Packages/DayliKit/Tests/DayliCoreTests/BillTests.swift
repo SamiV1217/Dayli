@@ -30,7 +30,8 @@ final class BillRecurrenceTests: XCTestCase {
         let tax = BillRecurrence.specificMonths([4, 10])
         XCTAssertTrue(tax.isDue(in: m(2026, 10), startingFrom: m(2026, 1)))
         XCTAssertFalse(tax.isDue(in: m(2026, 9), startingFrom: m(2026, 1)))
-        XCTAssertEqual(tax.summary, "Apr, Oct")
+        XCTAssertEqual(tax.summary(locale: Locale(identifier: "en_US")), "Apr, Oct")
+        XCTAssertNotEqual(tax.summary, "M04, M10", "month names must come from a locale, not the root fallback")
     }
 
     func testRecurrenceRoundTripsThroughJSON() throws {
