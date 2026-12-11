@@ -342,7 +342,11 @@ struct MonthChips: View {
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 4)
 
     var body: some View {
-        let calendar = Calendar(identifier: .gregorian)
+        let calendar = {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.locale = .current
+            return calendar
+        }()
         LazyVGrid(columns: columns, spacing: 8) {
             ForEach(1...12, id: \.self) { month in
                 let selected = selection.contains(month)

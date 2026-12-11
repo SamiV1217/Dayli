@@ -20,7 +20,7 @@ struct MonthView: View {
         List {
             ForEach(pages) { page in
                 NavigationLink(value: Route.page(page)) {
-                    Text(page.kind?.title ?? "Unsupported page")
+                    Text(title(for: page))
                         .font(DayliFont.body(17, weight: .semibold))
                         .foregroundStyle(DayliColor.ink)
                 }
@@ -40,13 +40,20 @@ struct MonthView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    if !addableWeeks.isEmpty {
+                        Menu("Week") {
+                            ForEach(addableWeeks, id: \.self) { start in
+                                Button(weekTitle(start)) { addWeek(start) }
+                            }
+                        }
+                    }
                     ForEach(addablePages, id: \.self) { kind in
                         Button(kind.title) { add(kind) }
                     }
                 } label: {
                     Label("Add page", systemImage: "plus")
                 }
-                .disabled(addablePages.isEmpty)
+                .disabled(addablePages.isEmpty && addableWeeks.isEmpty)
             }
         }
         .onAppear {
@@ -55,10 +62,34 @@ struct MonthView: View {
         }
     }
 
-    private func add(_ kind: PageKind) {
+    /// A month can hold one Week page per week; these weeks have none yet.
+    private var addableWeeks: [DayKey] {
+        let present = Set(pages.compactMap(\.weekStart))
+        return month.weekStarts().filter { !present.contains($0) }
+    }
+
+    private func title(for page: Page) -> String {
+        if let start = page.weekStart { return weekTitle(start) }
+        return page.kind?.title ?? "Unsupported page"
+    }
+
+    private func weekTitle(_ start: DayKey) -> String {
+        "Week of " + start.date().formatted(.dateTime.month(.wide).day())
+    }
+
+    @discardableResult
+    private func add(_ kind: PageKind) -> Page {
         let nextOrder = (pages.map(\.order).max() ?? -1) + 1
-        context.insert(Page(kind: kind, month: month, order: nextOrder, notebook: notebook))
+        let page = Page(kind: kind, month: month, order: nextOrder, notebook: notebook)
+        context.insert(page)
         notebook.touch()
+        try? context.save()
+        return page
+    }
+
+    private func addWeek(_ start: DayKey) {
+        let page = add(.week)
+        try? page.setPayload(WeekPageSettings(weekStart: start))
         try? context.save()
     }
 

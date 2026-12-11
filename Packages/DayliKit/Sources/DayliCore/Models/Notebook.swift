@@ -78,6 +78,14 @@ extension DayliSchemaV1 {
                 .max { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }
         }
 
+        /// The note written or drawn on a day of a Week page, if any. One per
+        /// day, like moods; `DuplicateResolver` keeps the latest.
+        public func dayNote(for day: DayKey) -> JournalEntry? {
+            (journalEntries ?? [])
+                .filter { $0.deletedAt == nil && $0.kind == .note && $0.dayRaw == day.rawValue }
+                .max { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }
+        }
+
         /// This notebook's live mood palette, in display order.
         public var activeMoods: [Mood] {
             (moods ?? []).filter { $0.deletedAt == nil }.sorted { $0.order < $1.order }

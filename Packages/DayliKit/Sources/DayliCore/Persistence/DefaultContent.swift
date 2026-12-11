@@ -35,11 +35,16 @@ public enum DefaultContent {
     /// Creates the standard pages for a month if it has none yet.
     @MainActor
     @discardableResult
-    public static func addDefaultPages(for month: MonthKey, to notebook: Notebook, in context: ModelContext) -> [Page] {
+    public static func addDefaultPages(for month: MonthKey, to notebook: Notebook, in context: ModelContext, today: DayKey = .today()) -> [Page] {
         let current = notebook.pages(for: month)
         guard current.isEmpty else { return current }
         let pages = PageKind.defaultMonthPages.enumerated().map { index, kind in
-            Page(kind: kind, month: month, order: index, notebook: notebook)
+            let page = Page(kind: kind, month: month, order: index, notebook: notebook)
+            if kind == .week {
+                // Opens on this week, or the month's first week.
+                try? page.setPayload(WeekPageSettings(weekStart: month.initialWeekStart(today: today)))
+            }
+            return page
         }
         for page in pages { context.insert(page) }
         notebook.touch()

@@ -35,9 +35,16 @@ struct NotebooksView: View {
                 }
             }
         }
+        // Fill the whole screen so the background isn't just as tall as the content.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .dayliBackground()
         .navigationTitle("Notebooks")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            // Left-aligned title on the same row as the + button.
+            ToolbarItem(placement: .topBarLeading) {
+                PageTitle("Notebooks", size: 30)
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     isCreating = true

@@ -168,9 +168,15 @@ versions SignInPad / SignInNoICloudPad.
 - [x] Finances page (view/edit draft), New/Edit bill with repeats and next
   due, "Apply this change to…" scope prompt, Stop bill.
 - [x] Welcome flow with iCloud on/off.
-- [x] Thoughts page: Caveat text in five inks, stored as RTF on one
+- [x] Thoughts page: Caveat text in InkJoy-style pen colors, stored as RTF on one
   `JournalEntry` per month (`Notebook.thoughtsEntry(for:)`), view/edit draft.
-- [ ] Remaining pages (cover, week, workouts, schedule, trackers,
+- [x] Week page: one chosen week per page (`WeekPageSettings.weekStart` in
+  the payload; a month can hold several Week pages, deduplicated per week),
+  iOS calendar events with ticks saved in the payload, and a per-day note to
+  write or draw (`JournalEntry` kind `.note`, `Notebook.dayNote(for:)`).
+  Notes have no `thumbnailID` field, so the thumbnail ID is derived from the
+  drawing ID (`AssetIDs.thumbnailID(forDrawing:)`).
+- [ ] Remaining pages (cover, workouts, schedule, trackers,
   cycle, goals, vacation, gratitude, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.
