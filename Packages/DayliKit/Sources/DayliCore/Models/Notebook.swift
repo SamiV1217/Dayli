@@ -69,6 +69,15 @@ extension DayliSchemaV1 {
             touch()
         }
 
+        /// The month's Thoughts writing, if any. Keyed by month rather than
+        /// page id, so it survives `DuplicateResolver` keeping the other
+        /// device's copy of the page.
+        public func thoughtsEntry(for month: MonthKey) -> JournalEntry? {
+            (journalEntries ?? [])
+                .filter { $0.deletedAt == nil && $0.kind == .thoughts && $0.monthRaw == month.rawValue }
+                .max { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }
+        }
+
         /// This notebook's live mood palette, in display order.
         public var activeMoods: [Mood] {
             (moods ?? []).filter { $0.deletedAt == nil }.sorted { $0.order < $1.order }

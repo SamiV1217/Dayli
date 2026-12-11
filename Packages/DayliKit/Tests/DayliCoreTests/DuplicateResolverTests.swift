@@ -62,6 +62,27 @@ final class DuplicateResolverTests: XCTestCase {
         XCTAssertFalse(b.isTombstoned)
     }
 
+    func testSameMonthThoughtsKeepTheLatestEdit() throws {
+        let notebook = DefaultContent.makeNotebook(title: "2026", year: 2026, in: context)
+        let month = MonthKey(year: 2026, month: 11)!
+        let older = JournalEntry(kind: .thoughts, month: month, notebook: notebook)
+        older.plainText = "From the iPad"
+        older.updatedAt = Date(timeIntervalSince1970: 1_000)
+        let newer = JournalEntry(kind: .thoughts, month: month, notebook: notebook)
+        newer.plainText = "From the iPhone"
+        newer.updatedAt = Date(timeIntervalSince1970: 2_000)
+        // Another month and another kind are left alone.
+        let december = JournalEntry(kind: .thoughts, month: MonthKey(year: 2026, month: 12)!, notebook: notebook)
+        let gratitude = JournalEntry(kind: .gratitude, month: month, notebook: notebook)
+        [older, newer, december, gratitude].forEach(context.insert)
+
+        XCTAssertEqual(notebook.thoughtsEntry(for: month)?.id, newer.id)
+        XCTAssertEqual(DuplicateResolver.resolve(in: context), 1)
+        XCTAssertTrue(older.isTombstoned)
+        XCTAssertFalse(newer.isTombstoned || december.isTombstoned || gratitude.isTombstoned)
+        XCTAssertEqual(notebook.thoughtsEntry(for: month)?.id, newer.id)
+    }
+
     func testDifferentDaysAndKindsAreNotDuplicates() throws {
         let notebook = DefaultContent.makeNotebook(title: "2026", year: 2026, in: context)
         DefaultContent.addDefaultPages(for: MonthKey(year: 2026, month: 1)!, to: notebook, in: context)

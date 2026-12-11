@@ -104,6 +104,15 @@ struct NewNotebookSheet: View {
 
     static let accents = ["#F58A3C", "#1B6B61", "#5FB8A8", "#F5B83C", "#A8325E", "#6A4C9C"]
 
+    /// The system color picker. Picking a color makes it the cover color;
+    /// the preset swatches then show no selection.
+    private var customColor: Binding<Color> {
+        Binding(
+            get: { Color(hex: accentHex) },
+            set: { accentHex = $0.hexString }
+        )
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -128,6 +137,8 @@ struct NewNotebookSheet: View {
                             .accessibilityAddTraits(hex == accentHex ? .isSelected : [])
                         }
                     }
+                    ColorPicker("Custom color", selection: customColor, supportsOpacity: false)
+                        .font(DayliFont.body())
                 }
             }
             .scrollContentBackground(.hidden)
