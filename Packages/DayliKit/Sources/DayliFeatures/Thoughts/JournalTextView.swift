@@ -42,9 +42,15 @@ struct JournalTextView: UIViewRepresentable {
         let coordinator = context.coordinator
         coordinator.parent = self
         if view.isEditable != isEditable {
-            view.isEditable = isEditable
-            view.isSelectable = isEditable
-            if isEditable { view.becomeFirstResponder() } else { view.resignFirstResponder() }
+            // Changing focus during a SwiftUI update loops forever (dismissing
+            // the keyboard asks SwiftUI to update again), so do it afterwards.
+            DispatchQueue.main.async { [weak view] in
+                let editable = coordinator.parent.isEditable
+                guard let view, view.isEditable != editable else { return }
+                view.isEditable = editable
+                view.isSelectable = editable
+                if editable { view.becomeFirstResponder() } else { view.resignFirstResponder() }
+            }
         }
         // Replace the text only when it changed from outside (a discard or a
         // sync), never while echoing the person's own typing back.
@@ -73,6 +79,13 @@ struct JournalTextView: UIViewRepresentable {
             parent.text = view.attributedText
             isTyping = false
             updatePlaceholder(in: view)
+        }
+
+        /// Moving the cursor makes UIKit take the typing color from the text
+        /// before it. The pen picked in the strip should win.
+        func textViewDidChangeSelection(_ view: UITextView) {
+            guard parent.isEditable, view.selectedRange.length == 0 else { return }
+            view.typingAttributes = JournalRichText.attributes(inkHex: parent.inkHex)
         }
 
         /// Colors the selection, if any, and sets the ink for new typing.
@@ -111,15 +124,15 @@ struct JournalTextView: UIViewRepresentable {
 
 /// Converts journal text to and from the RTF stored on `JournalEntry`.
 enum JournalRichText {
-    /// Caveat Medium at 25pt (the Thoughts design), scaled with Dynamic Type.
+    /// Caveat Medium at 24pt (a little under the design's 25), scaled with Dynamic Type.
     static var font: UIFont {
-        let base = UIFont(name: "Caveat-Medium", size: 25) ?? .systemFont(ofSize: 25)
+        let base = UIFont(name: "Caveat-Medium", size: 24) ?? .systemFont(ofSize: 24)
         return UIFontMetrics(forTextStyle: .body).scaledFont(for: base)
     }
 
     static func attributes(inkHex: String) -> [NSAttributedString.Key: Any] {
         let paragraph = NSMutableParagraphStyle()
-        paragraph.paragraphSpacing = 14
+        paragraph.paragraphSpacing = 4
         return [
             .font: font,
             .foregroundColor: UIColor(hex: inkHex),

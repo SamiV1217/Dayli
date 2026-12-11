@@ -38,14 +38,20 @@ public enum DayliColor {
         "#F2B8C6", "#F4A58A", "#F6C56F", "#D7E27A", "#8CCBF0", "#9DB4F0", "#BBA6EE",
     ].map { Color(hex: $0) }
 
-    /// Writing and drawing inks offered in the color strip.
+    /// Writing inks, matched by eye to Paper Mate InkJoy gel pens. All read at
+    /// 3:1 or better on paper. Black (the default) and brown, then rainbow order.
     public static let inks: [(name: String, hex: String)] = [
-        ("Ink", "#1F3A40"),
-        ("Orange ink", "#B4501A"),
-        ("Teal ink", "#1B6B61"),
-        ("Purple ink", "#6A4C9C"),
-        ("Berry ink", "#A8325E"),
-        ("Drawing orange", "#E8741F"),
+        ("Black", "#1C1C1E"),
+        ("Brown", "#7A4A12"),
+        ("Red", "#B3141C"),
+        ("Pink", "#E0409F"),
+        ("Orange", "#CC7000"),
+        ("Light green", "#759A00"),
+        ("Green", "#1D6B2A"),
+        ("Teal", "#009688"),
+        ("Light blue", "#1E90D6"),
+        ("Blue", "#1D338F"),
+        ("Purple", "#6B3FA0"),
     ]
 
     /// Ink or white, whichever reads better on `hex` (used for day numbers on
