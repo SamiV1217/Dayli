@@ -181,5 +181,5 @@ cd Packages/DayliKit && xcodebuild test -scheme DayliKit -destination 'platform=
 ```
 
 CI: `.github/workflows/tests.yml` runs the DayliKit tests on every pull request
-and push to `main` (GitHub-hosted `macos-26` runner, whichever iPhone simulator
+and push to `main` (GitHub-hosted `macos-15` runner, whichever iPhone simulator
 the image has).
