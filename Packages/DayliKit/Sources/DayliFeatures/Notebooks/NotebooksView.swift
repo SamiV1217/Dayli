@@ -42,8 +42,11 @@ struct NotebooksView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // Left-aligned title on the same row as the + button.
-            ToolbarItem(placement: .topBarLeading) {
-                PageTitle("Notebooks", size: 30)
+            titleItem
+            // Blanks the centered system title, which would repeat it. The
+            // navigation title stays for the back button.
+            ToolbarItem(placement: .principal) {
+                Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
             }
             ToolbarItem(placement: .primaryAction) {
                 Button {
@@ -56,6 +59,25 @@ struct NotebooksView: View {
         .sheet(isPresented: $isCreating) {
             NewNotebookSheet()
         }
+    }
+
+    /// Since iOS 26 a toolbar item sits in a round glass button, which cuts a
+    /// title down to "N...". Keep its full width and drop the glass.
+    @ToolbarContentBuilder
+    private var titleItem: some ToolbarContent {
+        let item = ToolbarItem(placement: .topBarLeading) {
+            PageTitle("Notebooks", size: 30).fixedSize().padding(.leading, 12)
+        }
+        // CI's older Xcode doesn't know this modifier, even inside #available.
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            item.sharedBackgroundVisibility(.hidden)
+        } else {
+            item
+        }
+        #else
+        item
+        #endif
     }
 
     private var emptyState: some View {
