@@ -11,6 +11,10 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
+# Run JavaScript actions (checkout, upload-artifact) on Node 24.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 jobs:
   daylikit:
     name: DayliKit tests
