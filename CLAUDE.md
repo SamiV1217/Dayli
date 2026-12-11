@@ -168,7 +168,9 @@ versions SignInPad / SignInNoICloudPad.
 - [x] Finances page (view/edit draft), New/Edit bill with repeats and next
   due, "Apply this change to…" scope prompt, Stop bill.
 - [x] Welcome flow with iCloud on/off.
-- [ ] Remaining pages (cover, thoughts, week, workouts, schedule, trackers,
+- [x] Thoughts page: Caveat text in five inks, stored as RTF on one
+  `JournalEntry` per month (`Notebook.thoughtsEntry(for:)`), view/edit draft.
+- [ ] Remaining pages (cover, week, workouts, schedule, trackers,
   cycle, goals, vacation, gratitude, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.
@@ -177,5 +179,5 @@ versions SignInPad / SignInNoICloudPad.
 
 ```sh
 xcodegen generate && open Dayli.xcodeproj
-cd Packages/DayliKit && xcodebuild test -scheme DayliKit-Package -destination 'platform=iOS Simulator,name=iPhone 16'
+cd Packages/DayliKit && xcodebuild test -scheme DayliKit -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```

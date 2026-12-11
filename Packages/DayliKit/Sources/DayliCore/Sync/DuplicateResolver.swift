@@ -21,6 +21,7 @@ public enum DuplicateResolver {
             removed += resolvePages(in: notebook)
             removed += resolveMoodEntries(in: notebook)
             removed += resolveBillLines(in: notebook)
+            removed += resolveThoughts(in: notebook)
         }
         if removed > 0 { try? context.save() }
         return removed
@@ -54,6 +55,16 @@ public enum DuplicateResolver {
         return tombstoneDuplicates(Dictionary(grouping: live) { "\($0.monthRaw)|\($0.recurringBillID!.uuidString)" }) { a, b in
             if a.isEditedLocally != b.isEditedLocally { return a.isEditedLocally }
             return (a.createdAt, a.id.uuidString) < (b.createdAt, b.id.uuidString)
+        }
+    }
+
+    /// One Thoughts entry per month, matching the one Thoughts page per
+    /// month. Keeps the most recently edited one (last writer wins).
+    @MainActor
+    static func resolveThoughts(in notebook: Notebook) -> Int {
+        let live = (notebook.journalEntries ?? []).filter { $0.deletedAt == nil && $0.kind == .thoughts }
+        return tombstoneDuplicates(Dictionary(grouping: live, by: \.monthRaw)) { a, b in
+            (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
         }
     }
 
