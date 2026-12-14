@@ -224,20 +224,25 @@ private struct YearGrid: View {
     let colors: [Color]
     let onTap: (Tracker, DayKey) -> Void
 
-    /// Keeps the whole year compact on wide screens.
-    private static let maxCell: CGFloat = 25
+    /// Cells are twice as wide as tall on wide screens, and narrow to fit a
+    /// phone. The height stays small so the year stays compact.
+    private static let cellHeight: CGFloat = 25
+    private static let maxCellWidth: CGFloat = 50
 
     private let today = DayKey.today()
-    private var monthInitials: [String] { Calendar.current.veryShortStandaloneMonthSymbols }
+    private var monthNames: [String] { Calendar.current.shortStandaloneMonthSymbols }
 
     var body: some View {
         Grid(horizontalSpacing: 3, verticalSpacing: 3) {
             GridRow {
                 Color.clear.frame(width: 22, height: 1)
                 ForEach(1...12, id: \.self) { month in
-                    Text(monthInitials[month - 1])
+                    Text(monthNames[month - 1])
                         .font(DayliFont.caption(12))
                         .foregroundStyle(DayliColor.mutedInk)
+                        // Three letters can be tight on a phone.
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .accessibilityHidden(true)
                 }
             }
@@ -252,7 +257,7 @@ private struct YearGrid: View {
                         if let day = DayKey(year: year, month: month, day: dayNumber) {
                             cell(day)
                         } else {
-                            Color.clear.aspectRatio(1, contentMode: .fit).frame(maxWidth: Self.maxCell)
+                            Color.clear.frame(height: Self.cellHeight).frame(maxWidth: Self.maxCellWidth)
                         }
                     }
                 }
@@ -279,8 +284,8 @@ private struct YearGrid: View {
                             .foregroundStyle(level == 3 ? DayliColor.creamLight : DayliColor.ink)
                     }
                 }
-                .aspectRatio(1, contentMode: .fit)
-                .frame(maxWidth: Self.maxCell)
+                .frame(height: Self.cellHeight)
+                .frame(maxWidth: Self.maxCellWidth)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(day.date().formatted(.dateTime.month(.wide).day()))
