@@ -38,6 +38,10 @@ public enum DefaultContent {
     public static func addDefaultPages(for month: MonthKey, to notebook: Notebook, in context: ModelContext, today: DayKey = .today()) -> [Page] {
         let current = notebook.pages(for: month)
         guard current.isEmpty else { return current }
+        // A month whose pages were all switched off stays empty: only a
+        // month that never had pages gets the defaults.
+        let hadPages = (notebook.pages ?? []).contains { $0.monthRaw == month.rawValue }
+        guard !hadPages else { return current }
         let pages = PageKind.defaultMonthPages.enumerated().map { index, kind in
             let page = Page(kind: kind, month: month, order: index, notebook: notebook)
             if kind == .week {

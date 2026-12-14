@@ -47,7 +47,8 @@ struct ThoughtsPageView: View {
         .padding(.bottom, 12)
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(isEditing)
+        .monthHeaderBar(hex: notebook.colorHex(for: month))
+        .preference(key: BlocksBackKey.self, value: isCurrentPage && isEditing)
         .toolbar { toolbar }
     }
 
@@ -77,10 +78,17 @@ struct ThoughtsPageView: View {
         .overlay(alignment: .leading) { BinderHoles() }
     }
 
+    @Environment(\.isCurrentPage) private var isCurrentPage
+
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if isCurrentPage { pageToolbar }
+    }
+
+    @ToolbarContentBuilder
+    private var pageToolbar: some ToolbarContent {
         ToolbarItem(placement: .principal) {
-            PageTitle("Thoughts", size: 30)
+            MonthHeaderTitle(text: "Thoughts", hex: notebook.colorHex(for: month))
         }
         if isEditing {
             ToolbarItem(placement: .cancellationAction) {

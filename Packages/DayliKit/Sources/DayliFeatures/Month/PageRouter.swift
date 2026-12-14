@@ -32,8 +32,18 @@ struct PageRouter: View {
             } else {
                 PlaceholderPage(title: "Week", message: "This page isn't attached to a notebook.")
             }
+        case .cover:
+            // Blank for now, with no heading or colored bar, so a cover
+            // drawing can fill the whole page. `MonthView` hides the bar.
+            Color.clear
+                .dayliBackground()
+                .navigationBarTitleDisplayMode(.inline)
         case .some(let kind):
-            PlaceholderPage(title: kind.title, message: "This page is coming soon.")
+            PlaceholderPage(
+                title: kind.title,
+                message: "This page is coming soon.",
+                monthHex: page.notebook.flatMap { notebook in page.month.map { notebook.colorHex(for: $0) } }
+            )
         case .none:
             PlaceholderPage(title: "Unsupported page", message: "Update Dayli to open this page.")
         }
@@ -43,15 +53,31 @@ struct PageRouter: View {
 struct PlaceholderPage: View {
     let title: String
     let message: String
+    /// The month's color, for pages inside a month.
+    var monthHex: String?
 
     var body: some View {
         VStack(spacing: 12) {
-            PageTitle(title)
+            if monthHex == nil { PageTitle(title) }
             Text(message)
                 .font(DayliFont.body())
                 .foregroundStyle(DayliColor.mutedInk)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .dayliBackground()
+        .modifier(OptionalMonthHeader(title: title, hex: monthHex))
+    }
+}
+
+private struct OptionalMonthHeader: ViewModifier {
+    let title: String
+    let hex: String?
+
+    func body(content: Content) -> some View {
+        if let hex {
+            content.navigationBarTitleDisplayMode(.inline).monthHeader(title, hex: hex)
+        } else {
+            content
+        }
     }
 }

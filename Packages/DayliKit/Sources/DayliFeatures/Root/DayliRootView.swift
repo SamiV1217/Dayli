@@ -9,9 +9,10 @@ enum Route: Hashable {
     case notebook(Notebook)
     case month(Notebook, MonthKey)
     case page(Page)
+    case yearPage(Notebook, YearPageKind)
 }
 
-/// The app's root: Notebooks → a notebook's months → a month's pages → a page.
+/// The app's root: Notebooks → a notebook's year → a month's pages → a page.
 public struct DayliRootView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -34,6 +35,13 @@ public struct DayliRootView: View {
                         MonthView(notebook: notebook, month: month)
                     case .page(let page):
                         PageRouter(page: page)
+                    case .yearPage(let notebook, let kind):
+                        switch kind {
+                        case .birthdays:
+                            BirthdaysPageView(notebook: notebook)
+                        case .goals, .trackers:
+                            PlaceholderPage(title: kind.title, message: "This page is coming soon.")
+                        }
                     }
                 }
         }

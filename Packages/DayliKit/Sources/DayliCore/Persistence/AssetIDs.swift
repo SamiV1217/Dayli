@@ -8,7 +8,17 @@ public enum AssetIDs {
     /// version). Derived by hashing, so every device gets the same ID and the
     /// synced thumbnail is found and replaced rather than duplicated.
     public static func thumbnailID(forDrawing drawingID: UUID) -> UUID {
-        let digest = SHA256.hash(data: Data("dayli.thumbnail.\(drawingID.uuidString)".utf8))
+        derived("dayli.thumbnail.\(drawingID.uuidString)")
+    }
+
+    /// The hand-drawn birthday art for a notebook. Each notebook is one year,
+    /// so each year gets its own, with no field on `Notebook`.
+    public static func birthdayDrawingID(forNotebook notebookID: UUID) -> UUID {
+        derived("dayli.birthdays.\(notebookID.uuidString)")
+    }
+
+    private static func derived(_ name: String) -> UUID {
+        let digest = SHA256.hash(data: Data(name.utf8))
         var bytes = Array(digest.prefix(16))
         bytes[6] = (bytes[6] & 0x0F) | 0x50 // version 5 layout (name-based)
         bytes[8] = (bytes[8] & 0x3F) | 0x80 // RFC 4122 variant

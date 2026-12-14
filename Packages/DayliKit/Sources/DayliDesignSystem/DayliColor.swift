@@ -57,7 +57,12 @@ public enum DayliColor {
     /// Ink or white, whichever reads better on `hex` (used for day numbers on
     /// mood colors).
     public static func readableText(on hex: String) -> Color {
-        relativeLuminance(hex) > 0.18 ? ink : .white
+        prefersLightText(on: hex) ? .white : ink
+    }
+
+    /// True when white reads better than ink on `hex`.
+    public static func prefersLightText(on hex: String) -> Bool {
+        relativeLuminance(hex) <= 0.18
     }
 
     static func relativeLuminance(_ hex: String) -> Double {

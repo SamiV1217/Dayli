@@ -29,7 +29,6 @@ struct FinancesPageView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                PageTitle("Finances")
                 incomeSection
                 billsSection
                 savingsSection
@@ -45,6 +44,7 @@ struct FinancesPageView: View {
         }
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
+        .monthHeader("Finances", hex: notebook.colorHex(for: month))
         .toolbar { toolbar }
         .onAppear {
             BillCarryForward.addDueBills(for: month, in: notebook, context: context)
@@ -62,8 +62,15 @@ struct FinancesPageView: View {
 
     // MARK: Toolbar
 
+    @Environment(\.isCurrentPage) private var isCurrentPage
+
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if isCurrentPage { pageToolbar }
+    }
+
+    @ToolbarContentBuilder
+    private var pageToolbar: some ToolbarContent {
         if isEditing {
             ToolbarItem(placement: .cancellationAction) {
                 Button {

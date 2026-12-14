@@ -58,11 +58,13 @@ struct WeekPageView: View {
                 }
             }
             .padding(.horizontal, 16)
+            .padding(.top, 20) // room between the month-colored bar and the first day
             .padding(.bottom, 20)
         }
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(isEditing)
+        .monthHeaderBar(hex: notebook.colorHex(for: month))
+        .preference(key: BlocksBackKey.self, value: isCurrentPage && isEditing)
         .toolbar { toolbar }
         .sheet(item: $editingDay) { day in
             DayNoteEditor(day: day, pageID: page.id, notebook: notebook, existing: notebook.dayNote(for: day))
@@ -73,12 +75,17 @@ struct WeekPageView: View {
         "Week of " + weekStart.date().formatted(.dateTime.month(.wide).day())
     }
 
+    @Environment(\.isCurrentPage) private var isCurrentPage
+
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if isCurrentPage { pageToolbar }
+    }
+
+    @ToolbarContentBuilder
+    private var pageToolbar: some ToolbarContent {
         ToolbarItem(placement: .principal) {
-            PageTitle(title, size: 28)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+            MonthHeaderTitle(text: title, hex: notebook.colorHex(for: month), size: 28)
         }
         if isEditing {
             ToolbarItem(placement: .cancellationAction) {

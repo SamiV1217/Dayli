@@ -47,6 +47,23 @@ Project instructions.
 - **Colors are per notebook:** accent, paper, mood palette and tracker colors
   belong to a `Notebook`. New notebooks get the default moods
   (`DefaultContent.makeNotebook`).
+- **Month colors are per notebook too:** picked on the month's screen, stored
+  in `Notebook.monthColorHexes`; months without a pick use `MonthColors`.
+  Added to schema V1 in place (nothing deployed to CloudKit Production yet).
+  A month opens as a pager (`MonthView`): swipe between its pages, or tap
+  the page strip at the bottom (press and hold a chip to remove the page).
+  Pages beside the current one stay alive, so a page adds its title and
+  buttons to the navigation bar only when `isCurrentPage` is true.
+  The gear on a month opens `MonthSettingsSheet` (draft; color and which pages
+  the month shows, `Notebook.applyMonthSettings`). Every page of the month
+  paints its navigation bar in the month's color (`monthHeader` /
+  `monthHeaderBar`) and its title never repeats the month. A month whose pages
+  were all switched off stays empty (no default pages re-added).
+  Month settings (gear) and Add page (plus) live on the Cover only (or on every
+  page if the month has no Cover). "Add page" asks where it goes (at the start
+  or after any page); `Notebook.addPage(_:to:at:in:)` renumbers `Page.order`.
+  Month settings also has "Page order" (drag to reorder, part of the draft:
+  `MonthSettingsDraft.order`, applied by `Notebook.applyOrder`).
 - **Mood recolor is automatic:** changing a mood color goes through
   `MoodRecolor.changeColor`, which repaints old hand-colored strokes and
   thumbnails. For this to work, coloring a mood shape must use the mood's

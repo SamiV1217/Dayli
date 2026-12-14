@@ -20,6 +20,9 @@ extension DayliSchemaV1 {
         /// Archived PKDrawing for a hand-drawn cover, stored by `AssetStore`.
         public var coverDrawingID: UUID?
         public var order: Int = 0
+        /// Month colors the person picked, as twelve "#RRGGBB" strings,
+        /// January first, "" where none was picked. Empty until the first pick.
+        public var monthColorHexes: [String] = []
         /// Calendars hidden from this notebook's Schedule pages, as
         /// `CalendarKey` strings. Hiding here never changes iOS Calendar.
         @Attribute(.allowsCloudEncryption) public var hiddenCalendarKeys: [String] = []
@@ -56,6 +59,27 @@ extension DayliSchemaV1 {
             (pages ?? [])
                 .filter { $0.deletedAt == nil && $0.monthRaw == month.rawValue }
                 .sorted { $0.order < $1.order }
+        }
+
+        /// The color picked for `month`, or nil if it still has its default.
+        public func pickedColorHex(for month: MonthKey) -> String? {
+            let index = month.month - 1
+            guard monthColorHexes.indices.contains(index), !monthColorHexes[index].isEmpty else { return nil }
+            return monthColorHexes[index]
+        }
+
+        /// The color `month` is shown in.
+        public func colorHex(for month: MonthKey) -> String {
+            pickedColorHex(for: month) ?? MonthColors.defaultHex(forMonth: month.month)
+        }
+
+        /// Picks a color for `month`; nil goes back to the default.
+        public func setColorHex(_ hex: String?, for month: MonthKey) {
+            guard hex != pickedColorHex(for: month) else { return }
+            var colors = monthColorHexes.count == 12 ? monthColorHexes : Array(repeating: "", count: 12)
+            colors[month.month - 1] = hex ?? ""
+            monthColorHexes = colors
+            touch()
         }
 
         public func isCalendarHidden(_ key: CalendarKey) -> Bool {
