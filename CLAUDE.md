@@ -170,8 +170,13 @@ versions SignInPad / SignInNoICloudPad.
 - [x] Welcome flow with iCloud on/off.
 - [x] Thoughts page: Caveat text in five inks, stored as RTF on one
   `JournalEntry` per month (`Notebook.thoughtsEntry(for:)`), view/edit draft.
+- [x] Gratitude page: summary card with a dot per day, daily prompt
+  (`GratitudePrompts`), entries as `JournalEntry(kind: .gratitude)` with a
+  `dayRaw`, text only for now, several per day, add/edit/delete in
+  `GratitudeEntryEditor` (draft pattern). No schema change. Drawing is a
+  later add: it needs a `thumbnailID` on `JournalEntry` (V2 migration).
 - [ ] Remaining pages (cover, week, workouts, schedule, trackers,
-  cycle, goals, vacation, gratitude, best of, birthdays), Settings with sync
+  cycle, goals, vacation, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.
 

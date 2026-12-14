@@ -67,6 +67,13 @@ public struct DayKey: Hashable, Comparable, Codable, Sendable, Identifiable, Cus
         return calendar.date(from: c)!
     }
 
+    /// 0 for Monday through 6 for Sunday, matching the order of the weekday
+    /// colors on Week and Gratitude pages.
+    public var weekdayIndex: Int {
+        let weekday = Self.gregorian.component(.weekday, from: date(calendar: Self.gregorian)) // 1 = Sunday
+        return (weekday + 5) % 7
+    }
+
     public func adding(days: Int) -> DayKey {
         let shifted = Self.gregorian.date(byAdding: .day, value: days, to: date(calendar: Self.gregorian))!
         return DayKey(shifted, calendar: Self.gregorian)
