@@ -23,6 +23,7 @@ public enum DuplicateResolver {
             removed += resolveBillLines(in: notebook)
             removed += resolveThoughts(in: notebook)
             removed += resolveDayNotes(in: notebook)
+            removed += resolveTrips(in: notebook)
         }
         if removed > 0 { try? context.save() }
         return removed
@@ -79,6 +80,18 @@ public enum DuplicateResolver {
     static func resolveDayNotes(in notebook: Notebook) -> Int {
         let live = (notebook.journalEntries ?? []).filter { $0.deletedAt == nil && $0.kind == .note && $0.dayRaw != nil }
         return tombstoneDuplicates(Dictionary(grouping: live) { $0.dayRaw! }) { a, b in
+            (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
+        }
+    }
+
+    /// One trip journal per Vacation page. Day entries are left alone: a day
+    /// can hold several, so two with the same day are not duplicates.
+    @MainActor
+    static func resolveTrips(in notebook: Notebook) -> Int {
+        let live = (notebook.journalEntries ?? []).filter {
+            $0.deletedAt == nil && $0.kind == .vacation && $0.dayRaw == nil && $0.pageID != nil
+        }
+        return tombstoneDuplicates(Dictionary(grouping: live) { $0.pageID!.uuidString }) { a, b in
             (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
         }
     }

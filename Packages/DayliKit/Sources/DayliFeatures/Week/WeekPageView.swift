@@ -49,11 +49,11 @@ struct WeekPageView: View {
                         day: day,
                         color: DayliColor.weekdays[index % DayliColor.weekdays.count],
                         events: byDay[day] ?? [],
-                        note: notebook.dayNote(for: day),
+                        notes: [notebook.dayNote(for: day)].compactMap { $0 },
                         isDone: { settings.isDone($0.doneKey) },
                         toggle: toggle,
                         isEditing: isEditing,
-                        writeOrDraw: { editingDay = day }
+                        writeOrDraw: { _ in editingDay = day }
                     )
                 }
             }
@@ -187,17 +187,24 @@ struct WeekPageView: View {
     }
 }
 
-private struct WeekDayRow: View {
+struct WeekDayRow: View {
     @Environment(\.drawingStore) private var drawingStore
 
     let day: DayKey
     let color: Color
     let events: [CalendarEvent]
-    let note: JournalEntry?
+    let notes: [JournalEntry]
     let isDone: (CalendarEvent) -> Bool
     let toggle: (CalendarEvent) -> Void
     let isEditing: Bool
-    let writeOrDraw: () -> Void
+    /// The Vacation page: entries can be added or changed without the page's
+    /// edit mode, and a day can hold several. Called with the entry to
+    /// change, or nil for a new one.
+    var alwaysEditable = false
+    let writeOrDraw: (JournalEntry?) -> Void
+
+    private var showsPrompt: Bool { isEditing || alwaysEditable }
+    private var shownNotes: [JournalEntry] { notes.filter { !$0.plainText.isEmpty || $0.drawingID != nil } }
 
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
@@ -219,19 +226,26 @@ private struct WeekDayRow: View {
                 ForEach(events) { event in
                     EventLine(event: event, done: isDone(event)) { toggle(event) }
                 }
-                if let note, !note.plainText.isEmpty || note.drawingID != nil {
+                ForEach(shownNotes) { note in
                     noteView(note)
+                        .contentShape(Rectangle())
+                        .onTapGesture { if alwaysEditable || isEditing { writeOrDraw(note) } }
+                        .accessibilityAddTraits(alwaysEditable ? .isButton : [])
+                        .accessibilityHint(alwaysEditable ? "Double-tap to change this entry" : "")
+                    if note.id != shownNotes.last?.id {
+                        Divider().padding(.leading, 8)
+                    }
                 }
-                if events.isEmpty && !hasNote && !isEditing {
+                if events.isEmpty && !hasNote && !showsPrompt {
                     Text("Nothing scheduled")
                         .font(DayliFont.caption(14, weight: .medium))
                         .foregroundStyle(DayliColor.mutedInk)
                         .frame(minHeight: 44)
                         .padding(.leading, 8)
                 }
-                if isEditing {
-                    Button(action: writeOrDraw) {
-                        Label(hasNote ? "Edit note" : "Write or draw", systemImage: "pencil.tip")
+                if showsPrompt {
+                    Button { writeOrDraw(alwaysEditable ? nil : notes.first) } label: {
+                        Label(promptTitle, systemImage: "pencil.tip")
                             .font(DayliFont.caption(13, weight: .semibold))
                             .foregroundStyle(DayliColor.mutedInk)
                             .frame(maxWidth: .infinity, minHeight: 44)
@@ -255,18 +269,32 @@ private struct WeekDayRow: View {
         .shadow(color: DayliColor.sand, radius: 0, x: 0, y: 1)
     }
 
-    private var hasNote: Bool {
-        guard let note else { return false }
-        return !note.plainText.isEmpty || note.drawingID != nil
+    private func coloredText(_ note: JournalEntry) -> AttributedString? {
+        guard let data = note.richText else { return nil }
+        let text = JournalRichText.styled(JournalRichText.decode(data, fallback: note.plainText))
+        return try? AttributedString(text, including: \.uiKit)
+    }
+
+    private var hasNote: Bool { !shownNotes.isEmpty }
+
+    private var promptTitle: String {
+        if alwaysEditable { return hasNote ? "Add another entry" : "Write or draw" }
+        return hasNote ? "Edit note" : "Write or draw"
     }
 
     private func noteView(_ note: JournalEntry) -> some View {
         HStack(alignment: .top, spacing: 8) {
             if !note.plainText.isEmpty {
-                Text(note.plainText)
-                    .font(DayliFont.handwriting(24))
-                    .foregroundStyle(DayliColor.ink)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let colored = coloredText(note) {
+                    // Trip entries keep the pen color of each run.
+                    Text(colored)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(note.plainText)
+                        .font(DayliFont.handwriting(24))
+                        .foregroundStyle(DayliColor.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             if let image = drawingStore?.loadThumbnail(note.thumbnailID) {
                 Image(uiImage: image)
@@ -281,7 +309,7 @@ private struct WeekDayRow: View {
     }
 }
 
-private struct EventLine: View {
+struct EventLine: View {
     let event: CalendarEvent
     let done: Bool
     let toggle: () -> Void
