@@ -137,12 +137,12 @@ private struct TrackerCard: View {
             // The name is centered in the card; the pencil sits at the edge so
             // it doesn't push the name off center.
             ZStack {
-                Text(tracker.name)
-                    .font(DayliFont.title(32))
-                    .foregroundStyle(DayliColor.ink)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 48)
-                    .accessibilityAddTraits(.isHeader)
+                TrackerBanner(
+                    name: tracker.name,
+                    seed: tracker.id.wobbleSeed,
+                    fill: Color(hex: tracker.levelColorHexes[1])
+                )
+                .padding(.horizontal, 48)
                 HStack {
                     Spacer()
                     Button(action: onEdit) { Image(systemName: "pencil").frame(width: 44, height: 44) }
