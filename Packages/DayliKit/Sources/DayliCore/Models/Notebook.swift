@@ -43,6 +43,8 @@ extension DayliSchemaV1 {
         public var financeItems: [FinanceItem]? = []
         @Relationship(deleteRule: .cascade, inverse: \BestOfItem.notebook)
         public var bestOfItems: [BestOfItem]? = []
+        @Relationship(deleteRule: .cascade, inverse: \GoalItem.notebook)
+        public var goalItems: [GoalItem]? = []
         @Relationship(deleteRule: .cascade, inverse: \JournalEntry.notebook)
         public var journalEntries: [JournalEntry]? = []
 
@@ -113,6 +115,14 @@ extension DayliSchemaV1 {
             (journalEntries ?? [])
                 .filter { $0.deletedAt == nil && $0.kind == kind && $0.monthRaw == month.rawValue }
                 .max { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }
+        }
+
+        /// The goals on a Goals page, in order, undone first kept in place
+        /// (done goals stay where the person put them).
+        public func goals(on pageID: UUID) -> [GoalItem] {
+            (goalItems ?? [])
+                .filter { $0.deletedAt == nil && $0.pageID == pageID }
+                .sorted { ($0.order, $0.createdAt, $0.id.uuidString) < ($1.order, $1.createdAt, $1.id.uuidString) }
         }
 
         /// The note written or drawn on a day of a Week page, if any. One per

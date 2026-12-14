@@ -221,4 +221,30 @@ extension DayliSchemaV1 {
 
         public var kind: JournalKind { JournalKind(rawValue: kindRaw) ?? .note }
     }
+
+    /// One goal on a month's Goals page: a line with a done check.
+    @Model
+    public final class GoalItem: SyncableRecord {
+        public var id: UUID = UUID()
+        public var createdAt: Date = Date()
+        public var updatedAt: Date = Date()
+        public var deletedAt: Date?
+
+        public var monthRaw: String = ""
+        /// The Goals page this sits on, so two Goals pages never share lines.
+        public var pageID: UUID?
+        @Attribute(.allowsCloudEncryption) public var title: String = ""
+        public var isDone: Bool = false
+        public var order: Int = 0
+
+        public var notebook: Notebook?
+
+        public init(month: MonthKey, pageID: UUID?, title: String, order: Int = 0, notebook: Notebook?) {
+            self.monthRaw = month.rawValue
+            self.pageID = pageID
+            self.title = title
+            self.order = order
+            self.notebook = notebook
+        }
+    }
 }

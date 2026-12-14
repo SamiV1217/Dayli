@@ -206,8 +206,14 @@ versions SignInPad / SignInNoICloudPad.
   `GratitudePageView`), plain text in Caveat, with a month-based prompt on the
   empty page (`GratitudePrompts`). Lines are separate records, so
   `DuplicateResolver` has nothing to merge.
+- [x] Goals page (month): a checklist, one `GoalItem` per line (title,
+  `isDone`, `order`, tied to the page by `pageID`; `Notebook.goals(on:)`,
+  `GoalsPageView`). Ticking while reading saves at once; the pencil opens a
+  draft (✓ writes, ✕ drops). `GoalItem` was added to schema V1 in place
+  (nothing deployed to CloudKit Production yet). The year-level "Year goals"
+  card is still to do.
 - [ ] Remaining pages (cover, workouts, schedule, trackers,
-  cycle, goals, best of, birthdays), Settings with sync
+  cycle, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.
 
