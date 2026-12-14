@@ -21,6 +21,6 @@ enum GratitudePrompts {
     /// consecutive months differ. Tap the pencil to start writing.
     static func prompt(for month: MonthKey) -> String {
         let index = (month.year * 12 + month.month) % prompts.count
-        return prompts[index] + "\nTap the pencil to start."
+        return prompts[index]
     }
 }

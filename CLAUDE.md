@@ -201,10 +201,11 @@ versions SignInPad / SignInNoICloudPad.
   the journal are `JournalEntry` kind `.vacation`, tied to the page by
   `pageID` (so they never show on a Week page); `DuplicateResolver` keeps one
   journal per page and leaves day entries alone.
-- [x] Gratitude page: the Thoughts page with `kind: .gratitude`
-  (`ThoughtsPageView`), one `JournalEntry` per month
-  (`Notebook.gratitudeEntry(for:)`), and a month-based prompt on the empty
-  page (`GratitudePrompts`). `DuplicateResolver` keeps one per kind and month.
+- [x] Gratitude page: a numbered list, one `JournalEntry` (kind `.gratitude`)
+  per line, ordered by `order` (`Notebook.gratitudeItems(for:)`,
+  `GratitudePageView`), plain text in Caveat, with a month-based prompt on the
+  empty page (`GratitudePrompts`). Lines are separate records, so
+  `DuplicateResolver` has nothing to merge.
 - [ ] Remaining pages (cover, workouts, schedule, trackers,
   cycle, goals, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,

@@ -14,8 +14,6 @@ struct ThoughtsPageView: View {
     let page: Page
     let notebook: Notebook
     let month: MonthKey
-    /// Thoughts and Gratitude are the same page with a different kind.
-    var kind: JournalKind = .thoughts
 
     @State private var isEditing = false
     @State private var draft = Draft()
@@ -26,11 +24,7 @@ struct ThoughtsPageView: View {
         var inkHex = DayliColor.inks[0].hex
     }
 
-    private var title: String { kind == .gratitude ? "Gratitude" : "Thoughts" }
-
-    private var entry: JournalEntry? {
-        kind == .gratitude ? notebook.gratitudeEntry(for: month) : notebook.thoughtsEntry(for: month)
-    }
+    private var entry: JournalEntry? { notebook.thoughtsEntry(for: month) }
 
     private var savedText: NSAttributedString {
         guard let entry else { return NSAttributedString() }
@@ -68,7 +62,7 @@ struct ThoughtsPageView: View {
             )
             .accessibilityHidden(showsEmptyMessage)
             if showsEmptyMessage {
-                Text(kind == .gratitude ? GratitudePrompts.prompt(for: month) : "Nothing written yet. Tap the pencil to start.")
+                Text("Nothing written yet. Tap the pencil to start.")
                     .font(DayliFont.body())
                     .foregroundStyle(DayliColor.mutedInk)
             }
@@ -94,7 +88,7 @@ struct ThoughtsPageView: View {
     @ToolbarContentBuilder
     private var pageToolbar: some ToolbarContent {
         ToolbarItem(placement: .principal) {
-            MonthHeaderTitle(text: title, hex: notebook.colorHex(for: month))
+            MonthHeaderTitle(text: "Thoughts", hex: notebook.colorHex(for: month))
         }
         if isEditing {
             ToolbarItem(placement: .cancellationAction) {
@@ -102,7 +96,7 @@ struct ThoughtsPageView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button(action: save) {
-                    Label("Save \(title.lowercased())", systemImage: "checkmark")
+                    Label("Save thoughts", systemImage: "checkmark")
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(DayliColor.teal)
@@ -110,7 +104,7 @@ struct ThoughtsPageView: View {
             }
         } else {
             ToolbarItem(placement: .primaryAction) {
-                Button(action: startEditing) { Label("Edit \(title.lowercased())", systemImage: "pencil") }
+                Button(action: startEditing) { Label("Edit thoughts", systemImage: "pencil") }
             }
         }
     }
@@ -140,7 +134,7 @@ struct ThoughtsPageView: View {
             if let entry {
                 target = entry
             } else {
-                target = JournalEntry(kind: kind, month: month, pageID: page.id, notebook: notebook)
+                target = JournalEntry(kind: .thoughts, month: month, pageID: page.id, notebook: notebook)
                 context.insert(target)
             }
             target.richText = data
@@ -150,7 +144,7 @@ struct ThoughtsPageView: View {
             saveError = nil
             isEditing = false
         } catch {
-            saveError = "Couldn't save your \(title.lowercased()). Try again."
+            saveError = "Couldn't save your thoughts. Try again."
         }
     }
 }

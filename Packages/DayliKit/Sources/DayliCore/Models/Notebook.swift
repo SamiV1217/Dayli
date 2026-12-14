@@ -100,9 +100,13 @@ extension DayliSchemaV1 {
             monthEntry(.thoughts, for: month)
         }
 
-        /// The month's Gratitude writing, if any. Same rules as Thoughts.
-        public func gratitudeEntry(for month: MonthKey) -> JournalEntry? {
-            monthEntry(.gratitude, for: month)
+        /// The month's gratitude list, in order: one entry per line. A line is
+        /// its own record, so two devices adding lines never overwrite each
+        /// other (no duplicates to resolve).
+        public func gratitudeItems(for month: MonthKey) -> [JournalEntry] {
+            (journalEntries ?? [])
+                .filter { $0.deletedAt == nil && $0.kind == .gratitude && $0.monthRaw == month.rawValue }
+                .sorted { ($0.order, $0.createdAt, $0.id.uuidString) < ($1.order, $1.createdAt, $1.id.uuidString) }
         }
 
         private func monthEntry(_ kind: JournalKind, for month: MonthKey) -> JournalEntry? {
