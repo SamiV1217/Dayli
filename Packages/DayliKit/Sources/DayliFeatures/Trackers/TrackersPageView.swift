@@ -134,16 +134,20 @@ private struct TrackerCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(tracker.name).font(DayliFont.body(18, weight: .bold))
-                    Text(summary)
-                        .font(DayliFont.caption())
-                        .foregroundStyle(DayliColor.mutedInk)
+            // The name is centered in the card; the pencil sits at the edge so
+            // it doesn't push the name off center.
+            ZStack {
+                Text(tracker.name)
+                    .font(DayliFont.title(32))
+                    .foregroundStyle(DayliColor.ink)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 48)
+                    .accessibilityAddTraits(.isHeader)
+                HStack {
+                    Spacer()
+                    Button(action: onEdit) { Image(systemName: "pencil").frame(width: 44, height: 44) }
+                        .accessibilityLabel("Edit \(tracker.name)")
                 }
-                Spacer()
-                Button(action: onEdit) { Image(systemName: "pencil").frame(width: 44, height: 44) }
-                    .accessibilityLabel("Edit \(tracker.name)")
             }
             if mode == .year {
                 YearGrid(tracker: tracker, year: year, colors: colors, onTap: onTap)
@@ -154,13 +158,6 @@ private struct TrackerCard: View {
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color(hex: "#FFFCF4")))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DayliColor.sand))
-    }
-
-    private var summary: String {
-        let inYear = tracker.daysLogged(inYear: year)
-        return mode == .year
-            ? "\(inYear) days this year"
-            : "\(tracker.daysLogged(inMonth: month)) days this month · \(inYear) this year"
     }
 
     private var monthGrid: some View {
