@@ -125,6 +125,13 @@ extension DayliSchemaV1 {
                 .sorted { ($0.order, $0.createdAt, $0.id.uuidString) < ($1.order, $1.createdAt, $1.id.uuidString) }
         }
 
+        /// The Year goals page's goals, in order.
+        public var yearGoals: [GoalItem] {
+            (goalItems ?? [])
+                .filter { $0.deletedAt == nil && $0.isYearGoal }
+                .sorted { ($0.order, $0.createdAt, $0.id.uuidString) < ($1.order, $1.createdAt, $1.id.uuidString) }
+        }
+
         /// The note written or drawn on a day of a Week page, if any. One per
         /// day, like moods; `DuplicateResolver` keeps the latest.
         public func dayNote(for day: DayKey) -> JournalEntry? {

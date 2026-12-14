@@ -40,7 +40,11 @@ struct YearPagesSection: View {
     }
     private func summary(_ kind: YearPageKind) -> String {
         switch kind {
-        case .goals, .trackers:
+        case .goals:
+            let goals = notebook.yearGoals
+            if goals.isEmpty { return "Add the first one" }
+            return "\(goals.filter(\.isDone).count) of \(goals.count) done"
+        case .trackers:
             return "Coming soon"
         case .birthdays:
             let today = DayKey.today()

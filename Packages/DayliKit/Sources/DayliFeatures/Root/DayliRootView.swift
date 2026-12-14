@@ -39,7 +39,9 @@ public struct DayliRootView: View {
                         switch kind {
                         case .birthdays:
                             BirthdaysPageView(notebook: notebook)
-                        case .goals, .trackers:
+                        case .goals:
+                            GoalsPageView(notebook: notebook)
+                        case .trackers:
                             PlaceholderPage(title: kind.title, message: "This page is coming soon.")
                         }
                     }

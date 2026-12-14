@@ -246,5 +246,15 @@ extension DayliSchemaV1 {
             self.order = order
             self.notebook = notebook
         }
+
+        /// A goal for the whole year (the notebook's Year goals page). It has
+        /// no month and no page: the notebook is the year.
+        public init(yearGoal title: String, order: Int = 0, notebook: Notebook?) {
+            self.title = title
+            self.order = order
+            self.notebook = notebook
+        }
+
+        public var isYearGoal: Bool { pageID == nil && monthRaw.isEmpty }
     }
 }
