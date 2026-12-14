@@ -216,15 +216,17 @@ versions SignInPad / SignInNoICloudPad.
   no page (`isYearGoal`, `Notebook.yearGoals`), since the notebook is the
   year. `GoalsPageView` serves both: with a page and month it is a month's
   page, with neither it is Year goals (plain title, Back hidden while editing).
-- [x] Trackers (year card): `TrackersPageView` has a Year view (default: a
-  spreadsheet per tracker, a column per month and a row per day, level shown
-  as color and as a digit) and a Month view (a bigger calendar with a month
-  stepper, for precise taps); in both, a tap cycles a day none, 1, 2, 3, none
-  (`TrackerLevel.next`, `Tracker.setLevel`) and saves at once. Levels show as
-  color and as 1 to 3 pips. A tracker has a name and one of six named
-  palettes (`TrackerPalette`), edited in `TrackerEditorSheet`. Cleared days
-  are tombstones; `DuplicateResolver` keeps one entry per tracker per day.
-  The optional month "Trackers" page is still to do.
+- [x] Trackers (year card): a landing page (`TrackersPageView`) lists any
+  number of trackers as hand-drawn banners (`TrackerBanner`, `HandDrawn.swift`:
+  a wobbly swallowtail ribbon in the tracker's middle color with a double
+  squiggle, seeded from the tracker's id so it looks the same every launch).
+  Tapping one opens `TrackerYearView`: a spreadsheet for the year, a column
+  per month and a row per day, level shown as color and as a digit. A tap
+  cycles a day none, 1, 2, 3, none (`TrackerLevel.next`, `Tracker.setLevel`)
+  and saves at once. There is no month view. A tracker has a name and one of
+  six named palettes (`TrackerPalette`), edited in `TrackerEditorSheet`.
+  Cleared days are tombstones; `DuplicateResolver` keeps one entry per
+  tracker per day. The optional month "Trackers" page is still to do.
 - [ ] Remaining pages (cover, workouts, schedule, month trackers page,
   cycle, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
