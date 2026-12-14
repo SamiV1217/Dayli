@@ -3,14 +3,16 @@ import SwiftData
 import DayliCore
 import DayliDesignSystem
 
-/// The notebook's Trackers page: one calendar per tracker for the month
-/// shown. A tap on a day moves it to the next level (none, 1, 2, 3, none),
-/// and saves at once.
+/// The notebook's Trackers page. "Year" is a spreadsheet-style grid per
+/// tracker (a column per month, a row per day); "Month" is a larger calendar
+/// with bigger tap targets. A tap on a day moves it to the next level (none,
+/// 1, 2, 3, none), and saves at once.
 struct TrackersPageView: View {
     @Environment(\.modelContext) private var context
 
     let notebook: Notebook
 
+    @State private var mode = TrackerViewMode.year
     @State private var month: MonthKey
     @State private var editing: Editing?
     @State private var saveError: String?
@@ -34,14 +36,25 @@ struct TrackersPageView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 PageTitle("Trackers", size: 34)
-                monthPicker
+                Picker("View", selection: $mode) {
+                    Text("Year").tag(TrackerViewMode.year)
+                    Text("Month").tag(TrackerViewMode.month)
+                }
+                .pickerStyle(.segmented)
+                if mode == .month {
+                    monthPicker
+                } else {
+                    Text(String(notebook.year))
+                        .font(DayliFont.body(20, weight: .bold))
+                        .frame(maxWidth: .infinity)
+                }
                 if trackers.isEmpty {
                     Text("No trackers yet. Add one, like Water or Reading, then tap a day to log it.")
                         .font(DayliFont.body())
                         .foregroundStyle(DayliColor.mutedInk)
                 } else {
                     ForEach(trackers) { tracker in
-                        TrackerCard(tracker: tracker, month: month, onEdit: { editing = Editing(tracker: tracker) }, onTap: tap)
+                        TrackerCard(tracker: tracker, mode: mode, month: month, year: notebook.year, onEdit: { editing = Editing(tracker: tracker) }, onTap: tap)
                     }
                 }
                 if let saveError {
@@ -92,9 +105,13 @@ struct TrackersPageView: View {
     }
 }
 
+enum TrackerViewMode: Hashable { case year, month }
+
 private struct TrackerCard: View {
     let tracker: Tracker
+    let mode: TrackerViewMode
     let month: MonthKey
+    let year: Int
     let onEdit: () -> Void
     let onTap: (Tracker, DayKey) -> Void
 
@@ -120,7 +137,7 @@ private struct TrackerCard: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(tracker.name).font(DayliFont.body(18, weight: .bold))
-                    Text("\(tracker.daysLogged(inMonth: month)) days this month · \(tracker.daysLogged(inYear: month.year)) this year")
+                    Text(summary)
                         .font(DayliFont.caption())
                         .foregroundStyle(DayliColor.mutedInk)
                 }
@@ -128,6 +145,26 @@ private struct TrackerCard: View {
                 Button(action: onEdit) { Image(systemName: "pencil").frame(width: 44, height: 44) }
                     .accessibilityLabel("Edit \(tracker.name)")
             }
+            if mode == .year {
+                YearGrid(tracker: tracker, year: year, colors: colors, onTap: onTap)
+            } else {
+                monthGrid
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color(hex: "#FFFCF4")))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DayliColor.sand))
+    }
+
+    private var summary: String {
+        let inYear = tracker.daysLogged(inYear: year)
+        return mode == .year
+            ? "\(inYear) days this year"
+            : "\(tracker.daysLogged(inMonth: month)) days this month · \(inYear) this year"
+    }
+
+    private var monthGrid: some View {
+        VStack {
             LazyVGrid(columns: columns, spacing: 6) {
                 ForEach(weekdayInitials.indices, id: \.self) { index in
                     Text(weekdayInitials[index])
@@ -141,9 +178,6 @@ private struct TrackerCard: View {
                 }
             }
         }
-        .padding(16)
-        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color(hex: "#FFFCF4")))
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DayliColor.sand))
     }
 
     private func cell(_ day: DayKey) -> some View {
@@ -172,6 +206,81 @@ private struct TrackerCard: View {
                 }
             }
             .aspectRatio(1, contentMode: .fit)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(day.date().formatted(.dateTime.month(.wide).day()))
+        .accessibilityValue(level == 0 ? "Not logged" : "Level \(level) of 3")
+        .accessibilityHint("Double tap to change the level")
+    }
+}
+
+/// A spreadsheet of one year: a column per month, a row per day. Days a month
+/// doesn't have (30 February) are left blank. Each logged cell shows its
+/// level number as well as its color. Cells are small, so the Month view is
+/// there for precise taps.
+private struct YearGrid: View {
+    let tracker: Tracker
+    let year: Int
+    let colors: [Color]
+    let onTap: (Tracker, DayKey) -> Void
+
+    /// Keeps the whole year compact on wide screens.
+    private static let maxCell: CGFloat = 25
+
+    private let today = DayKey.today()
+    private var monthInitials: [String] { Calendar.current.veryShortStandaloneMonthSymbols }
+
+    var body: some View {
+        Grid(horizontalSpacing: 3, verticalSpacing: 3) {
+            GridRow {
+                Color.clear.frame(width: 22, height: 1)
+                ForEach(1...12, id: \.self) { month in
+                    Text(monthInitials[month - 1])
+                        .font(DayliFont.caption(12))
+                        .foregroundStyle(DayliColor.mutedInk)
+                        .accessibilityHidden(true)
+                }
+            }
+            ForEach(1...31, id: \.self) { dayNumber in
+                GridRow {
+                    Text("\(dayNumber)")
+                        .font(DayliFont.caption(10))
+                        .foregroundStyle(DayliColor.mutedInk)
+                        .frame(width: 22, alignment: .trailing)
+                        .accessibilityHidden(true)
+                    ForEach(1...12, id: \.self) { month in
+                        if let day = DayKey(year: year, month: month, day: dayNumber) {
+                            cell(day)
+                        } else {
+                            Color.clear.aspectRatio(1, contentMode: .fit).frame(maxWidth: Self.maxCell)
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func cell(_ day: DayKey) -> some View {
+        let level = tracker.level(on: day)
+        return Button {
+            onTap(tracker, day)
+        } label: {
+            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                .fill(level == 0 ? DayliColor.background : colors[level - 1])
+                .overlay(
+                    RoundedRectangle(cornerRadius: 4, style: .continuous)
+                        .strokeBorder(day == today ? DayliColor.teal : DayliColor.sand, lineWidth: day == today ? 2 : 0.5)
+                )
+                .overlay {
+                    if level > 0 {
+                        Text("\(level)")
+                            .font(DayliFont.caption(10))
+                            .foregroundStyle(level == 3 ? DayliColor.creamLight : DayliColor.ink)
+                    }
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: Self.maxCell)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(day.date().formatted(.dateTime.month(.wide).day()))

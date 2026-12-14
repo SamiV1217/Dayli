@@ -216,8 +216,10 @@ versions SignInPad / SignInNoICloudPad.
   no page (`isYearGoal`, `Notebook.yearGoals`), since the notebook is the
   year. `GoalsPageView` serves both: with a page and month it is a month's
   page, with neither it is Year goals (plain title, Back hidden while editing).
-- [x] Trackers (year card): `TrackersPageView` shows one month calendar per
-  tracker with a month stepper; a tap cycles a day none, 1, 2, 3, none
+- [x] Trackers (year card): `TrackersPageView` has a Year view (default: a
+  spreadsheet per tracker, a column per month and a row per day, level shown
+  as color and as a digit) and a Month view (a bigger calendar with a month
+  stepper, for precise taps); in both, a tap cycles a day none, 1, 2, 3, none
   (`TrackerLevel.next`, `Tracker.setLevel`) and saves at once. Levels show as
   color and as 1 to 3 pips. A tracker has a name and one of six named
   palettes (`TrackerPalette`), edited in `TrackerEditorSheet`. Cleared days
