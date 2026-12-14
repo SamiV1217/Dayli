@@ -26,6 +26,12 @@ struct PageRouter: View {
             } else {
                 PlaceholderPage(title: "Thoughts", message: "This page isn't attached to a notebook.")
             }
+        case .gratitude:
+            if let notebook = page.notebook, let month = page.month {
+                ThoughtsPageView(page: page, notebook: notebook, month: month, kind: .gratitude)
+            } else {
+                PlaceholderPage(title: "Gratitude", message: "This page isn't attached to a notebook.")
+            }
         case .week:
             if let notebook = page.notebook, let month = page.month {
                 WeekPageView(page: page, notebook: notebook, month: month)
