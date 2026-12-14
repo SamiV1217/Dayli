@@ -45,7 +45,9 @@ struct YearPagesSection: View {
             if goals.isEmpty { return "Add the first one" }
             return "\(goals.filter(\.isDone).count) of \(goals.count) done"
         case .trackers:
-            return "Coming soon"
+            let count = notebook.activeTrackers.count
+            if count == 0 { return "Add the first one" }
+            return count == 1 ? "1 tracker" : "\(count) trackers"
         case .birthdays:
             let today = DayKey.today()
             guard let next = birthdays.min(by: { $0.daysUntilNext(from: today) < $1.daysUntilNext(from: today) })

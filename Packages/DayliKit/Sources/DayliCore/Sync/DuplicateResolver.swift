@@ -24,6 +24,7 @@ public enum DuplicateResolver {
             removed += resolveThoughts(in: notebook)
             removed += resolveDayNotes(in: notebook)
             removed += resolveTrips(in: notebook)
+            removed += resolveTrackerEntries(in: notebook)
         }
         if removed > 0 { try? context.save() }
         return removed
@@ -92,6 +93,17 @@ public enum DuplicateResolver {
             $0.deletedAt == nil && $0.kind == .vacation && $0.dayRaw == nil && $0.pageID != nil
         }
         return tombstoneDuplicates(Dictionary(grouping: live) { $0.pageID!.uuidString }) { a, b in
+            (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
+        }
+    }
+
+    /// One entry per tracker per day. Keeps the most recently edited one.
+    @MainActor
+    static func resolveTrackerEntries(in notebook: Notebook) -> Int {
+        let live = (notebook.trackers ?? []).flatMap { tracker in
+            (tracker.entries ?? []).filter { $0.deletedAt == nil }
+        }
+        return tombstoneDuplicates(Dictionary(grouping: live) { "\($0.tracker?.id.uuidString ?? "")|\($0.dayRaw)" }) { a, b in
             (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
         }
     }

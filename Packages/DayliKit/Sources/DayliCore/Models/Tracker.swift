@@ -51,3 +51,68 @@ extension DayliSchemaV1 {
         public var day: DayKey? { DayKey(rawValue: dayRaw) }
     }
 }
+
+/// A named set of three level colors, lightest first. Every color comes with
+/// a name, so a tracker's look is never just a color.
+public struct TrackerPalette: Identifiable, Hashable, Sendable {
+    public let name: String
+    public let hexes: [String]
+    public var id: String { name }
+
+    public static let all: [TrackerPalette] = [
+        TrackerPalette(name: "Teal", hexes: ["#DCEFEA", "#5FB8A8", "#1B6B61"]),
+        TrackerPalette(name: "Orange", hexes: ["#FCE0C8", "#F7A866", "#B4501A"]),
+        TrackerPalette(name: "Pink", hexes: ["#F8DCE3", "#E58BA3", "#A83A5A"]),
+        TrackerPalette(name: "Blue", hexes: ["#D6E6F5", "#6FA3D6", "#245A8F"]),
+        TrackerPalette(name: "Purple", hexes: ["#E4DAF5", "#A98BD9", "#5A3C99"]),
+        TrackerPalette(name: "Green", hexes: ["#E0EFC8", "#9CC96B", "#4E7D2B"]),
+    ]
+
+    public static func named(for hexes: [String]) -> TrackerPalette? {
+        all.first { $0.hexes == hexes }
+    }
+}
+
+public enum TrackerLevel {
+    public static let range = 0...3
+
+    /// One tap moves a day to the next level: none, 1, 2, 3, then none again.
+    public static func next(after level: Int) -> Int {
+        (min(max(level, 0), 3) + 1) % 4
+    }
+}
+
+extension Tracker {
+    private var liveEntries: [TrackerEntry] { (entries ?? []).filter { $0.deletedAt == nil } }
+
+    /// 0 when nothing is logged for the day.
+    public func level(on day: DayKey) -> Int {
+        liveEntries
+            .filter { $0.dayRaw == day.rawValue }
+            .max { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }?
+            .level ?? 0
+    }
+
+    /// Logs a day at `level` (0 clears it). Cleared days become tombstones, as
+    /// everywhere else, so the clear syncs.
+    @MainActor
+    public func setLevel(_ level: Int, on day: DayKey, in context: ModelContext) {
+        let existing = liveEntries.filter { $0.dayRaw == day.rawValue }
+        if level <= 0 {
+            existing.forEach { $0.markDeleted() }
+        } else if let entry = existing.first {
+            entry.level = min(level, 3)
+            entry.touch()
+        } else {
+            context.insert(TrackerEntry(day: day, level: level, tracker: self))
+        }
+    }
+
+    public func daysLogged(inMonth month: MonthKey) -> Int {
+        Set(liveEntries.filter { $0.dayRaw.hasPrefix(month.rawValue) }.map(\.dayRaw)).count
+    }
+
+    public func daysLogged(inYear year: Int) -> Int {
+        Set(liveEntries.filter { $0.dayRaw.hasPrefix("\(year)-") }.map(\.dayRaw)).count
+    }
+}

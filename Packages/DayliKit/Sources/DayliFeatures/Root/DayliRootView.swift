@@ -42,7 +42,7 @@ public struct DayliRootView: View {
                         case .goals:
                             GoalsPageView(notebook: notebook)
                         case .trackers:
-                            PlaceholderPage(title: kind.title, message: "This page is coming soon.")
+                            TrackersPageView(notebook: notebook)
                         }
                     }
                 }
