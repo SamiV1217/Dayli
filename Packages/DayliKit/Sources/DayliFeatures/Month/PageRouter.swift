@@ -56,6 +56,12 @@ struct PageRouter: View {
             } else {
                 PlaceholderPage(title: "Trackers", message: "This page isn't attached to a notebook.")
             }
+        case .cycle:
+            if let notebook = page.notebook, let month = page.month {
+                CyclePageView(page: page, notebook: notebook, month: month)
+            } else {
+                PlaceholderPage(title: "Cycle", message: "This page isn't attached to a notebook.")
+            }
         case .cover:
             // Blank for now, with no heading or colored bar, so a cover
             // drawing can fill the whole page. `MonthView` hides the bar.

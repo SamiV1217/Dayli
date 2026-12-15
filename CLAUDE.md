@@ -250,8 +250,16 @@ versions SignInPad / SignInNoICloudPad.
   set and key labels for the chosen tracker on this page only
   (`TrackersPageSettings` in `Page.payload`, per tracker ID; anything left
   blank follows the tracker).
+- [x] Cycle page (month): a weekday-aligned calendar; a tap opens
+  `CycleDaySheet` (draft: flow none/spotting/light/medium/heavy plus a note).
+  Marks are `CycleDay`s on the notebook (`Notebook.setCycle`, tombstones on
+  clear), so they carry across months. `CycleSummary` derives periods (runs of
+  marked days, one skipped day allowed), average cycle and period length, and
+  the next-period estimate, drawn as dashed "Expected" days; nothing derived
+  is stored. `DuplicateResolver` keeps one mark per day. Flow colors are named
+  in the key and show digits with "Show numbers on colors".
 - [ ] Remaining pages (cover, workouts, schedule,
-  cycle, best of, birthdays), Settings with sync
+  best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.
 
