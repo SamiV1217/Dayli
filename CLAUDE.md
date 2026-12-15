@@ -246,6 +246,10 @@ versions SignInPad / SignInNoICloudPad.
   What is logged there belongs to the page (`TrackerEntry.pageID`, nil = the
   tracker's year grid), so month pages and the year grid never change each
   other; `Tracker.level(on:page:)` / `setLevel(_:on:page:in:)` take the scope.
+  The palette button on the page opens `TrackersPageSettingsSheet`: a color
+  set and key labels for the chosen tracker on this page only
+  (`TrackersPageSettings` in `Page.payload`, per tracker ID; anything left
+  blank follows the tracker).
 - [ ] Remaining pages (cover, workouts, schedule,
   cycle, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,

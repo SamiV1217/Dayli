@@ -11,6 +11,7 @@ import DayliDesignSystem
 /// other.
 struct TrackersMonthPageView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.isCurrentPage) private var isCurrentPage
 
     let page: Page
     let notebook: Notebook
@@ -18,6 +19,7 @@ struct TrackersMonthPageView: View {
 
     @State private var selectedID: UUID?
     @State private var saveError: String?
+    @State private var showingSettings = false
 
     private var trackers: [Tracker] { notebook.activeTrackers }
     private var selected: Tracker? { trackers.first { $0.id == selectedID } ?? trackers.first }
@@ -26,9 +28,14 @@ struct TrackersMonthPageView: View {
         ScrollView {
             VStack(spacing: 20) {
                 if let tracker = selected {
-                    trackerPicker(tracker)
-                    MonthCalendar(tracker: tracker, month: month, pageID: page.id, onTap: tap)
-                    LevelKey(tracker: tracker, colors: tracker.levelColorHexes.map { Color(hex: $0) })
+                    let settings = page.trackersSettings
+                    let hexes = settings.colorHexes(for: tracker)
+                    trackerPicker(tracker, settings: settings)
+                    MonthCalendar(tracker: tracker, hexes: hexes, month: month, pageID: page.id, onTap: tap)
+                    LevelKey(
+                        labels: (1...3).map { settings.keyLabel(for: $0, tracker: tracker) },
+                        colors: hexes.map { Color(hex: $0) }
+                    )
                     if let saveError {
                         Label(saveError, systemImage: "exclamationmark.triangle")
                             .font(DayliFont.caption())
@@ -43,14 +50,28 @@ struct TrackersMonthPageView: View {
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
         .monthHeader("Trackers", hex: notebook.colorHex(for: month))
+        .toolbar {
+            if isCurrentPage, let tracker = selected {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { showingSettings = true } label: {
+                        Label("Colors and key for \(tracker.name)", systemImage: "paintpalette")
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showingSettings) {
+            if let tracker = selected {
+                TrackersPageSettingsSheet(page: page, tracker: tracker)
+            }
+        }
     }
 
     /// One chip per tracker, in the tracker's own color, with its name.
-    private func trackerPicker(_ current: Tracker) -> some View {
+    private func trackerPicker(_ current: Tracker, settings: TrackersPageSettings) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
                 ForEach(trackers) { tracker in
-                    let hex = tracker.levelColorHexes[1]
+                    let hex = settings.colorHexes(for: tracker)[1]
                     let isSelected = tracker.id == current.id
                     Button { selectedID = tracker.id } label: {
                         Text(tracker.name)
@@ -100,6 +121,8 @@ struct TrackersMonthPageView: View {
 /// with the real weekdays.
 private struct MonthCalendar: View {
     let tracker: Tracker
+    /// The three level colors to draw, which this page may set apart from the tracker's.
+    let hexes: [String]
     let month: MonthKey
     let pageID: UUID
     let onTap: (Tracker, DayKey) -> Void
@@ -143,7 +166,7 @@ private struct MonthCalendar: View {
 
     private func cell(_ day: DayKey) -> some View {
         let level = tracker.level(on: day, page: pageID)
-        let colors = tracker.levelColorHexes
+        let colors = hexes
         return Button {
             onTap(tracker, day)
         } label: {

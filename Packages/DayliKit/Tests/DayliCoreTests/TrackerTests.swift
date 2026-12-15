@@ -133,6 +133,40 @@ final class TrackerTests: XCTestCase {
         XCTAssertFalse(pageEntry.isTombstoned)
     }
 
+    func testPageLookOverridesOnlyWhatItSets() throws {
+        let tracker = makeTracker()
+        tracker.setKeyLabels(["Walked", "Ran", ""])
+        var settings = TrackersPageSettings()
+
+        // Nothing set: the page follows the tracker.
+        XCTAssertEqual(settings.colorHexes(for: tracker), tracker.levelColorHexes)
+        XCTAssertEqual(settings.keyLabel(for: 1, tracker: tracker), "Walked")
+
+        settings.setLook(TrackerLook(levelColorHexes: TrackerPalette.all[1].hexes, labels: [" ", "Sprint", ""]), for: tracker)
+        XCTAssertEqual(settings.colorHexes(for: tracker), TrackerPalette.all[1].hexes)
+        XCTAssertEqual(settings.keyLabel(for: 1, tracker: tracker), "Walked")   // blank follows the tracker
+        XCTAssertEqual(settings.keyLabel(for: 2, tracker: tracker), "Sprint")
+        XCTAssertEqual(settings.keyLabel(for: 3, tracker: tracker), "Level 3")
+        // The tracker itself is untouched.
+        XCTAssertEqual(tracker.levelColorHexes, TrackerPalette.all[0].hexes)
+
+        // A look that matches the tracker is forgotten rather than stored.
+        settings.setLook(TrackerLook(), for: tracker)
+        XCTAssertTrue(settings.looks.isEmpty)
+    }
+
+    func testPageSettingsRoundTripThroughThePayload() throws {
+        let tracker = makeTracker()
+        let page = Page(kind: .trackers, month: MonthKey(year: 2027, month: 1)!, order: 0, notebook: notebook)
+        context.insert(page)
+        var settings = page.trackersSettings
+        settings.setLook(TrackerLook(levelColorHexes: TrackerPalette.all[3].hexes, labels: ["", "Hard", ""]), for: tracker)
+        try page.setPayload(settings)
+
+        XCTAssertEqual(page.trackersSettings.colorHexes(for: tracker), TrackerPalette.all[3].hexes)
+        XCTAssertEqual(page.trackersSettings.keyLabel(for: 2, tracker: tracker), "Hard")
+    }
+
     func testPaletteNamesMatchStoredColors() {
         XCTAssertEqual(TrackerPalette.named(for: TrackerPalette.all[2].hexes)?.name, "Pink")
         XCTAssertNil(TrackerPalette.named(for: ["#000000", "#111111", "#222222"]))
