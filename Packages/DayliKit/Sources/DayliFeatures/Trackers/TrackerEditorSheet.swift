@@ -112,7 +112,7 @@ struct TrackerEditorSheet: View {
                 }
             }
             .sheet(isPresented: $drawingBanner) {
-                TrackerBannerDrawingSheet(trackerID: tracker?.id, initial: bannerDrawing) { drawing in
+                TrackerBannerDrawingSheet(name: trimmedName, trackerID: tracker?.id, initial: bannerDrawing) { drawing in
                     bannerDrawing = drawing
                     bannerStyle = drawing.strokes.isEmpty ? .swallowtail : .drawn
                 }

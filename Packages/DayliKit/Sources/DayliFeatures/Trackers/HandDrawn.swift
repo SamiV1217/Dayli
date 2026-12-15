@@ -173,8 +173,8 @@ struct TapeShape: Shape {
 }
 
 /// A tracker's name on a banner. A ready-made style draws the name with a
-/// double squiggle under it. A drawn banner shows the person's own picture,
-/// with the name in plain script above it.
+/// double squiggle under it. A drawn banner is the person's own picture, with
+/// the title drawn by them too.
 struct TrackerBanner: View {
     let name: String
     let seed: UInt64
@@ -199,18 +199,11 @@ struct TrackerBanner: View {
     }
 
     private func drawnBanner(_ image: UIImage) -> some View {
-        VStack(spacing: 6) {
-            Text(name)
-                .font(DayliFont.title(compact ? 18 : 30))
-                .foregroundStyle(DayliColor.ink)
-                .multilineTextAlignment(.center)
-                .lineLimit(1)
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
-                .frame(maxHeight: compact ? 36 : 90)
-        }
-        .frame(maxWidth: .infinity)
+        // The person draws the title too, so no typed name sits beside it.
+        Image(uiImage: image)
+            .resizable()
+            .scaledToFit()
+            .frame(maxWidth: .infinity, maxHeight: compact ? 44 : 110)
     }
 
     private func templateBanner(_ style: TrackerBannerStyle) -> some View {

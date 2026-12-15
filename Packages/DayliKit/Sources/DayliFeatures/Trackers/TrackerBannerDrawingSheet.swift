@@ -11,6 +11,8 @@ struct TrackerBannerDrawingSheet: View {
     @Environment(\.drawingStore) private var drawingStore
     @Environment(\.dismiss) private var dismiss
 
+    /// The tracker's name, so the sheet can remind the person to write it.
+    let name: String
     /// The tracker being edited, if it exists yet, to load its saved banner.
     let trackerID: UUID?
     /// A drawing already made in this editing session, not saved yet.
@@ -23,7 +25,9 @@ struct TrackerBannerDrawingSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 12) {
-                Text("Draw your banner. Pens and colors are in the tool palette.")
+                Text(name.isEmpty
+                     ? "Draw your banner, and write its title too."
+                     : "Draw your banner, and write \u{201C}\(name)\u{201D} on it.")
                     .font(DayliFont.caption())
                     .foregroundStyle(DayliColor.mutedInk)
                     .multilineTextAlignment(.center)

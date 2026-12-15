@@ -236,8 +236,8 @@ versions SignInPad / SignInNoICloudPad.
   drew in `TrackerBannerDrawingSheet`, picked in the editor's Banner section.
   The drawing is an asset whose ID is derived from the tracker
   (`AssetIDs.trackerBannerDrawingID`), so the tracker needs no field for it;
-  `TrackerBannerView` loads its thumbnail. A drawn banner shows the name in
-  script above the picture.
+  `TrackerBannerView` loads its thumbnail. A drawn banner is only the picture:
+  the person draws the title too (the name still labels it for VoiceOver).
   Cleared days are tombstones; `DuplicateResolver` keeps one entry per
   tracker per day. The optional month "Trackers" page is still to do.
 - [ ] Remaining pages (cover, workouts, schedule, month trackers page,
