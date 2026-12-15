@@ -19,6 +19,9 @@ extension DayliSchemaV1 {
         @Attribute(.allowsCloudEncryption) public var level1Label: String = ""
         @Attribute(.allowsCloudEncryption) public var level2Label: String = ""
         @Attribute(.allowsCloudEncryption) public var level3Label: String = ""
+        /// A `TrackerBannerStyle` raw value. Empty (or one this version doesn't
+        /// know) means the default swallowtail ribbon.
+        public var bannerStyleRaw: String = ""
         public var order: Int = 0
 
         public var notebook: Notebook?
@@ -78,6 +81,29 @@ public struct TrackerPalette: Identifiable, Hashable, Sendable {
     }
 }
 
+/// How a tracker's title banner looks: a ready-made shape in the tracker's
+/// color, or one the person drew. The drawing lives in the asset store under
+/// `AssetIDs.trackerBannerDrawingID(forTracker:)`.
+public enum TrackerBannerStyle: String, CaseIterable, Identifiable, Sendable {
+    case swallowtail, flag, scroll, tape, underline, drawn
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .swallowtail: "Swallowtail"
+        case .flag: "Flag"
+        case .scroll: "Scroll"
+        case .tape: "Tape"
+        case .underline: "Underline"
+        case .drawn: "Drawn by you"
+        }
+    }
+
+    /// The ready-made choices, in the order they're offered.
+    public static let templates: [TrackerBannerStyle] = [.swallowtail, .flag, .scroll, .tape, .underline]
+}
+
 public enum TrackerLevel {
     public static let range = 0...3
 
@@ -88,6 +114,11 @@ public enum TrackerLevel {
 }
 
 extension Tracker {
+    public var bannerStyle: TrackerBannerStyle {
+        get { TrackerBannerStyle(rawValue: bannerStyleRaw) ?? .swallowtail }
+        set { bannerStyleRaw = newValue.rawValue }
+    }
+
     private var liveEntries: [TrackerEntry] { (entries ?? []).filter { $0.deletedAt == nil } }
 
     /// 0 when nothing is logged for the day.

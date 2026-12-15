@@ -231,6 +231,13 @@ versions SignInPad / SignInNoICloudPad.
   six named palettes (`TrackerPalette`) and a key under the grid: its three
   level colors with the person's own words (`level1Label`...`level3Label`,
   shown as "Level n" until set), all edited in `TrackerEditorSheet`.
+  A tracker's banner is a ready-made style (`TrackerBannerStyle`: swallowtail,
+  flag, scroll, tape, underline; `Tracker.bannerStyleRaw`) or one the person
+  drew in `TrackerBannerDrawingSheet`, picked in the editor's Banner section.
+  The drawing is an asset whose ID is derived from the tracker
+  (`AssetIDs.trackerBannerDrawingID`), so the tracker needs no field for it;
+  `TrackerBannerView` loads its thumbnail. A drawn banner shows the name in
+  script above the picture.
   Cleared days are tombstones; `DuplicateResolver` keeps one entry per
   tracker per day. The optional month "Trackers" page is still to do.
 - [ ] Remaining pages (cover, workouts, schedule, month trackers page,

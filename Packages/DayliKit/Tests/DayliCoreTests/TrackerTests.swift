@@ -81,6 +81,27 @@ final class TrackerTests: XCTestCase {
         XCTAssertEqual(tracker.keyLabel(for: 3), "Ran")
     }
 
+    func testBannerStyleFallsBackToSwallowtail() {
+        let tracker = Tracker(name: "Move", levelColorHexes: TrackerPalette.all[0].hexes, order: 0, notebook: nil)
+        XCTAssertEqual(tracker.bannerStyle, .swallowtail)
+
+        tracker.bannerStyle = .tape
+        XCTAssertEqual(tracker.bannerStyleRaw, "tape")
+
+        // A style from a newer version of the app must not break this one.
+        tracker.bannerStyleRaw = "confetti"
+        XCTAssertEqual(tracker.bannerStyle, .swallowtail)
+        XCTAssertFalse(TrackerBannerStyle.templates.contains(.drawn))
+    }
+
+    func testBannerDrawingIDsAreStableAndPerTracker() {
+        let a = UUID(), b = UUID()
+        let drawingA = AssetIDs.trackerBannerDrawingID(forTracker: a)
+        XCTAssertEqual(drawingA, AssetIDs.trackerBannerDrawingID(forTracker: a))
+        XCTAssertNotEqual(drawingA, AssetIDs.trackerBannerDrawingID(forTracker: b))
+        XCTAssertNotEqual(drawingA, AssetIDs.thumbnailID(forDrawing: drawingA))
+    }
+
     func testPaletteNamesMatchStoredColors() {
         XCTAssertEqual(TrackerPalette.named(for: TrackerPalette.all[2].hexes)?.name, "Pink")
         XCTAssertNil(TrackerPalette.named(for: ["#000000", "#111111", "#222222"]))

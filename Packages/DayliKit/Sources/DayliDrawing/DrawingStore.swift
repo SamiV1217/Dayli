@@ -52,7 +52,7 @@ public struct DrawingStore {
     }
 
     /// Renders the drawing's strokes, fitted into `size`. Nil for an empty drawing.
-    static func thumbnail(for drawing: PKDrawing, size: CGSize) -> UIImage? {
+    public static func thumbnail(for drawing: PKDrawing, size: CGSize) -> UIImage? {
         let bounds = drawing.bounds
         guard !bounds.isEmpty, bounds.width > 0, bounds.height > 0 else { return nil }
         let scale = min(size.width / bounds.width, size.height / bounds.height)

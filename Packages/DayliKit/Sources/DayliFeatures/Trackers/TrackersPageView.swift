@@ -59,11 +59,7 @@ private struct TrackerRow: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            TrackerBanner(
-                name: tracker.name,
-                seed: tracker.id.wobbleSeed,
-                fill: Color(hex: tracker.levelColorHexes[1])
-            )
+            TrackerBannerView(tracker: tracker)
             let days = tracker.daysLogged(inYear: year)
             Text(days == 1 ? "1 day logged in \(String(year))" : "\(days) days logged in \(String(year))")
                 .font(DayliFont.caption())

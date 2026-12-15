@@ -21,11 +21,7 @@ struct TrackerYearView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                TrackerBanner(
-                    name: tracker.name,
-                    seed: tracker.id.wobbleSeed,
-                    fill: Color(hex: tracker.levelColorHexes[1])
-                )
+                TrackerBannerView(tracker: tracker)
                 YearGrid(tracker: tracker, year: notebook.year, colors: colors, onTap: tap)
                 LevelKey(tracker: tracker, colors: colors)
                 if let saveError {
