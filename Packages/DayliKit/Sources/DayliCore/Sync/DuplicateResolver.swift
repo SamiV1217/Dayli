@@ -103,7 +103,7 @@ public enum DuplicateResolver {
         let live = (notebook.trackers ?? []).flatMap { tracker in
             (tracker.entries ?? []).filter { $0.deletedAt == nil }
         }
-        return tombstoneDuplicates(Dictionary(grouping: live) { "\($0.tracker?.id.uuidString ?? "")|\($0.dayRaw)" }) { a, b in
+        return tombstoneDuplicates(Dictionary(grouping: live) { "\($0.tracker?.id.uuidString ?? "")|\($0.pageID?.uuidString ?? "")|\($0.dayRaw)" }) { a, b in
             (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
         }
     }

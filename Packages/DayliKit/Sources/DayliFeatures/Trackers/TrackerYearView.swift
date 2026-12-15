@@ -62,10 +62,15 @@ struct TrackerYearView: View {
 
 /// The key under the grid: each of the three colors with its number and the
 /// person's own label. Tapping a day cycles through these in order.
-private struct LevelKey: View {
+struct LevelKey: View {
     let tracker: Tracker
     let colors: [Color]
     @AppStorage(AppSettings.showColorNumbersKey) private var showNumbers = false
+
+    init(tracker: Tracker, colors: [Color]) {
+        self.tracker = tracker
+        self.colors = colors
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 20) {

@@ -102,6 +102,37 @@ final class TrackerTests: XCTestCase {
         XCTAssertNotEqual(drawingA, AssetIDs.thumbnailID(forDrawing: drawingA))
     }
 
+    func testMonthPageDaysStayApartFromTheYearGrid() {
+        let tracker = makeTracker()
+        let day = DayKey(year: 2027, month: 3, day: 9)!
+        let pageA = UUID(), pageB = UUID()
+
+        tracker.setLevel(2, on: day, in: context)
+        tracker.setLevel(3, on: day, page: pageA, in: context)
+
+        XCTAssertEqual(tracker.level(on: day), 2)
+        XCTAssertEqual(tracker.level(on: day, page: pageA), 3)
+        XCTAssertEqual(tracker.level(on: day, page: pageB), 0)
+        // Only the year grid counts toward the year total.
+        XCTAssertEqual(tracker.daysLogged(inYear: 2027), 1)
+
+        tracker.setLevel(0, on: day, page: pageA, in: context)
+        XCTAssertEqual(tracker.level(on: day, page: pageA), 0)
+        XCTAssertEqual(tracker.level(on: day), 2)
+    }
+
+    func testResolverKeepsYearAndMonthPageEntriesForTheSameDay() {
+        let tracker = makeTracker()
+        let day = DayKey(year: 2027, month: 3, day: 9)!
+        let yearEntry = TrackerEntry(day: day, level: 1, tracker: tracker)
+        let pageEntry = TrackerEntry(day: day, level: 2, tracker: tracker, pageID: UUID())
+        [yearEntry, pageEntry].forEach(context.insert)
+
+        XCTAssertEqual(DuplicateResolver.resolve(in: context), 0)
+        XCTAssertFalse(yearEntry.isTombstoned)
+        XCTAssertFalse(pageEntry.isTombstoned)
+    }
+
     func testPaletteNamesMatchStoredColors() {
         XCTAssertEqual(TrackerPalette.named(for: TrackerPalette.all[2].hexes)?.name, "Pink")
         XCTAssertNil(TrackerPalette.named(for: ["#000000", "#111111", "#222222"]))
