@@ -14,6 +14,7 @@ struct TrackerEditorSheet: View {
 
     @State private var name: String
     @State private var paletteName: String
+    @State private var labels: [String]
     @State private var saveFailed = false
     @State private var confirmingDelete = false
 
@@ -21,6 +22,7 @@ struct TrackerEditorSheet: View {
         self.notebook = notebook
         self.tracker = tracker
         _name = State(initialValue: tracker?.name ?? "")
+        _labels = State(initialValue: [tracker?.level1Label ?? "", tracker?.level2Label ?? "", tracker?.level3Label ?? ""])
         let current = tracker.flatMap { TrackerPalette.named(for: $0.levelColorHexes) }
         _paletteName = State(initialValue: (current ?? TrackerPalette.all[0]).name)
     }
@@ -53,6 +55,23 @@ struct TrackerEditorSheet: View {
                             }
                         }
                         .accessibilityAddTraits(palette.name == paletteName ? .isSelected : [])
+                    }
+                }
+                Section("Key") {
+                    ForEach(0..<3, id: \.self) { index in
+                        HStack(spacing: 12) {
+                            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                .fill(Color(hex: chosenHexes[index]))
+                                .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(DayliColor.sand, lineWidth: 0.5))
+                                .overlay {
+                                    Text("\(index + 1)")
+                                        .font(DayliFont.caption(10))
+                                        .foregroundStyle(index == 2 ? DayliColor.creamLight : DayliColor.ink)
+                                }
+                                .frame(width: 34, height: 25)
+                                .accessibilityHidden(true)
+                            TextField("Level \(index + 1)", text: $labels[index])
+                        }
                     }
                 }
                 if tracker != nil {
@@ -92,10 +111,13 @@ struct TrackerEditorSheet: View {
         if let tracker {
             tracker.name = trimmedName
             tracker.levelColorHexes = chosenHexes
+            tracker.setKeyLabels(labels)
             tracker.touch()
         } else {
             let order = (notebook.activeTrackers.last?.order ?? -1) + 1
-            context.insert(Tracker(name: trimmedName, levelColorHexes: chosenHexes, order: order, notebook: notebook))
+            let created = Tracker(name: trimmedName, levelColorHexes: chosenHexes, order: order, notebook: notebook)
+            created.setKeyLabels(labels)
+            context.insert(created)
         }
         finish()
     }

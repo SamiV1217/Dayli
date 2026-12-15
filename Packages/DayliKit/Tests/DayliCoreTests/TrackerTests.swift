@@ -71,6 +71,16 @@ final class TrackerTests: XCTestCase {
         XCTAssertEqual(tracker.level(on: day), 3)
     }
 
+    func testKeyLabelsFallBackToLevelNumbers() {
+        let tracker = Tracker(name: "Move", levelColorHexes: TrackerPalette.all[0].hexes, order: 0, notebook: nil)
+        XCTAssertEqual(tracker.keyLabel(for: 2), "Level 2")
+
+        tracker.setKeyLabels(["  Walked ", "", "Ran"])
+        XCTAssertEqual(tracker.keyLabel(for: 1), "Walked")
+        XCTAssertEqual(tracker.keyLabel(for: 2), "Level 2")
+        XCTAssertEqual(tracker.keyLabel(for: 3), "Ran")
+    }
+
     func testPaletteNamesMatchStoredColors() {
         XCTAssertEqual(TrackerPalette.named(for: TrackerPalette.all[2].hexes)?.name, "Pink")
         XCTAssertNil(TrackerPalette.named(for: ["#000000", "#111111", "#222222"]))

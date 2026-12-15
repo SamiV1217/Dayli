@@ -223,8 +223,10 @@ versions SignInPad / SignInNoICloudPad.
   Tapping one opens `TrackerYearView`: a spreadsheet for the year, a column
   per month and a row per day, level shown as color and as a digit. A tap
   cycles a day none, 1, 2, 3, none (`TrackerLevel.next`, `Tracker.setLevel`)
-  and saves at once. There is no month view. A tracker has a name and one of
-  six named palettes (`TrackerPalette`), edited in `TrackerEditorSheet`.
+  and saves at once. There is no month view. A tracker has a name, one of
+  six named palettes (`TrackerPalette`) and a key under the grid: its three
+  level colors with the person's own words (`level1Label`...`level3Label`,
+  shown as "Level n" until set), all edited in `TrackerEditorSheet`.
   Cleared days are tombstones; `DuplicateResolver` keeps one entry per
   tracker per day. The optional month "Trackers" page is still to do.
 - [ ] Remaining pages (cover, workouts, schedule, month trackers page,

@@ -14,6 +14,11 @@ extension DayliSchemaV1 {
         @Attribute(.allowsCloudEncryption) public var name: String = ""
         /// Exactly three hex colors, lightest level first.
         public var levelColorHexes: [String] = ["#DCEFEA", "#5FB8A8", "#1B6B61"]
+        /// What each level means to the person ("Walked", "Ran"). Empty means
+        /// the key falls back to "Level n".
+        @Attribute(.allowsCloudEncryption) public var level1Label: String = ""
+        @Attribute(.allowsCloudEncryption) public var level2Label: String = ""
+        @Attribute(.allowsCloudEncryption) public var level3Label: String = ""
         public var order: Int = 0
 
         public var notebook: Notebook?
@@ -106,6 +111,27 @@ extension Tracker {
         } else {
             context.insert(TrackerEntry(day: day, level: level, tracker: self))
         }
+    }
+
+    /// The key's text for level 1...3: the person's own words, else "Level n".
+    public func keyLabel(for level: Int) -> String {
+        let custom: String
+        switch level {
+        case 1: custom = level1Label
+        case 2: custom = level2Label
+        case 3: custom = level3Label
+        default: return ""
+        }
+        let trimmed = custom.trimmingCharacters(in: .whitespaces)
+        return trimmed.isEmpty ? "Level \(level)" : trimmed
+    }
+
+    /// Sets the labels for levels 1...3 together; blanks are kept blank.
+    public func setKeyLabels(_ labels: [String]) {
+        let padded = (labels + ["", "", ""]).prefix(3).map { $0.trimmingCharacters(in: .whitespaces) }
+        level1Label = padded[0]
+        level2Label = padded[1]
+        level3Label = padded[2]
     }
 
     public func daysLogged(inMonth month: MonthKey) -> Int {

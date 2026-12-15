@@ -29,6 +29,7 @@ struct TrackerYearView: View {
                 Text(String(notebook.year))
                     .font(DayliFont.body(20, weight: .bold))
                 YearGrid(tracker: tracker, year: notebook.year, colors: colors, onTap: tap)
+                LevelKey(tracker: tracker, colors: colors)
                 if let saveError {
                     Label(saveError, systemImage: "exclamationmark.triangle")
                         .font(DayliFont.caption())
@@ -61,6 +62,37 @@ struct TrackerYearView: View {
         } catch {
             saveError = "Couldn't save that day. Try again."
         }
+    }
+}
+
+/// The key under the grid: each of the three colors with its number and the
+/// person's own label. Tapping a day cycles through these in order.
+private struct LevelKey: View {
+    let tracker: Tracker
+    let colors: [Color]
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 20) {
+            ForEach(1...3, id: \.self) { level in
+                HStack(spacing: 8) {
+                    RoundedRectangle(cornerRadius: 4, style: .continuous)
+                        .fill(colors[level - 1])
+                        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(DayliColor.sand, lineWidth: 0.5))
+                        .overlay {
+                            Text("\(level)")
+                                .font(DayliFont.caption(10))
+                                .foregroundStyle(level == 3 ? DayliColor.creamLight : DayliColor.ink)
+                        }
+                        .frame(width: 34, height: 25)
+                    Text(tracker.keyLabel(for: level))
+                        .font(DayliFont.caption(13))
+                        .foregroundStyle(DayliColor.ink)
+                        .lineLimit(2)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
