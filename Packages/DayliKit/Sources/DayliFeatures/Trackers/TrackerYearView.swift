@@ -159,7 +159,7 @@ private struct YearGrid: View {
                 .fill(level == 0 ? DayliColor.paper : colors[level - 1])
                 .overlay(
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
-                        .strokeBorder(day == today ? DayliColor.teal : DayliColor.sand, lineWidth: day == today ? 2 : 1)
+                        .strokeBorder(day == today ? DayliColor.teal : DayliColor.border, lineWidth: day == today ? 2 : 1)
                 )
                 .overlay {
                     if level > 0 && showNumbers {
