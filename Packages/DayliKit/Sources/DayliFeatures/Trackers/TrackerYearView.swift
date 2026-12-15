@@ -26,8 +26,6 @@ struct TrackerYearView: View {
                     seed: tracker.id.wobbleSeed,
                     fill: Color(hex: tracker.levelColorHexes[1])
                 )
-                Text(String(notebook.year))
-                    .font(DayliFont.body(20, weight: .bold))
                 YearGrid(tracker: tracker, year: notebook.year, colors: colors, onTap: tap)
                 LevelKey(tracker: tracker, colors: colors)
                 if let saveError {
