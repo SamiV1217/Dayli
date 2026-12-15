@@ -122,7 +122,7 @@ private struct YearGrid: View {
                 Color.clear.frame(width: 22, height: 1)
                 ForEach(1...12, id: \.self) { month in
                     Text(monthNames[month - 1])
-                        .font(DayliFont.caption(12))
+                        .font(DayliFont.caption(15))
                         .foregroundStyle(DayliColor.mutedInk)
                         // Three letters can be tight on a phone.
                         .lineLimit(1)
@@ -133,7 +133,7 @@ private struct YearGrid: View {
             ForEach(1...31, id: \.self) { dayNumber in
                 GridRow {
                     Text("\(dayNumber)")
-                        .font(DayliFont.caption(10))
+                        .font(DayliFont.caption(14))
                         .foregroundStyle(DayliColor.mutedInk)
                         .frame(width: 22, alignment: .trailing)
                         .accessibilityHidden(true)
