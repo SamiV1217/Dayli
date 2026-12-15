@@ -38,6 +38,7 @@ struct TrackerYearView: View {
         }
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
+        .backLabel("Trackers")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button { showingEditor = true } label: { Label("Edit \(tracker.name)", systemImage: "pencil") }

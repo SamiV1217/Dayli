@@ -45,6 +45,7 @@ struct TrackersPageView: View {
         }
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
+        .backLabel(notebook.title)
         .sheet(item: $editing) { subject in
             TrackerEditorSheet(notebook: notebook, tracker: subject.tracker)
         }
