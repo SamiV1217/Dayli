@@ -14,6 +14,7 @@ struct NotebooksView: View {
     private var notebooks: [Notebook]
 
     @State private var isCreating = false
+    @State private var showsSettings = false
 
     private let columns = [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 20)]
 
@@ -48,6 +49,9 @@ struct NotebooksView: View {
             ToolbarItem(placement: .principal) {
                 Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showsSettings = true } label: { Label("Settings", systemImage: "gearshape") }
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     isCreating = true
@@ -58,6 +62,9 @@ struct NotebooksView: View {
         }
         .sheet(isPresented: $isCreating) {
             NewNotebookSheet()
+        }
+        .sheet(isPresented: $showsSettings) {
+            AppSettingsView()
         }
     }
 

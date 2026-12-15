@@ -70,6 +70,7 @@ struct TrackerYearView: View {
 private struct LevelKey: View {
     let tracker: Tracker
     let colors: [Color]
+    @AppStorage(AppSettings.showColorNumbersKey) private var showNumbers = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 20) {
@@ -79,9 +80,11 @@ private struct LevelKey: View {
                         .fill(colors[level - 1])
                         .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(DayliColor.sand, lineWidth: 0.5))
                         .overlay {
-                            Text("\(level)")
-                                .font(DayliFont.caption(10))
-                                .foregroundStyle(level == 3 ? DayliColor.creamLight : DayliColor.ink)
+                            if showNumbers {
+                                Text("\(level)")
+                                    .font(DayliFont.caption(10))
+                                    .foregroundStyle(level == 3 ? DayliColor.creamLight : DayliColor.ink)
+                            }
                         }
                         .frame(width: 34, height: 25)
                     Text(tracker.keyLabel(for: level))
@@ -97,13 +100,14 @@ private struct LevelKey: View {
 }
 
 /// A spreadsheet of one year: a column per month, a row per day. Days a month
-/// doesn't have (30 February) are left blank. Each logged cell shows its
-/// level number as well as its color.
+/// doesn't have (30 February) are left blank. Logged cells show their level
+/// number too when "Show numbers on colors" is on in Settings.
 private struct YearGrid: View {
     let tracker: Tracker
     let year: Int
     let colors: [Color]
     let onTap: (Tracker, DayKey) -> Void
+    @AppStorage(AppSettings.showColorNumbersKey) private var showNumbers = false
 
     /// Cells are wider than tall, and narrow to fit a phone.
     private static let cellHeight: CGFloat = 25
@@ -158,7 +162,7 @@ private struct YearGrid: View {
                         .strokeBorder(day == today ? DayliColor.teal : DayliColor.sand, lineWidth: day == today ? 2 : 0.5)
                 )
                 .overlay {
-                    if level > 0 {
+                    if level > 0 && showNumbers {
                         Text("\(level)")
                             .font(DayliFont.caption(10))
                             .foregroundStyle(level == 3 ? DayliColor.creamLight : DayliColor.ink)

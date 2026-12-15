@@ -87,6 +87,10 @@ Project instructions.
   is the sum of expenses (per the design); income is one amount per month.
   Editing a carried bill line on the page marks it `isEditedLocally`;
   removing it there removes it from that month only.
+- **Accessibility setting:** "Show numbers on colors" (gear on the Notebooks
+  screen, `AppSettingsView`, `@AppStorage(AppSettings.showColorNumbersKey)`,
+  per device, off by default) draws 1/2/3 on tracker level colors. VoiceOver
+  always hears the level. Use it for any future color-coded level.
 - **Welcome:** shown once per device (`@AppStorage`), then an iCloud on/off
   screen. No sign-in; "I already use Dayli" leads to the same iCloud check,
   since an existing journal downloads by itself.

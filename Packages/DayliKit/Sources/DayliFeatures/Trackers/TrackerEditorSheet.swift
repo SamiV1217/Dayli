@@ -15,6 +15,7 @@ struct TrackerEditorSheet: View {
     @State private var name: String
     @State private var paletteName: String
     @State private var labels: [String]
+    @AppStorage(AppSettings.showColorNumbersKey) private var showNumbers = false
     @State private var saveFailed = false
     @State private var confirmingDelete = false
 
@@ -64,9 +65,11 @@ struct TrackerEditorSheet: View {
                                 .fill(Color(hex: chosenHexes[index]))
                                 .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(DayliColor.sand, lineWidth: 0.5))
                                 .overlay {
-                                    Text("\(index + 1)")
-                                        .font(DayliFont.caption(10))
-                                        .foregroundStyle(index == 2 ? DayliColor.creamLight : DayliColor.ink)
+                                    if showNumbers {
+                                        Text("\(index + 1)")
+                                            .font(DayliFont.caption(10))
+                                            .foregroundStyle(index == 2 ? DayliColor.creamLight : DayliColor.ink)
+                                    }
                                 }
                                 .frame(width: 34, height: 25)
                                 .accessibilityHidden(true)
