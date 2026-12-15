@@ -156,10 +156,10 @@ private struct YearGrid: View {
             onTap(tracker, day)
         } label: {
             RoundedRectangle(cornerRadius: 4, style: .continuous)
-                .fill(level == 0 ? DayliColor.background : colors[level - 1])
+                .fill(level == 0 ? DayliColor.paper : colors[level - 1])
                 .overlay(
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
-                        .strokeBorder(day == today ? DayliColor.teal : DayliColor.sand, lineWidth: day == today ? 2 : 0.5)
+                        .strokeBorder(day == today ? DayliColor.teal : DayliColor.sand, lineWidth: day == today ? 2 : 1)
                 )
                 .overlay {
                     if level > 0 && showNumbers {
