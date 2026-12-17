@@ -23,6 +23,13 @@ public enum AssetIDs {
         derived("dayli.tracker.banner.\(trackerID.uuidString)")
     }
 
+    /// The hand-drawn cover for one month. Derived from notebook and month
+    /// rather than the page, so duplicate Cover pages share one drawing and a
+    /// removed Cover gets its art back when added again.
+    public static func coverDrawingID(forNotebook notebookID: UUID, month: MonthKey) -> UUID {
+        derived("dayli.cover.\(notebookID.uuidString).\(month.rawValue)")
+    }
+
     private static func derived(_ name: String) -> UUID {
         let digest = SHA256.hash(data: Data(name.utf8))
         var bytes = Array(digest.prefix(16))
