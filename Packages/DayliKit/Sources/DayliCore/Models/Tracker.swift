@@ -47,13 +47,17 @@ extension DayliSchemaV1 {
         public var dayRaw: String = ""
         /// 1...3, matching `Tracker.levelColorHexes`. No entry means level 0.
         public var level: Int = 1
+        /// Nil for a day on the tracker's year grid. A day logged on a month's
+        /// Trackers page carries that page's ID, so the two stay separate.
+        public var pageID: UUID?
 
         public var tracker: Tracker?
 
-        public init(day: DayKey, level: Int, tracker: Tracker?) {
+        public init(day: DayKey, level: Int, tracker: Tracker?, pageID: UUID? = nil) {
             self.dayRaw = day.rawValue
             self.level = min(max(level, 1), 3)
             self.tracker = tracker
+            self.pageID = pageID
         }
 
         public var day: DayKey? { DayKey(rawValue: dayRaw) }
@@ -119,11 +123,15 @@ extension Tracker {
         set { bannerStyleRaw = newValue.rawValue }
     }
 
-    private var liveEntries: [TrackerEntry] { (entries ?? []).filter { $0.deletedAt == nil } }
+    /// Live entries for the year grid (`page` nil) or for one month page.
+    private func liveEntries(onPage page: UUID?) -> [TrackerEntry] {
+        (entries ?? []).filter { $0.deletedAt == nil && $0.pageID == page }
+    }
 
-    /// 0 when nothing is logged for the day.
-    public func level(on day: DayKey) -> Int {
-        liveEntries
+    /// 0 when nothing is logged for the day. `page` is a month Trackers
+    /// page's ID, or nil for the year grid.
+    public func level(on day: DayKey, page: UUID? = nil) -> Int {
+        liveEntries(onPage: page)
             .filter { $0.dayRaw == day.rawValue }
             .max { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }?
             .level ?? 0
@@ -132,15 +140,15 @@ extension Tracker {
     /// Logs a day at `level` (0 clears it). Cleared days become tombstones, as
     /// everywhere else, so the clear syncs.
     @MainActor
-    public func setLevel(_ level: Int, on day: DayKey, in context: ModelContext) {
-        let existing = liveEntries.filter { $0.dayRaw == day.rawValue }
+    public func setLevel(_ level: Int, on day: DayKey, page: UUID? = nil, in context: ModelContext) {
+        let existing = liveEntries(onPage: page).filter { $0.dayRaw == day.rawValue }
         if level <= 0 {
             existing.forEach { $0.markDeleted() }
         } else if let entry = existing.first {
             entry.level = min(level, 3)
             entry.touch()
         } else {
-            context.insert(TrackerEntry(day: day, level: level, tracker: self))
+            context.insert(TrackerEntry(day: day, level: level, tracker: self, pageID: page))
         }
     }
 
@@ -165,11 +173,11 @@ extension Tracker {
         level3Label = padded[2]
     }
 
-    public func daysLogged(inMonth month: MonthKey) -> Int {
-        Set(liveEntries.filter { $0.dayRaw.hasPrefix(month.rawValue) }.map(\.dayRaw)).count
+    public func daysLogged(inMonth month: MonthKey, page: UUID? = nil) -> Int {
+        Set(liveEntries(onPage: page).filter { $0.dayRaw.hasPrefix(month.rawValue) }.map(\.dayRaw)).count
     }
 
     public func daysLogged(inYear year: Int) -> Int {
-        Set(liveEntries.filter { $0.dayRaw.hasPrefix("\(year)-") }.map(\.dayRaw)).count
+        Set(liveEntries(onPage: nil).filter { $0.dayRaw.hasPrefix("\(year)-") }.map(\.dayRaw)).count
     }
 }

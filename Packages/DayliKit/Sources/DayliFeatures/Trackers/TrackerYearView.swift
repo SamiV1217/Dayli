@@ -23,7 +23,7 @@ struct TrackerYearView: View {
             VStack(spacing: 16) {
                 TrackerBannerView(tracker: tracker)
                 YearGrid(tracker: tracker, year: notebook.year, colors: colors, onTap: tap)
-                LevelKey(tracker: tracker, colors: colors)
+                LevelKey(labels: (1...3).map { tracker.keyLabel(for: $0) }, colors: colors)
                 if let saveError {
                     Label(saveError, systemImage: "exclamationmark.triangle")
                         .font(DayliFont.caption())
@@ -62,10 +62,16 @@ struct TrackerYearView: View {
 
 /// The key under the grid: each of the three colors with its number and the
 /// person's own label. Tapping a day cycles through these in order.
-private struct LevelKey: View {
-    let tracker: Tracker
+struct LevelKey: View {
+    /// The text for levels 1...3.
+    let labels: [String]
     let colors: [Color]
     @AppStorage(AppSettings.showColorNumbersKey) private var showNumbers = false
+
+    init(labels: [String], colors: [Color]) {
+        self.labels = labels
+        self.colors = colors
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 20) {
@@ -82,7 +88,7 @@ private struct LevelKey: View {
                             }
                         }
                         .frame(width: 34, height: 25)
-                    Text(tracker.keyLabel(for: level))
+                    Text(labels[level - 1])
                         .font(DayliFont.caption(13))
                         .foregroundStyle(DayliColor.ink)
                         .lineLimit(2)

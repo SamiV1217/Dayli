@@ -239,8 +239,18 @@ versions SignInPad / SignInNoICloudPad.
   `TrackerBannerView` loads its thumbnail. A drawn banner is only the picture:
   the person draws the title too (the name still labels it for VoiceOver).
   Cleared days are tombstones; `DuplicateResolver` keeps one entry per
-  tracker per day. The optional month "Trackers" page is still to do.
-- [ ] Remaining pages (cover, workouts, schedule, month trackers page,
+  tracker per day (per scope, see below).
+- [x] Trackers (month page): the optional month page (`TrackersMonthPageView`)
+  has a chip per notebook tracker and one calendar for the chosen tracker,
+  lined up with real weekdays; a tap cycles a day's level and saves at once.
+  What is logged there belongs to the page (`TrackerEntry.pageID`, nil = the
+  tracker's year grid), so month pages and the year grid never change each
+  other; `Tracker.level(on:page:)` / `setLevel(_:on:page:in:)` take the scope.
+  The palette button on the page opens `TrackersPageSettingsSheet`: a color
+  set and key labels for the chosen tracker on this page only
+  (`TrackersPageSettings` in `Page.payload`, per tracker ID; anything left
+  blank follows the tracker).
+- [ ] Remaining pages (cover, workouts, schedule,
   cycle, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.
