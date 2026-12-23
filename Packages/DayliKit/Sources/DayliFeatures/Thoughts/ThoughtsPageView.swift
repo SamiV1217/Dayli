@@ -19,12 +19,9 @@ struct ThoughtsPageView: View {
     @State private var draft = Draft()
     @State private var saveError: String?
 
-    /// The inks offered while writing: every writing ink, not the drawing ones.
-    static let inks = Array(DayliColor.inks.prefix(5))
-
     struct Draft {
         var text = NSAttributedString()
-        var inkHex = ThoughtsPageView.inks[0].hex
+        var inkHex = DayliColor.inks[0].hex
     }
 
     private var entry: JournalEntry? { notebook.thoughtsEntry(for: month) }
@@ -43,14 +40,15 @@ struct ThoughtsPageView: View {
                     .foregroundStyle(DayliColor.danger)
             }
             if isEditing {
-                InkPicker(inks: Self.inks, selectedHex: $draft.inkHex)
+                InkPicker(inks: DayliColor.inks, selectedHex: $draft.inkHex)
             }
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 12)
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(isEditing)
+        .monthHeaderBar(hex: notebook.colorHex(for: month))
+        .preference(key: BlocksBackKey.self, value: isCurrentPage && isEditing)
         .toolbar { toolbar }
     }
 
@@ -80,10 +78,17 @@ struct ThoughtsPageView: View {
         .overlay(alignment: .leading) { BinderHoles() }
     }
 
+    @Environment(\.isCurrentPage) private var isCurrentPage
+
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if isCurrentPage { pageToolbar }
+    }
+
+    @ToolbarContentBuilder
+    private var pageToolbar: some ToolbarContent {
         ToolbarItem(placement: .principal) {
-            PageTitle("Thoughts", size: 30)
+            MonthHeaderTitle(text: "Thoughts", hex: notebook.colorHex(for: month))
         }
         if isEditing {
             ToolbarItem(placement: .cancellationAction) {
@@ -150,25 +155,49 @@ private struct InkPicker: View {
     @Binding var selectedHex: String
 
     var body: some View {
-        HStack(spacing: 4) {
+        // Scrolls only on screens too narrow for every pen.
+        ViewThatFits(in: .horizontal) {
+            swatches
+            ScrollView(.horizontal, showsIndicators: false) { swatches }
+        }
+        .background(Capsule().fill(DayliColor.ink))
+        .clipShape(Capsule())
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Text color")
+    }
+
+    private var swatches: some View {
+        HStack(spacing: 2) {
             ForEach(inks.indices, id: \.self) { index in
                 let ink = inks[index]
                 let selected = ink.hex == selectedHex
                 Button {
                     selectedHex = ink.hex
                 } label: {
+                    // The selected pen grows a separate outer ring and a
+                    // check, so it doesn't rely on a color that a pen might
+                    // share. The thin ring keeps dark pens visible.
                     Circle()
-                        // Dark ink would vanish on the dark strip, so its
-                        // swatch is drawn light, as in the design.
-                        .fill(ink.hex == DayliColor.inks[0].hex ? DayliColor.creamLight : Color(hex: ink.hex))
-                        .overlay(
-                            Circle().strokeBorder(
-                                selected ? DayliColor.orange : DayliColor.creamLight.opacity(0.6),
-                                lineWidth: selected ? 3 : 2
-                            )
-                        )
+                        .fill(Color(hex: ink.hex))
+                        .overlay(Circle().strokeBorder(DayliColor.creamLight.opacity(0.6), lineWidth: 1.5))
+                        .overlay {
+                            if selected {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 14, weight: .bold))
+                                    .foregroundStyle(.white)
+                            }
+                        }
                         .frame(width: 28, height: 28)
                         .frame(width: 44, height: 44)
+                        .overlay {
+                            if selected {
+                                Circle()
+                                    .strokeBorder(DayliColor.creamLight, lineWidth: 3)
+                                    .frame(width: 40, height: 40)
+                            }
+                        }
+                    // The whole 44pt square takes taps, not just the dot.
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(ink.name)
@@ -177,9 +206,6 @@ private struct InkPicker: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 8)
-        .background(Capsule().fill(DayliColor.ink))
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Text color")
     }
 }
 

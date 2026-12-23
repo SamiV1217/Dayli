@@ -52,4 +52,4 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         # Needed once the Schedule page reads iOS Calendar (EventKit full access, read-only use).
-        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "Dayli shows your calendar events on your Schedule pages. It never changes your calendars."
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "Dayli shows your calendar events on your Week and Schedule pages. It never changes your calendars."

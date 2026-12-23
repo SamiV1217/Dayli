@@ -81,7 +81,11 @@ public final class AssetStore {
     }
 
     private func blob(_ id: UUID) -> AssetBlob? {
-        var descriptor = FetchDescriptor<AssetBlob>(predicate: #Predicate<AssetBlob> { $0.id == id })
+        // Two devices can each create a blob for a derived ID: newest wins.
+        var descriptor = FetchDescriptor<AssetBlob>(
+            predicate: #Predicate<AssetBlob> { $0.id == id },
+            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
+        )
         descriptor.fetchLimit = 1
         return try? context.fetch(descriptor).first
     }

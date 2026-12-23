@@ -27,7 +27,6 @@ struct MoodPageView: View {
         let entries = entriesByDay
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                PageTitle("Mood · \(month.name())")
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(month.days, id: \.self) { day in
                         let entry = entries[day.rawValue]
@@ -45,6 +44,7 @@ struct MoodPageView: View {
         }
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
+        .monthHeader("Mood", hex: notebook.colorHex(for: month))
         .sheet(item: $editingDay) { day in
             MoodDayEditor(
                 day: day,

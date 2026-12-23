@@ -22,17 +22,23 @@ public enum DuplicateResolver {
             removed += resolveMoodEntries(in: notebook)
             removed += resolveBillLines(in: notebook)
             removed += resolveThoughts(in: notebook)
+            removed += resolveDayNotes(in: notebook)
         }
         if removed > 0 { try? context.save() }
         return removed
     }
 
-    /// One page per kind per month. Keeps the earliest-created page, which is
-    /// the one either device saw first.
+    /// One page per kind per month, except Week pages: a month can hold one
+    /// per week, so those are duplicates only when they show the same week.
+    /// Keeps the earliest-created page, which is the one either device saw
+    /// first.
     @MainActor
     static func resolvePages(in notebook: Notebook) -> Int {
         let live = (notebook.pages ?? []).filter { $0.deletedAt == nil }
-        return tombstoneDuplicates(Dictionary(grouping: live) { "\($0.monthRaw)|\($0.kindRaw)" }) { a, b in
+        return tombstoneDuplicates(Dictionary(grouping: live) { page in
+            let week = page.weekStart.map { "|\($0.rawValue)" } ?? ""
+            return "\(page.monthRaw)|\(page.kindRaw)\(week)"
+        }) { a, b in
             (a.createdAt, a.id.uuidString) < (b.createdAt, b.id.uuidString)
         }
     }
@@ -64,6 +70,15 @@ public enum DuplicateResolver {
     static func resolveThoughts(in notebook: Notebook) -> Int {
         let live = (notebook.journalEntries ?? []).filter { $0.deletedAt == nil && $0.kind == .thoughts }
         return tombstoneDuplicates(Dictionary(grouping: live, by: \.monthRaw)) { a, b in
+            (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
+        }
+    }
+
+    /// One Week page note per day. Keeps the most recently edited one.
+    @MainActor
+    static func resolveDayNotes(in notebook: Notebook) -> Int {
+        let live = (notebook.journalEntries ?? []).filter { $0.deletedAt == nil && $0.kind == .note && $0.dayRaw != nil }
+        return tombstoneDuplicates(Dictionary(grouping: live) { $0.dayRaw! }) { a, b in
             (a.updatedAt, a.id.uuidString) > (b.updatedAt, b.id.uuidString)
         }
     }
