@@ -17,6 +17,12 @@ public enum AssetIDs {
         derived("dayli.birthdays.\(notebookID.uuidString)")
     }
 
+    /// The hand-drawn banner for a tracker. Derived from the tracker's ID, so
+    /// the tracker needs no field for it and every device finds the same asset.
+    public static func trackerBannerDrawingID(forTracker trackerID: UUID) -> UUID {
+        derived("dayli.tracker.banner.\(trackerID.uuidString)")
+    }
+
     private static func derived(_ name: String) -> UUID {
         let digest = SHA256.hash(data: Data(name.utf8))
         var bytes = Array(digest.prefix(16))

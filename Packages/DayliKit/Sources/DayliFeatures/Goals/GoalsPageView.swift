@@ -264,7 +264,7 @@ private struct GoalsHeader: ViewModifier {
         } else {
             content
                 .navigationTitle("Year goals")
-                .navigationBarBackButtonHidden(isEditing)
+                .backLabel(notebook.title, blocked: isEditing)
         }
     }
 }

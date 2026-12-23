@@ -87,6 +87,10 @@ Project instructions.
   is the sum of expenses (per the design); income is one amount per month.
   Editing a carried bill line on the page marks it `isEditedLocally`;
   removing it there removes it from that month only.
+- **Accessibility setting:** "Show numbers on colors" (gear on the Notebooks
+  screen, `AppSettingsView`, `@AppStorage(AppSettings.showColorNumbersKey)`,
+  per device, off by default) draws 1/2/3 on tracker level colors. VoiceOver
+  always hears the level. Use it for any future color-coded level.
 - **Welcome:** shown once per device (`@AppStorage`), then an iCloud on/off
   screen. No sign-in; "I already use Dayli" leads to the same iCloud check,
   since an existing journal downloads by itself.
@@ -216,7 +220,27 @@ versions SignInPad / SignInNoICloudPad.
   no page (`isYearGoal`, `Notebook.yearGoals`), since the notebook is the
   year. `GoalsPageView` serves both: with a page and month it is a month's
   page, with neither it is Year goals (plain title, Back hidden while editing).
-- [ ] Remaining pages (cover, workouts, schedule, trackers,
+- [x] Trackers (year card): a landing page (`TrackersPageView`) lists any
+  number of trackers as hand-drawn banners (`TrackerBanner`, `HandDrawn.swift`:
+  a wobbly swallowtail ribbon in the tracker's middle color with a double
+  squiggle, seeded from the tracker's id so it looks the same every launch).
+  Tapping one opens `TrackerYearView`: a spreadsheet for the year, a column
+  per month and a row per day, level shown as color and as a digit. A tap
+  cycles a day none, 1, 2, 3, none (`TrackerLevel.next`, `Tracker.setLevel`)
+  and saves at once. There is no month view. A tracker has a name, one of
+  six named palettes (`TrackerPalette`) and a key under the grid: its three
+  level colors with the person's own words (`level1Label`...`level3Label`,
+  shown as "Level n" until set), all edited in `TrackerEditorSheet`.
+  A tracker's banner is a ready-made style (`TrackerBannerStyle`: swallowtail,
+  flag, scroll, tape, underline; `Tracker.bannerStyleRaw`) or one the person
+  drew in `TrackerBannerDrawingSheet`, picked in the editor's Banner section.
+  The drawing is an asset whose ID is derived from the tracker
+  (`AssetIDs.trackerBannerDrawingID`), so the tracker needs no field for it;
+  `TrackerBannerView` loads its thumbnail. A drawn banner is only the picture:
+  the person draws the title too (the name still labels it for VoiceOver).
+  Cleared days are tombstones; `DuplicateResolver` keeps one entry per
+  tracker per day. The optional month "Trackers" page is still to do.
+- [ ] Remaining pages (cover, workouts, schedule, month trackers page,
   cycle, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.

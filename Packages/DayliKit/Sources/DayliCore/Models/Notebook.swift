@@ -125,6 +125,11 @@ extension DayliSchemaV1 {
                 .sorted { ($0.order, $0.createdAt, $0.id.uuidString) < ($1.order, $1.createdAt, $1.id.uuidString) }
         }
 
+        /// This notebook's live trackers, in display order.
+        public var activeTrackers: [Tracker] {
+            (trackers ?? []).filter { $0.deletedAt == nil }.sorted { ($0.order, $0.createdAt) < ($1.order, $1.createdAt) }
+        }
+
         /// The Year goals page's goals, in order.
         public var yearGoals: [GoalItem] {
             (goalItems ?? [])
