@@ -33,6 +33,7 @@ public enum DayliSchemaV1: VersionedSchema {
             RecurringBill.self,
             Birthday.self,
             BestOfItem.self,
+            GoalItem.self,
             JournalEntry.self,
             AssetBlob.self,
         ]
@@ -57,5 +58,6 @@ public typealias FinanceItem = DayliSchemaV1.FinanceItem
 public typealias RecurringBill = DayliSchemaV1.RecurringBill
 public typealias Birthday = DayliSchemaV1.Birthday
 public typealias BestOfItem = DayliSchemaV1.BestOfItem
+public typealias GoalItem = DayliSchemaV1.GoalItem
 public typealias JournalEntry = DayliSchemaV1.JournalEntry
 public typealias AssetBlob = DayliSchemaV1.AssetBlob
