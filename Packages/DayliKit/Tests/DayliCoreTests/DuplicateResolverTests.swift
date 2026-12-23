@@ -83,6 +83,22 @@ final class DuplicateResolverTests: XCTestCase {
         XCTAssertEqual(notebook.thoughtsEntry(for: month)?.id, newer.id)
     }
 
+    func testGratitudeLinesAreOrderedAndNeverDuplicates() throws {
+        let notebook = DefaultContent.makeNotebook(title: "2026", year: 2026, in: context)
+        let month = MonthKey(year: 2026, month: 11)!
+        let second = JournalEntry(kind: .gratitude, month: month, notebook: notebook)
+        second.order = 1
+        let first = JournalEntry(kind: .gratitude, month: month, notebook: notebook)
+        first.order = 0
+        let removed = JournalEntry(kind: .gratitude, month: month, notebook: notebook)
+        removed.markDeleted()
+        let otherMonth = JournalEntry(kind: .gratitude, month: MonthKey(year: 2026, month: 12)!, notebook: notebook)
+        [second, first, removed, otherMonth].forEach(context.insert)
+
+        XCTAssertEqual(notebook.gratitudeItems(for: month).map(\.id), [first.id, second.id])
+        XCTAssertEqual(DuplicateResolver.resolve(in: context), 0)
+    }
+
     func testDifferentDaysAndKindsAreNotDuplicates() throws {
         let notebook = DefaultContent.makeNotebook(title: "2026", year: 2026, in: context)
         DefaultContent.addDefaultPages(for: MonthKey(year: 2026, month: 1)!, to: notebook, in: context)

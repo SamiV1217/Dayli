@@ -97,8 +97,21 @@ extension DayliSchemaV1 {
         /// page id, so it survives `DuplicateResolver` keeping the other
         /// device's copy of the page.
         public func thoughtsEntry(for month: MonthKey) -> JournalEntry? {
+            monthEntry(.thoughts, for: month)
+        }
+
+        /// The month's gratitude list, in order: one entry per line. A line is
+        /// its own record, so two devices adding lines never overwrite each
+        /// other (no duplicates to resolve).
+        public func gratitudeItems(for month: MonthKey) -> [JournalEntry] {
             (journalEntries ?? [])
-                .filter { $0.deletedAt == nil && $0.kind == .thoughts && $0.monthRaw == month.rawValue }
+                .filter { $0.deletedAt == nil && $0.kind == .gratitude && $0.monthRaw == month.rawValue }
+                .sorted { ($0.order, $0.createdAt, $0.id.uuidString) < ($1.order, $1.createdAt, $1.id.uuidString) }
+        }
+
+        private func monthEntry(_ kind: JournalKind, for month: MonthKey) -> JournalEntry? {
+            (journalEntries ?? [])
+                .filter { $0.deletedAt == nil && $0.kind == kind && $0.monthRaw == month.rawValue }
                 .max { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }
         }
 
