@@ -20,4 +20,23 @@ final class GoalTests: XCTestCase {
         XCTAssertEqual(notebook.goals(on: pageA).map(\.title), ["Read two books", "Run 5k"])
         XCTAssertEqual(DuplicateResolver.resolve(in: context), 0)
     }
+
+    func testYearGoalsBelongToTheNotebookNotAMonthPage() throws {
+        let container = try DayliStore.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let notebook = DefaultContent.makeNotebook(title: "2026", year: 2026, in: context)
+        let other = DefaultContent.makeNotebook(title: "2027", year: 2027, in: context)
+        let month = MonthKey(year: 2026, month: 3)!
+        let later = GoalItem(yearGoal: "Learn to sail", order: 1, notebook: notebook)
+        let sooner = GoalItem(yearGoal: "Save for a trip", order: 0, notebook: notebook)
+        let removed = GoalItem(yearGoal: "Dropped", notebook: notebook)
+        removed.markDeleted()
+        let monthGoal = GoalItem(month: month, pageID: UUID(), title: "Run a 5k", notebook: notebook)
+        let otherYear = GoalItem(yearGoal: "Elsewhere", notebook: other)
+        [later, sooner, removed, monthGoal, otherYear].forEach(context.insert)
+
+        XCTAssertEqual(notebook.yearGoals.map(\.title), ["Save for a trip", "Learn to sail"])
+        XCTAssertTrue(sooner.isYearGoal)
+        XCTAssertFalse(monthGoal.isYearGoal)
+    }
 }

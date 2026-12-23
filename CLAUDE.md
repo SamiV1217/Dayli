@@ -210,8 +210,12 @@ versions SignInPad / SignInNoICloudPad.
   `isDone`, `order`, tied to the page by `pageID`; `Notebook.goals(on:)`,
   `GoalsPageView`). Ticking while reading saves at once; the pencil opens a
   draft (✓ writes, ✕ drops). `GoalItem` was added to schema V1 in place
-  (nothing deployed to CloudKit Production yet). The year-level "Year goals"
-  card is still to do.
+  (nothing deployed to CloudKit Production yet).
+- [x] Year goals: the same checklist for the whole year, from the "Year goals"
+  card on the notebook screen. A year goal is a `GoalItem` with no month and
+  no page (`isYearGoal`, `Notebook.yearGoals`), since the notebook is the
+  year. `GoalsPageView` serves both: with a page and month it is a month's
+  page, with neither it is Year goals (plain title, Back hidden while editing).
 - [ ] Remaining pages (cover, workouts, schedule, trackers,
   cycle, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,

@@ -3,7 +3,9 @@ import SwiftData
 import DayliCore
 import DayliDesignSystem
 
-/// The month's Goals page: a checklist, one `GoalItem` per line.
+/// A Goals page: a checklist, one `GoalItem` per line. With a `page` and
+/// `month` it is a month's Goals page; with neither it is the notebook's
+/// Year goals page.
 ///
 /// Reading is the default, and a goal can be ticked off right there. The
 /// pencil switches to editing, which works on a draft: ✓ writes it, ✕ drops
@@ -12,9 +14,9 @@ struct GoalsPageView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.isCurrentPage) private var isCurrentPage
 
-    let page: Page
+    var page: Page?
     let notebook: Notebook
-    let month: MonthKey
+    var month: MonthKey?
 
     @State private var isEditing = false
     @State private var draft: [Line] = []
@@ -29,7 +31,11 @@ struct GoalsPageView: View {
         var isDone = false
     }
 
-    private var saved: [GoalItem] { notebook.goals(on: page.id) }
+    private var saved: [GoalItem] {
+        page.map { notebook.goals(on: $0.id) } ?? notebook.yearGoals
+    }
+
+    private var isYear: Bool { month == nil }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -44,7 +50,7 @@ struct GoalsPageView: View {
         .padding(.bottom, 12)
         .dayliBackground()
         .navigationBarTitleDisplayMode(.inline)
-        .monthHeaderBar(hex: notebook.colorHex(for: month))
+        .modifier(GoalsHeader(notebook: notebook, month: month, isEditing: isEditing))
         .preference(key: BlocksBackKey.self, value: isCurrentPage && isEditing)
         .toolbar { if isCurrentPage { pageToolbar } }
     }
@@ -59,7 +65,7 @@ struct GoalsPageView: View {
                         editRow($line)
                     }
                 } else if saved.isEmpty {
-                    Text("No goals yet. Tap the pencil to add one.")
+                    Text(isYear ? "No goals for the year yet. Tap the pencil to add one." : "No goals yet. Tap the pencil to add one.")
                         .font(DayliFont.body())
                         .foregroundStyle(DayliColor.mutedInk)
                 } else {
@@ -118,7 +124,7 @@ struct GoalsPageView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Done")
             .accessibilityValue(line.wrappedValue.isDone ? "On" : "Off")
-            TextField("A goal for this month", text: line.text, axis: .vertical)
+            TextField(isYear ? "A goal for this year" : "A goal for this month", text: line.text, axis: .vertical)
                 .font(DayliFont.handwriting(26))
                 .foregroundStyle(DayliColor.ink)
                 .focused($focusedLine, equals: line.wrappedValue.id)
@@ -156,8 +162,10 @@ struct GoalsPageView: View {
 
     @ToolbarContentBuilder
     private var pageToolbar: some ToolbarContent {
-        ToolbarItem(placement: .principal) {
-            MonthHeaderTitle(text: "Goals", hex: notebook.colorHex(for: month))
+        if let month {
+            ToolbarItem(placement: .principal) {
+                MonthHeaderTitle(text: "Goals", hex: notebook.colorHex(for: month))
+            }
         }
         if isEditing {
             ToolbarItem(placement: .cancellationAction) {
@@ -224,7 +232,12 @@ struct GoalsPageView: View {
                         item.touch()
                     }
                 } else {
-                    let item = GoalItem(month: month, pageID: page.id, title: text, order: position, notebook: notebook)
+                    let item: GoalItem
+                    if let page, let month {
+                        item = GoalItem(month: month, pageID: page.id, title: text, order: position, notebook: notebook)
+                    } else {
+                        item = GoalItem(yearGoal: text, order: position, notebook: notebook)
+                    }
                     item.isDone = line.isDone
                     context.insert(item)
                 }
@@ -234,6 +247,24 @@ struct GoalsPageView: View {
             isEditing = false
         } catch {
             saveError = "Couldn't save your goals. Try again."
+        }
+    }
+}
+
+/// A month's Goals page paints the month's color; the Year goals page has a
+/// plain title and hides Back while editing, so a draft isn't lost.
+private struct GoalsHeader: ViewModifier {
+    let notebook: Notebook
+    let month: MonthKey?
+    let isEditing: Bool
+
+    func body(content: Content) -> some View {
+        if let month {
+            content.monthHeaderBar(hex: notebook.colorHex(for: month))
+        } else {
+            content
+                .navigationTitle("Year goals")
+                .navigationBarBackButtonHidden(isEditing)
         }
     }
 }
