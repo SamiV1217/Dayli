@@ -161,4 +161,58 @@ final class BillStopTests: XCTestCase {
         BillEditor.stop(gym, after: MonthKey(year: 2026, month: 10)!, context: context)
         XCTAssertEqual(lines.map(\.isTombstoned), [false, false, true, true])
     }
+
+    /// A bill from September on, with `opened` months already on Finances
+    /// pages, stopped after October.
+    private func stoppedGym(opened: ClosedRange<Int>) throws -> (gym: RecurringBill, notebook: Notebook, context: ModelContext) {
+        container = try DayliStore.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let notebook = DefaultContent.makeNotebook(title: "2026", year: 2026, in: context)
+        let gym = RecurringBill(title: "Gym", amount: Money(cents: 4_000, currencyCode: "USD"),
+                                recurrence: .monthly, start: month(9))
+        context.insert(gym)
+        for number in opened { BillCarryForward.addDueBills(for: month(number), in: notebook, context: context) }
+        BillEditor.stop(gym, after: month(10), context: context)
+        return (gym, notebook, context)
+    }
+
+    private var container: ModelContainer!
+    private func month(_ number: Int) -> MonthKey { MonthKey(year: 2026, month: number)! }
+
+    func testNewScheduleRestartsAStoppedBill() throws {
+        let (gym, notebook, context) = try stoppedGym(opened: 9...10)
+
+        BillEditor.apply(.init(recurrence: .everyNMonths(2), scheduleStart: month(10)),
+                         to: gym, scope: .fromMonth(month(10)), context: context)
+        XCTAssertEqual(gym.nextDue(onOrAfter: month(11)), month(12))
+        XCTAssertTrue(BillCarryForward.addDueBills(for: month(11), in: notebook, context: context).isEmpty)
+        XCTAssertEqual(BillCarryForward.addDueBills(for: month(12), in: notebook, context: context).map(\.title), ["Gym"])
+    }
+
+    func testRestartedBillReturnsToMonthsAlreadyOpened() throws {
+        let (gym, notebook, context) = try stoppedGym(opened: 9...12)
+
+        BillEditor.apply(.init(recurrence: .everyNMonths(2), scheduleStart: month(10)),
+                         to: gym, scope: .fromMonth(month(10)), context: context)
+        XCTAssertEqual(BillCarryForward.addDueBills(for: month(12), in: notebook, context: context).map(\.title), ["Gym"])
+        XCTAssertTrue(BillCarryForward.addDueBills(for: month(12), in: notebook, context: context).isEmpty)
+    }
+
+    func testRestartKeepsALineThePersonDeletedAway() throws {
+        let (gym, notebook, context) = try stoppedGym(opened: 9...10)
+        let october = (notebook.financeItems ?? []).first { $0.monthRaw == month(10).rawValue }
+        october?.markDeleted()
+
+        BillEditor.apply(.init(recurrence: .everyNMonths(2), scheduleStart: month(10)),
+                         to: gym, scope: .fromMonth(month(10)), context: context)
+        XCTAssertTrue(BillCarryForward.addDueBills(for: month(10), in: notebook, context: context).isEmpty)
+    }
+
+    func testRenamingAStoppedBillLeavesItStopped() throws {
+        let (gym, notebook, context) = try stoppedGym(opened: 9...10)
+
+        BillEditor.apply(.init(title: "Old gym"), to: gym, scope: .allMonths, context: context)
+        XCTAssertEqual(gym.endMonth, month(10))
+        XCTAssertTrue(BillCarryForward.addDueBills(for: month(11), in: notebook, context: context).isEmpty)
+    }
 }

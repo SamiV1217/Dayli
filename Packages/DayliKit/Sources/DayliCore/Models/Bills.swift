@@ -189,7 +189,8 @@ public enum BillEditor {
     /// - Lines the person edited by hand (`isEditedLocally`) keep their edits.
     /// - A schedule change always applies from the scope's first month on (or
     ///   from `today` for `.allMonths`), never to past months: already-created
-    ///   future lines that are no longer due are removed.
+    ///   future lines that are no longer due are removed. It also restarts a
+    ///   stopped bill.
     @MainActor
     public static func apply(_ changes: Changes, to bill: RecurringBill, scope: BillChangeScope,
                              today: MonthKey = MonthKey(.now), context: ModelContext) {
@@ -201,6 +202,7 @@ public enum BillEditor {
         if let recurrence = changes.recurrence {
             bill.recurrence = recurrence
             if let start = changes.scheduleStart { bill.startMonthRaw = start.rawValue }
+            bill.endMonthRaw = nil
         }
         bill.touch()
 
@@ -223,7 +225,7 @@ public enum BillEditor {
             if line.isEditedLocally { continue }
 
             if changes.recurrence != nil, month >= scheduleFrom, !bill.isDue(in: month) {
-                line.markDeleted()
+                removeCopy(line)
                 continue
             }
             if let title = changes.title { line.title = title }
@@ -249,9 +251,17 @@ extension BillEditor {
         ))) ?? []
         for line in lines where !line.isEditedLocally {
             if let lineMonth = MonthKey(rawValue: line.monthRaw), lineMonth > month {
-                line.markDeleted()
+                removeCopy(line)
             }
         }
+    }
+
+    /// Removes a line because its bill isn't due that month. Unlinking it from
+    /// the bill lets `BillCarryForward` add the bill again if it comes due
+    /// later; a line the person deleted keeps its link and stays away.
+    private static func removeCopy(_ line: FinanceItem) {
+        line.recurringBillID = nil
+        line.markDeleted()
     }
 }
 
