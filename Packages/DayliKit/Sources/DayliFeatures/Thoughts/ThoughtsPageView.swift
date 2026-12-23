@@ -150,7 +150,7 @@ struct ThoughtsPageView: View {
 }
 
 /// The ink strip shown while writing: an ink-colored capsule of swatches.
-private struct InkPicker: View {
+struct InkPicker: View {
     let inks: [(name: String, hex: String)]
     @Binding var selectedHex: String
 
@@ -210,7 +210,7 @@ private struct InkPicker: View {
 }
 
 /// The notebook's punched holes down the left edge of the paper.
-private struct BinderHoles: View {
+struct BinderHoles: View {
     var body: some View {
         VStack(spacing: 166) {
             ForEach(0..<3, id: \.self) { _ in

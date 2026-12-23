@@ -16,6 +16,8 @@ struct DayNoteEditor: View {
     let pageID: UUID
     let notebook: Notebook
     let existing: JournalEntry?
+    /// `.note` on a Week page, `.vacation` on a trip.
+    let kind: JournalKind
 
     @State private var draft: Draft
     @State private var isDrawingLoaded = false
@@ -23,43 +25,48 @@ struct DayNoteEditor: View {
 
     struct Draft {
         var text: String
+        /// Pen-colored writing, used on a trip (see `usesPens`).
+        var rich = NSAttributedString()
+        var inkHex = DayliColor.inks[0].hex
         var drawing = PKDrawing()
         var drawingChanged = false
+        /// A trip entry is written first; the drawing is opt-in.
+        var showsDrawing = false
     }
 
-    init(day: DayKey, pageID: UUID, notebook: Notebook, existing: JournalEntry?) {
+    /// Trip entries are written in pen colors like the Thoughts page, with a
+    /// drawing as an extra. Week notes keep the short text field and canvas.
+    private var usesPens: Bool { kind == .vacation }
+
+    init(day: DayKey, pageID: UUID, notebook: Notebook, existing: JournalEntry?, kind: JournalKind = .note) {
+        self.kind = kind
         self.day = day
         self.pageID = pageID
         self.notebook = notebook
         self.existing = existing
-        _draft = State(initialValue: Draft(text: existing?.plainText ?? ""))
+        var draft = Draft(text: existing?.plainText ?? "")
+        if kind == .vacation {
+            draft.rich = JournalRichText.decode(existing?.richText, fallback: existing?.plainText ?? "")
+            draft.showsDrawing = existing?.drawingID != nil
+        }
+        _draft = State(initialValue: draft)
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                TextField("Write here…", text: $draft.text, axis: .vertical)
-                    .font(DayliFont.handwriting(28))
-                    .foregroundStyle(DayliColor.ink)
-                    .lineLimit(1...4)
-                    .padding(12)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(DayliColor.paper))
-                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(DayliColor.border))
-
-                Group {
-                    if isDrawingLoaded {
-                        DrawingCanvas(initialDrawing: draft.drawing) { drawing in
-                            draft.drawing = drawing
-                            draft.drawingChanged = true
-                        }
-                    } else {
-                        ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
-                    }
+                if usesPens {
+                    penEditor
+                } else {
+                    TextField("Write here…", text: $draft.text, axis: .vertical)
+                        .font(DayliFont.handwriting(28))
+                        .foregroundStyle(DayliColor.ink)
+                        .lineLimit(1...4)
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(DayliColor.paper))
+                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(DayliColor.border))
+                    drawingArea
                 }
-                .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(DayliColor.paper))
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DayliColor.sand, lineWidth: 1))
-                .accessibilityLabel("Drawing area")
 
                 if let saveError {
                     Label(saveError, systemImage: "exclamationmark.triangle")
@@ -87,12 +94,58 @@ struct DayNoteEditor: View {
         }
     }
 
+    /// Writing first, in the Thoughts pens; the drawing opens on request.
+    private var penEditor: some View {
+        VStack(spacing: 12) {
+            JournalTextView(
+                text: $draft.rich,
+                inkHex: draft.inkHex,
+                isEditable: true,
+                placeholder: "Write about the day…"
+            )
+            .padding(EdgeInsets(top: 16, leading: 20, bottom: 16, trailing: 16))
+            .frame(maxWidth: .infinity, maxHeight: draft.showsDrawing ? 220 : .infinity)
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color(hex: notebook.paperHex)))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DayliColor.sand, lineWidth: 1))
+
+            InkPicker(inks: DayliColor.inks, selectedHex: $draft.inkHex)
+
+            if draft.showsDrawing {
+                drawingArea
+            } else {
+                Button { draft.showsDrawing = true } label: {
+                    Label("Add a drawing", systemImage: "pencil.tip.crop.circle")
+                        .font(DayliFont.body(16, weight: .semibold))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.dayliSecondary)
+            }
+        }
+    }
+
+    private var drawingArea: some View {
+        Group {
+            if isDrawingLoaded {
+                DrawingCanvas(initialDrawing: draft.drawing) { drawing in
+                    draft.drawing = drawing
+                    draft.drawingChanged = true
+                }
+            } else {
+                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(DayliColor.paper))
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DayliColor.sand, lineWidth: 1))
+        .accessibilityLabel("Drawing area")
+    }
+
     private func save() {
         if draft.drawingChanged && drawingStore == nil {
             saveError = "Drawings can't be saved right now."
             return
         }
-        let text = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = (usesPens ? draft.rich.string : draft.text).trimmingCharacters(in: .whitespacesAndNewlines)
         let drawingEmpty = draft.drawingChanged ? draft.drawing.strokes.isEmpty : existing?.drawingID == nil
         do {
             // Emptied out: remove the note rather than keep a blank one.
@@ -111,10 +164,13 @@ struct DayNoteEditor: View {
             if let existing {
                 entry = existing
             } else {
-                entry = JournalEntry(kind: .note, month: day.monthKey, day: day, pageID: pageID, notebook: notebook)
+                entry = JournalEntry(kind: kind, month: day.monthKey, day: day, pageID: pageID, notebook: notebook)
                 context.insert(entry)
             }
             entry.plainText = text
+            if usesPens {
+                entry.richText = text.isEmpty ? nil : try JournalRichText.encode(draft.rich)
+            }
 
             if draft.drawingChanged, let drawingStore {
                 if draft.drawing.strokes.isEmpty {

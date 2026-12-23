@@ -193,8 +193,16 @@ versions SignInPad / SignInNoICloudPad.
   write or draw (`JournalEntry` kind `.note`, `Notebook.dayNote(for:)`).
   Notes have no `thumbnailID` field, so the thumbnail ID is derived from the
   drawing ID (`AssetIDs.thumbnailID(forDrawing:)`).
+- [x] Vacation page: trip place and dates in the payload
+  (`VacationPageSettings`), a day-by-day list like Week (events with ticks, a
+  entry per tap, any number a day, opened without edit mode; written in the
+  Thoughts pen colors as RTF in `JournalEntry.richText`, with an optional
+  drawing) and a trip journal in pen colors like Thoughts. Day entries and
+  the journal are `JournalEntry` kind `.vacation`, tied to the page by
+  `pageID` (so they never show on a Week page); `DuplicateResolver` keeps one
+  journal per page and leaves day entries alone.
 - [ ] Remaining pages (cover, workouts, schedule, trackers,
-  cycle, goals, vacation, gratitude, best of, birthdays), Settings with sync
+  cycle, goals, gratitude, best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.
 
