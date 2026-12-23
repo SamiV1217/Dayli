@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Write or draw on a day</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{box-sizing:border-box;scrollbar-width:none}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block;flex:none}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; position: relative; overflow: hidden; background: #F9F4EA; color: #1F3A40; font: 500 16px/1.35 Quicksand, system-ui, sans-serif">
+  <div style="height: 756px; display: flex; flex-direction: column">
+    <header style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 28px 8px 0; height: 76px; position: relative; z-index: 1; padding-inline: 32px; background: #F7B27A; color: #1F3A40">
+      <div>
+        <button aria-label="Discard changes" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <h1 style="font: 700 30px / 1 'Dancing Script', cursive; white-space: nowrap; font-size: 36px">Week of October 19</h1>
+      <div style="display: flex; justify-content: flex-end">
+        <button aria-label="Save" style="display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; margin: 2px; border-radius: 20px; background: #1B6B61; color: #FFFFFF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+      </div>
+    </header>
+    <main tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; min-height: 0px; padding: 20px 40px 40px; display: flex; flex-direction: column; gap: 8px; padding-inline: 40px">
+      <label style="flex: 0 0 auto; padding: 16px; border-radius: 16px; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 820px; align-self: center; margin-bottom: 4px">Week<span style="min-height: 40px; padding: 0px 10px; border: 0px; border-radius: 10px; background: #EFE6D3; display: flex; align-items: center; flex: none">Week of October 19</span></label>
+      <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; max-width: 820px; align-self: center">
+        <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F2B8C6"><b style="font-size: 17px">Mon</b>19</div>
+        <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <sc-if value="{{ event0.on }}" hint-placeholder-val="{{ true }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event0.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">9:30 AM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Team standup</span></button>
+          </sc-if>
+          <sc-if value="{{ event0.off }}" hint-placeholder-val="{{ false }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event0.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">9:30 AM</small><span style="flex: 1 1 0%">Team standup</span></button>
+          </sc-if>
+          <a href="DayNotePad.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+        </div>
+      </section>
+      <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; max-width: 820px; align-self: center">
+        <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F4A58A"><b style="font-size: 17px">Tue</b>20</div>
+        <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <sc-if value="{{ event1.on }}" hint-placeholder-val="{{ false }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event1.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">2:00 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Dentist</span></button>
+          </sc-if>
+          <sc-if value="{{ event1.off }}" hint-placeholder-val="{{ true }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event1.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">2:00 PM</small><span style="flex: 1 1 0%">Dentist</span></button>
+          </sc-if>
+          <div style="font: 500 24px / 1.1 Caveat, cursive; overflow-wrap: anywhere; display: flex; align-items: flex-start; gap: 8px; padding: 4px 0px 4px 8px"><span style="flex: 1 1 0%; min-width: 0px">Bring the blue folder</span></div>
+          <a href="DayNotePad.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Edit note</a>
+        </div>
+      </section>
+      <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; max-width: 820px; align-self: center">
+        <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F6C56F"><b style="font-size: 17px">Wed</b>21</div>
+        <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <sc-if value="{{ event2.on }}" hint-placeholder-val="{{ false }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event2.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">6:00 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Yoga with Ana</span></button>
+          </sc-if>
+          <sc-if value="{{ event2.off }}" hint-placeholder-val="{{ true }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event2.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">6:00 PM</small><span style="flex: 1 1 0%">Yoga with Ana</span></button>
+          </sc-if>
+          <a href="DayNotePad.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+        </div>
+      </section>
+      <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; max-width: 820px; align-self: center">
+        <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #D7E27A"><b style="font-size: 17px">Thu</b>22</div>
+        <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <a href="DayNotePad.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+        </div>
+      </section>
+      <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; max-width: 820px; align-self: center">
+        <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #8CCBF0"><b style="font-size: 17px">Fri</b>23</div>
+        <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <sc-if value="{{ event3.on }}" hint-placeholder-val="{{ false }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event3.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">7:30 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Dinner at Theo’s</span></button>
+          </sc-if>
+          <sc-if value="{{ event3.off }}" hint-placeholder-val="{{ true }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event3.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">7:30 PM</small><span style="flex: 1 1 0%">Dinner at Theo’s</span></button>
+          </sc-if>
+          <a href="DayNotePad.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+        </div>
+      </section>
+      <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; max-width: 820px; align-self: center">
+        <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #9DB4F0"><b style="font-size: 17px">Sat</b>24</div>
+        <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <sc-if value="{{ event4.on }}" hint-placeholder-val="{{ false }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event4.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">10:00 AM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Farmers market</span></button>
+          </sc-if>
+          <sc-if value="{{ event4.off }}" hint-placeholder-val="{{ true }}">
+            <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event4.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">10:00 AM</small><span style="flex: 1 1 0%">Farmers market</span></button>
+          </sc-if>
+          <div style="font: 500 24px / 1.1 Caveat, cursive; overflow-wrap: anywhere; display: flex; align-items: flex-start; gap: 8px; padding: 4px 0px 4px 8px"><span style="flex: 1 1 0%; min-width: 0px">Pumpkins, cider, wool socks</span>
+            <svg viewBox="0 0 320 220" aria-hidden="true" style="margin: 0px; width: 80px; height: 55px">
+              <path d="M170,130 L168,143 L164,156 L157,167 L147,175 L136,180 L124,182 L112,180 L101,175 L91,167 L84,156 L80,143 L78,130 L80,117 L84,104 L91,93 L101,85 L112,80 L124,78 L136,80 L147,85 L157,93 L164,104 L168,117 L170,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M242,130 L240,143 L236,156 L229,167 L219,175 L208,180 L196,182 L184,180 L173,175 L163,167 L156,156 L152,143 L150,130 L152,117 L156,104 L163,93 L173,85 L184,80 L196,78 L208,80 L219,85 L229,93 L236,104 L240,117 L242,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M194,130 L193,144 L189,158 L184,170 L177,178 L169,184 L160,186 L151,184 L143,178 L136,170 L131,158 L127,144 L126,130 L127,116 L131,102 L136,90 L143,82 L151,76 L160,74 L169,76 L177,82 L184,90 L189,102 L193,116 L194,130" stroke="#E8741F" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M160,74 L162,73 L164,71 L166,70 L168,69 L170,67 L172,66 L173,64 L174,62 L175,60 L176,58 L176,56 L176,54 L176,51 L176,49 L176,46 L176,44" stroke="#1D6B2A" stroke-width="6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M172,56 L174,52 L177,49 L179,46 L181,43 L184,41 L186,39 L189,38 L191,37 L194,37 L197,38 L200,39 L202,41 L205,43 L208,46 L211,49 L214,52" stroke="#1D6B2A" stroke-width="4" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <a href="DayNotePad.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Edit note</a>
+        </div>
+      </section>
+      <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; max-width: 820px; align-self: center">
+        <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #BBA6EE"><b style="font-size: 17px">Sun</b>25</div>
+        <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <a href="DayNotePad.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <nav aria-label="Pages in October 2026" ref="{{ strip }}" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 64px; padding: 0px 20px; display: flex; align-items: center; gap: 10px; overflow: auto hidden; scrollbar-width: none; background: #F9F4EA; border-top: 1px solid #E6DAC6"><b style="flex: 0 0 auto; margin-right: 6px; font: 700 24px 'Dancing Script', cursive">October 2026</b>
+    <a href="CoverPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cover</a>
+    <a href="Mood.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Mood</a>
+    <a href="ThoughtsPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Thoughts</a>
+    <a href="Week.dc.html" aria-current="page" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; background: #F7B27A; box-shadow: inset 0 0 0 2px #1F3A40; display: flex; align-items: center; justify-content: center; color: inherit">Week of October 19</a>
+    <a href="WorkoutsPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Workouts</a>
+    <a href="Schedule.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Schedule</a>
+    <a href="VacationPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Vacation</a>
+    <a href="GratitudePad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Gratitude</a>
+    <a href="BestOfPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Best of</a>
+    <a href="Finances.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Finances</a>
+    <a href="MonthTrackersPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Trackers</a>
+    <a href="CyclePad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cycle</a>
+    <a href="GoalsMonthPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Goals</a>
+  </nav>
+  <div style="position: absolute; inset: 0px; z-index: 2; background: rgba(31, 58, 64, 0.35)"></div>
+  <div role="dialog" aria-label="Saturday, October 24" style="position: absolute; z-index: 3; inset: 64px 0px 0px; margin: auto; max-width: 620px; display: flex; flex-direction: column; background: #F9F4EA; border-radius: 26px; top: 80px; bottom: 80px">
+    <header style="flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 4px">
+      <a href="Week.dc.html" aria-label="Discard changes" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; color: inherit">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path></svg></a><b style="font-size: 17px">Saturday, October 24</b>
+      <a href="Week.dc.html" aria-label="Save" style="display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; margin: 2px; border-radius: 20px; background: #1B6B61; color: #FFFFFF">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a>
+    </header>
+    <div tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; min-height: 0px; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+      <div style="flex: 0 0 auto; padding: 12px; border: 1px solid #8A7F69; border-radius: 12px; background: #FFFCF4; font: 500 28px / 1.1 Caveat, cursive; min-height: 56px">Pumpkins, cider, wool socks</div>
+      <div style="align-self: center; width: 100%; overflow: hidden; border-radius: 20px; background: #FFFCF4; box-shadow: inset 0 0 0 1px #E6DAC6; flex: 1 1 0%; max-width: none; aspect-ratio: auto; min-height: 240px">
+        <svg viewBox="0 0 320 220" role="img" aria-label="Drawing area" style="width: 100%; height: 100%; display: block; overflow: visible">
+          <g>
+            <path d="M170,130 L168,143 L164,156 L157,167 L147,175 L136,180 L124,182 L112,180 L101,175 L91,167 L84,156 L80,143 L78,130 L80,117 L84,104 L91,93 L101,85 L112,80 L124,78 L136,80 L147,85 L157,93 L164,104 L168,117 L170,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M242,130 L240,143 L236,156 L229,167 L219,175 L208,180 L196,182 L184,180 L173,175 L163,167 L156,156 L152,143 L150,130 L152,117 L156,104 L163,93 L173,85 L184,80 L196,78 L208,80 L219,85 L229,93 L236,104 L240,117 L242,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M194,130 L193,144 L189,158 L184,170 L177,178 L169,184 L160,186 L151,184 L143,178 L136,170 L131,158 L127,144 L126,130 L127,116 L131,102 L136,90 L143,82 L151,76 L160,74 L169,76 L177,82 L184,90 L189,102 L193,116 L194,130" stroke="#E8741F" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M160,74 L162,73 L164,71 L166,70 L168,69 L170,67 L172,66 L173,64 L174,62 L175,60 L176,58 L176,56 L176,54 L176,51 L176,49 L176,46 L176,44" stroke="#1D6B2A" stroke-width="6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M172,56 L174,52 L177,49 L179,46 L181,43 L184,41 L186,39 L189,38 L191,37 L194,37 L197,38 L200,39 L202,41 L205,43 L208,46 L211,49 L214,52" stroke="#1D6B2A" stroke-width="4" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></div>
+    </div>
+    <div style="flex: 0 0 auto; padding: 0px 12px 16px; display: flex; justify-content: center; padding-bottom: 20px">
+      <div role="toolbar" aria-label="Drawing tools" style="position: relative; align-self: center; flex: none;"><sc-if value="{{ pkOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Colors" style="position: absolute; right: 0; bottom: calc(100% + 10px); width: 288px; box-sizing: border-box; padding: 8px 12px 12px; border-radius: 18px; background: #F2F2F7; box-shadow: 0 8px 32px rgba(0,0,0,0.22); color: #1C1C1E"><div style="display: flex; align-items: center; justify-content: space-between; height: 44px"><span style="font-weight: 700; font-size: 17px">Colors</span><button onClick="{{ pkToggle }}" aria-label="Close colors" style="width: 44px; height: 44px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><div role="radiogroup" aria-label="Color grid" style="display: grid; grid-template-columns: repeat(6, 44px)"><sc-for list="{{ pkGrid }}" as="g" hint-placeholder-count="30"><button role="radio" aria-checked="{{ g.on }}" aria-label="{{ g.name }}" onClick="{{ g.pick }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 8px; box-sizing: border-box; background: {{ g.hex }}; border: {{ g.ring }}; display: block"></span></button></sc-for></div><div style="font-size: 13px; font-weight: 700; color: #6C6C70; margin: 10px 0 2px; text-transform: uppercase; letter-spacing: 0.04em">Favorites</div><div role="radiogroup" aria-label="Favorite colors" style="display: grid; grid-template-columns: repeat(6, 44px)"><sc-for list="{{ pkFavs }}" as="f" hint-placeholder-count="8"><button role="radio" aria-checked="{{ f.on }}" aria-label="{{ f.name }}" onClick="{{ f.pick }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; box-sizing: border-box; background: {{ f.hex }}; border: {{ f.ring }}; display: block"></span></button></sc-for></div></div></sc-if><div style="display: flex; align-items: flex-start; gap: 2px; box-sizing: border-box; height: 60px; padding: 4px 8px 0; border-radius: 24px; background: #F2F2F7; border: 1px solid rgba(60,60,67,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.16); overflow: hidden"><button onClick="{{ undo }}" aria-label="Undo" style="width: 48px; height: 48px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h9a5 5 0 010 10h-3"></path></svg></button><button onClick="{{ redo }}" aria-label="Redo" style="width: 48px; height: 48px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l5 5-5 5M20 11h-9a5 5 0 000 10h3"></path></svg></button><span aria-hidden="true" style="width: 1px; height: 28px; background: rgba(60,60,67,0.2); flex: none; margin: 0 2px"></span><button onClick="{{ pkPick0 }}" aria-label="Pen" aria-pressed="{{ pkOn0 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY0 }}); transition: transform 0.15s"><path d="M10 24L15 4l5 20z" fill="#636366"></path><path d="M13.6 12L15 4l1.4 8z" fill="#1C1C1E"></path><rect x="9" y="24" width="12" height="40" rx="2" fill="#3A3A3C"></rect><rect x="9" y="30" width="12" height="3" fill="#8E8E93"></rect></svg></button><button onClick="{{ pkPick1 }}" aria-label="Marker" aria-pressed="{{ pkOn1 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY1 }}); transition: transform 0.15s"><path d="M9 22l2-12h8l2 12z" fill="{{ pkInk }}"></path><rect x="8" y="22" width="14" height="42" rx="2" fill="#636366"></rect><rect x="8" y="28" width="14" height="3" fill="#AEAEB2"></rect></svg></button><button onClick="{{ pkPick2 }}" aria-label="Pencil" aria-pressed="{{ pkOn2 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY2 }}); transition: transform 0.15s"><path d="M9 26L15 6l6 20z" fill="#E8C99B"></path><path d="M13 14l2-8 2 8z" fill="{{ pkInk }}"></path><rect x="9" y="26" width="12" height="38" fill="#F5C842"></rect><rect x="9" y="26" width="12" height="3" fill="#D9A92B"></rect></svg></button><button onClick="{{ pkPick3 }}" aria-label="Eraser" aria-pressed="{{ pkOn3 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY3 }}); transition: transform 0.15s"><rect x="7" y="14" width="16" height="50" rx="4" fill="#F2A6B0"></rect><rect x="7" y="38" width="16" height="26" rx="2" fill="#8E8E93"></rect></svg></button><button onClick="{{ pkPick4 }}" aria-label="Lasso" aria-pressed="{{ pkOn4 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY4 }}); transition: transform 0.15s"><g fill="none" stroke="#3A3A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 14)"><path d="M12 4c5 0 9 2.2 9 5s-4 5-9 5-9-2.2-9-5 4-5 9-5z" stroke-dasharray="3 3"></path><path d="M8 14c-1 2-1 4 1 5"></path></g></svg></button><button onClick="{{ pkPick5 }}" aria-label="Ruler" aria-pressed="{{ pkOn5 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY5 }}); transition: transform 0.15s"><rect x="4" y="12" width="22" height="52" rx="3" fill="#D1D1D6" stroke="#8E8E93"></rect><path d="M4 22h8M4 30h5M4 38h8M4 46h5M4 54h8" stroke="#636366" stroke-width="1.5"></path></svg></button><span aria-hidden="true" style="width: 1px; height: 28px; background: rgba(60,60,67,0.2); flex: none; margin: 0 2px"></span><button onClick="{{ pkToggle }}" aria-label="Ink color: {{ pkName }}. Open color picker." aria-expanded="{{ pkOpen }}" style="width: 48px; height: 48px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(#FF3B30, #FFCC00, #34C759, #32ADE6, #5856D6, #FF2D55, #FF3B30); display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; background: {{ pkInk }}; border: 2px solid #F2F2F7; display: block"></span></span></button></div></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  state = { ticks: {event0:true,event1:false,event2:false,event3:false,event4:false}, pk: 2, pkInk: '#E8741F', pkOpen: false };
+  renderVals() {
+    const s = this.state || {};
+    const tick = (id) => ({ on: s.ticks[id], off: !s.ticks[id], tap: () => this.setState({ ticks: Object.assign({}, s.ticks, { [id]: !s.ticks[id] }) }) });
+    return {
+      ...this.pickerVals(),
+      event0: tick('event0'),
+      event1: tick('event1'),
+      event2: tick('event2'),
+      event3: tick('event3'),
+      event4: tick('event4'),
+      strip: null,
+    };
+  }
+  pickerVals() {
+    const s = this.state;
+    const hsl = (h, sat, l) => {
+      sat /= 100; l /= 100;
+      const k = (n) => (n + h / 30) % 12;
+      const a = sat * Math.min(l, 1 - l);
+      const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return '#' + [f(0), f(8), f(4)].map((x) => ('0' + Math.round(x * 255).toString(16)).slice(-2)).join('').toUpperCase();
+    };
+    const hexes = ['#000000', '#48484A', '#8E8E93', '#C7C7CC', '#E5E5EA', '#FFFFFF'];
+    [34, 50, 68, 84].forEach((l) => [0, 28, 48, 140, 210, 280].forEach((h) => hexes.push(hsl(h, 72, l))));
+    const ring = (hex) => (s.pkInk === hex ? '3px solid #0A84FF' : '1px solid rgba(60,60,67,0.25)');
+    const favDefs = [['Ink', '#1F3A40'], ['Orange', '#E8741F'], ['Teal', '#1B6B61'], ['Happy', '#F5B83C'], ['Upset', '#7A2B52'], ['Meh', '#B9A98C'], ['Tired', '#6C7FA3'], ['Content', '#5FB8A8']];
+    const fav = favDefs.find((f) => f[1] === s.pkInk);
+    const out = {
+      pkInk: s.pkInk, pkOpen: s.pkOpen,
+      pkName: fav ? fav[0] : 'custom color',
+      pkToggle: () => this.setState({ pkOpen: !s.pkOpen }),
+      pkGrid: hexes.map((hex) => ({ hex, name: 'Color ' + hex, on: s.pkInk === hex, ring: ring(hex), pick: () => this.setState({ pkInk: hex }) })),
+      pkFavs: favDefs.map((f, i) => ({ hex: f[1], name: (i > 2 ? 'Mood color: ' : 'Color: ') + f[0], on: s.pkInk === f[1], ring: ring(f[1]), pick: () => this.setState({ pkInk: f[1] }) })),
+      pkUndo: () => {}, pkRedo: () => {}
+    };
+    for (let i = 0; i < 6; i++) {
+      out['pkOn' + i] = s.pk === i;
+      out['pkY' + i] = s.pk === i ? '0px' : '14px';
+      out['pkPick' + i] = () => this.setState({ pk: i });
+    }
+    return out;
+  }
+}
+</script>
+</body>
+</html>

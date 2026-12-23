@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trackers on a month page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{box-sizing:border-box;scrollbar-width:none}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block;flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F9F4EA; color: #1F3A40; font: 500 16px/1.35 Quicksand, system-ui, sans-serif">
+  <div style="height: 780px; display: flex; flex-direction: column">
+    <header style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 56px 8px 0; height: 104px; position: relative; z-index: 1; background: #F7B27A; color: #1F3A40">
+      <div>
+        <a href="Menu.dc.html" aria-label="Back to 2026" style="height: 44px; display: flex; align-items: center; gap: 2px; padding: 0px 6px; font-weight: 600; max-width: 130px; color: inherit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">2026</span></a>
+      </div>
+      <h1 style="font: 700 30px / 1 'Dancing Script', cursive; white-space: nowrap">Trackers</h1>
+      <div style="display: flex; justify-content: flex-end">
+        <a href="PageColorsPhone.dc.html" aria-label="Colors and key for Water" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; color: inherit">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a9 9 0 100 18c1.4 0 2-.9 2-1.8 0-1.4-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 004-4c0-4-4-7.8-9-7.8z"></path>
+            <path d="M7.5 11h.01M10 7h.01M15 7.5h.01"></path></svg></a>
+      </div>
+    </header>
+    <main tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; min-height: 0px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 20px">
+      <div tabindex="0" style="display: flex; gap: 10px; overflow-x: auto; padding: 4px; margin: 0px -4px; flex: 0 0 auto; width: 100%; max-width: 560px; align-self: center">
+        <button onClick="{{ pick0 }}" style="flex: 0 0 auto; min-height: 44px; padding: 0px 16px; border-radius: 22px; font-weight: 700; color: #1F3A40; box-shadow: {{ ring0 }}; background: {{ chip0 }}">Water</button>
+        <button onClick="{{ pick1 }}" style="flex: 0 0 auto; min-height: 44px; padding: 0px 16px; border-radius: 22px; font-weight: 700; color: #1F3A40; box-shadow: {{ ring1 }}; background: {{ chip1 }}">Reading</button>
+        <button onClick="{{ pick2 }}" style="flex: 0 0 auto; min-height: 44px; padding: 0px 16px; border-radius: 22px; font-weight: 700; color: #1F3A40; box-shadow: {{ ring2 }}; background: {{ chip2 }}">Moving</button>
+        <button onClick="{{ pick3 }}" style="flex: 0 0 auto; min-height: 44px; padding: 0px 16px; border-radius: 22px; font-weight: 700; color: #1F3A40; box-shadow: {{ ring3 }}; background: {{ chip3 }}">Anxiety</button>
+      </div>
+      <div style="flex: 0 0 auto; width: 100%; max-width: 560px; align-self: center; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px"><b style="text-align: center; font-size: 14px; color: #546A6F">S</b><b style="text-align: center; font-size: 14px; color: #546A6F">M</b><b style="text-align: center; font-size: 14px; color: #546A6F">T</b><b style="text-align: center; font-size: 14px; color: #546A6F">W</b><b style="text-align: center; font-size: 14px; color: #546A6F">T</b><b style="text-align: center; font-size: 14px; color: #546A6F">F</b><b style="text-align: center; font-size: 14px; color: #546A6F">S</b><span></span><span></span><span></span><span></span>
+        <sc-for list="{{ days }}" as="d" hint-placeholder-count="31">
+          <button onClick="{{ d.tap }}" aria-label="{{ d.aria }}" style="aspect-ratio: 1 / 1; border-radius: 8px; display: grid; place-content: center; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.1; background: {{ d.bg }}; color: {{ d.fg }}; box-shadow: {{ d.ring }}">{{ d.n }}</button>
+        </sc-for>
+      </div>
+      <div style="flex: 0 0 auto; max-width: 560px; align-self: center; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-size: 13px; font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: {{ hex0 }}"></span>{{ label0 }}</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: {{ hex1 }}"></span>{{ label1 }}</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: {{ hex2 }}"></span>{{ label2 }}</span></div>
+    </main>
+  </div>
+  <nav aria-label="Pages in October 2026" ref="{{ strip }}" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 64px; padding: 0px 20px; display: flex; align-items: center; gap: 10px; overflow: auto hidden; scrollbar-width: none; background: #F9F4EA; border-top: 1px solid #E6DAC6"><b style="flex: 0 0 auto; margin-right: 6px; font: 700 24px 'Dancing Script', cursive">October 2026</b>
+    <a href="Cover.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cover</a>
+    <a href="MoodPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Mood</a>
+    <a href="Thoughts.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Thoughts</a>
+    <a href="WeekPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Week of October 19</a>
+    <a href="WorkoutsPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Workouts</a>
+    <a href="SchedulePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Schedule</a>
+    <a href="VacationPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Vacation</a>
+    <a href="GratitudePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Gratitude</a>
+    <a href="BestOfPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Best of</a>
+    <a href="FinancesPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Finances</a>
+    <a href="MonthTrackersPhone.dc.html" aria-current="page" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; background: #F7B27A; box-shadow: inset 0 0 0 2px #1F3A40; display: flex; align-items: center; justify-content: center; color: inherit">Trackers</a>
+    <a href="CyclePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cycle</a>
+    <a href="GoalsMonthPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Goals</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { chosen: 0, levels: {} };
+  // Keeps the current page's chip in sight.
+  strip = (el) => { if (el && !el.dataset.placed) { el.dataset.placed = '1'; el.scrollLeft = 1107; } };
+  renderVals() {
+    const s = this.state || {};
+    // One digit per day of October: 0 not logged, 1 to 3 the level.
+    const trackers = [{'name':'Water','hexes':['#DCEFEA','#5FB8A8','#1B6B61'],'labels':['A glass or two','Halfway','All 8 cups'],'days':'2121321203211013110000000000000'},
+      {'name':'Reading','hexes':['#FCE0C8','#F7A866','#B4501A'],'labels':['A page','A chapter','Finished a book'],'days':'3002020001103021330000000000000'},
+      {'name':'Moving','hexes':['#E0EFC8','#9CC96B','#4E7D2B'],'labels':['Walked','Worked out','Ran'],'days':'0032203102002012220000000000000'},
+      {'name':'Anxiety','hexes':['#F8DCE3','#E58BA3','#A83A5A'],'labels':['Level 1','Level 2','Level 3'],'days':'0123001100313000000000000000000'}];
+    const t = trackers[s.chosen];
+    const light = ['#1B6B61', '#5A3C99', '#4E7D2B', '#A83A5A', '#B4501A', '#245A8F'];
+    const days = t.days.split('').map((ch, i) => {
+      const key = s.chosen + '-' + i, level = s.levels[key] ?? +ch, bg = level ? t.hexes[level - 1] : '#FFFCF4';
+      return {
+        n: i + 1, bg, fg: light.includes(bg) ? '#FFFFFF' : '#1F3A40',
+        ring: i === 18 ? 'inset 0 0 0 2.5px #1B6B61' : 'inset 0 0 0 1px #8A7F69',
+        aria: 'October ' + (i + 1) + ', ' + (level ? 'level ' + level : 'not logged'),
+        tap: () => this.setState({ levels: Object.assign({}, s.levels, { [key]: (level + 1) % 4 }) })
+      };
+    });
+    return {
+      strip: this.strip,
+      days,
+      hex0: t.hexes[0], label0: t.labels[0],
+      hex1: t.hexes[1], label1: t.labels[1],
+      hex2: t.hexes[2], label2: t.labels[2],
+      chip0: trackers[0].hexes[1], ring0: s.chosen === 0 ? 'inset 0 0 0 3px #1F3A40' : 'inset 0 0 0 1px #8A7F69', pick0: () => this.setState({ chosen: 0 }),
+      chip1: trackers[1].hexes[1], ring1: s.chosen === 1 ? 'inset 0 0 0 3px #1F3A40' : 'inset 0 0 0 1px #8A7F69', pick1: () => this.setState({ chosen: 1 }),
+      chip2: trackers[2].hexes[1], ring2: s.chosen === 2 ? 'inset 0 0 0 3px #1F3A40' : 'inset 0 0 0 1px #8A7F69', pick2: () => this.setState({ chosen: 2 }),
+      chip3: trackers[3].hexes[1], ring3: s.chosen === 3 ? 'inset 0 0 0 3px #1F3A40' : 'inset 0 0 0 1px #8A7F69', pick3: () => this.setState({ chosen: 3 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

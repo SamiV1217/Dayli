@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit tracker</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{box-sizing:border-box;scrollbar-width:none}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block;flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F9F4EA; color: #1F3A40; font: 500 16px/1.35 Quicksand, system-ui, sans-serif">
+  <div style="height: 844px; display: flex; flex-direction: column">
+    <header style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 56px 8px 0; height: 104px; position: relative; z-index: 1">
+      <div>
+        <a href="Trackers.dc.html" aria-label="Back to Trackers" style="height: 44px; display: flex; align-items: center; gap: 2px; padding: 0px 6px; font-weight: 600; max-width: 130px; color: inherit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Trackers</span></a>
+      </div>
+      <h1 style="font: 700 30px / 1 'Dancing Script', cursive; white-space: nowrap"></h1>
+      <div style="display: flex; justify-content: flex-end">
+        <a href="EditTrackerPhone.dc.html" aria-label="Edit Water" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; color: inherit">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg></a>
+      </div>
+    </header>
+    <main tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; min-height: 0px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 20px; align-items: center">
+      <div style="flex: 0 0 auto; position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; max-width: 100%; padding: 12px 44px; text-align: center">
+        <svg width="168" height="85" aria-hidden="true" style="position: absolute; inset: 0px; overflow: visible">
+          <path d="M-0.6988412322005448 -1.76511955250293Q83.14081131068096 1.2205555761328695 166.7191077548634 -1.9495649896327243L150.54838543876465 41.61351460829075L168.46365680287764 86.17753170578625Q90.32970008362537 81.19054733598165 0.9552275850229095 86.79075664085838L19.613810874341898 42.764715357806864Z" fill="#5FB8A8" stroke="#1F3A40" stroke-width="2.5" stroke-linejoin="round"></path></svg><b style="position: relative; font: 700 34px / 1.2 'Dancing Script', cursive">Water</b><span style="position: relative; height: 9px; margin: 0px 6px">
+          <svg width="68" height="9" aria-hidden="true">
+            <path d="M0.0 3.8L1.4 7.0L2.8 8.0L4.3 5.2L5.7 2.5L7.1 1.9L8.5 1.6L9.9 5.4L11.3 7.2L12.8 7.9L14.2 4.9L15.6 2.7L17.0 1.9L18.4 2.3L19.8 4.6L21.3 7.5L22.7 7.8L24.1 4.8L25.5 2.9L26.9 1.4L28.3 2.4L29.8 5.8L31.2 7.8L32.6 7.1L34.0 3.9L35.4 2.5L36.8 1.6L38.3 3.5L39.7 5.7L41.1 7.7L42.5 6.0L43.9 3.5L45.3 2.1L46.8 1.3L48.2 3.6L49.6 6.1L51.0 8.2L52.4 6.0L53.8 3.2L55.3 0.9L56.7 2.2L58.1 4.3L59.5 6.3L60.9 7.6L62.3 6.7L63.8 3.1L65.2 1.4L66.6 1.6L68.0 4.7" fill="none" stroke="#1F3A40" stroke-opacity="1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="position: relative; height: 7px; margin: 0px 28px">
+          <svg width="24" height="7" aria-hidden="true">
+            <path d="M0.0 3.3L0.5 5.4L1.0 6.2L1.5 5.8L2.0 5.2L2.5 3.0L3.0 1.3L3.5 0.6L4.0 1.4L4.5 2.7L5.0 3.7L5.5 5.4L6.0 5.6L6.5 5.2L7.0 4.5L7.5 2.8L8.0 1.9L8.5 1.3L9.0 2.0L9.5 3.1L10.0 4.5L10.5 6.1L11.0 6.2L11.5 4.9L12.0 3.5L12.5 1.8L13.0 0.8L13.5 1.6L14.0 2.0L14.5 3.5L15.0 4.9L15.5 5.4L16.0 6.0L16.5 4.3L17.0 3.3L17.5 1.6L18.0 1.5L18.5 1.1L19.0 2.8L19.5 4.8L20.0 6.0L20.5 6.5L21.0 5.7L21.5 4.4L22.0 2.5L22.5 1.7L23.0 0.8L23.5 2.5L24.0 4.0" fill="none" stroke="#1F3A40" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+      <div role="group" aria-label="Water, every day of 2026" style="flex: 0 0 auto; width: 100%; max-width: 660px; display: grid; grid-template-columns: 20px repeat(12, 1fr); gap: 3px"><span></span><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Jan</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Feb</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Mar</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Apr</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">May</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Jun</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Jul</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Aug</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Sep</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Oct</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Nov</b><b style="font-size: 11px; font-weight: 600; text-align: center; color: #546A6F">Dec</b>
+        <sc-for list="{{ cells }}" as="c" hint-placeholder-count="403">
+          <sc-if value="{{ c.isLabel }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 600; color: #546A6F; font-size: 14px; text-align: right; line-height: 25px">{{ c.text }}</b>
+          </sc-if>
+          <sc-if value="{{ c.isCell }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ c.tap }}" aria-label="{{ c.aria }}" style="height: 25px; min-width: 0px; border-radius: 4px; background: {{ c.bg }}; box-shadow: {{ c.ring }}; padding: 0; width: 100%"></button>
+          </sc-if>
+          <sc-if value="{{ c.isBlank }}" hint-placeholder-val="{{ false }}"><span></span>
+          </sc-if>
+        </sc-for>
+      </div>
+      <div style="flex: 0 0 auto; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-size: 13px; font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: #DCEFEA; color: #1F3A40"></span>A glass or two</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: #5FB8A8; color: #1F3A40"></span>Halfway</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: #1B6B61; color: #FFFFFF"></span>All 8 cups</span></div>
+    </main>
+  </div>
+  <div style="position: absolute; inset: 0px; z-index: 2; background: rgba(31, 58, 64, 0.35)"></div>
+  <div role="dialog" aria-label="Edit tracker" style="position: absolute; z-index: 3; inset: 64px 0px 0px; margin: auto; max-width: 620px; display: flex; flex-direction: column; border-radius: 26px 26px 0px 0px; background: #F9F4EA">
+    <header style="flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 4px">
+      <a href="TrackerGrid.dc.html" aria-label="Discard changes" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; color: inherit">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path></svg></a><b style="font-size: 17px">Edit tracker</b>
+      <a href="TrackerGrid.dc.html" aria-label="Save" style="display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; margin: 2px; border-radius: 20px; background: #1B6B61; color: #FFFFFF">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a>
+    </header>
+    <div tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; min-height: 0px; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+      <section style="flex: 0 0 auto; padding: 0px 16px; border-radius: 14px; background: #FFFCF4">
+        <input type="text" value="Water" placeholder="Name, like Water or Reading" aria-label="Name, like Water or Reading" style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 1 1 0%; width: 100%; min-width: 0px; border: 0px; background: none; resize: none"></section>
+      <h4 style="margin-top: 8px; font-size: 14px; color: #546A6F; flex: 0 0 auto">Colors</h4>
+      <section style="flex: 0 0 auto; padding: 0px 16px; border-radius: 14px; background: #FFFCF4">
+        <button aria-pressed="{{ pick1.o0.on }}" onClick="{{ pick1.o0.tap }}" style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: flex-start; gap: 4px"><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #DCEFEA; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #5FB8A8; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #1B6B61; width: 26px; height: 26px"></span><span style="flex: 1 1 0%; margin-left: 8px">Teal</span>
+          <sc-if value="{{ pick1.o0.on }}" hint-placeholder-val="{{ true }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1B6B61">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </sc-if></button>
+        <button aria-pressed="{{ pick1.o1.on }}" onClick="{{ pick1.o1.tap }}" style="width: 100%; min-height: 48px; display: flex; align-items: center; border-top: 1px solid #E6DAC6; justify-content: flex-start; gap: 4px"><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #FCE0C8; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #F7A866; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #B4501A; width: 26px; height: 26px"></span><span style="flex: 1 1 0%; margin-left: 8px">Orange</span>
+          <sc-if value="{{ pick1.o1.on }}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1B6B61">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </sc-if></button>
+        <button aria-pressed="{{ pick1.o2.on }}" onClick="{{ pick1.o2.tap }}" style="width: 100%; min-height: 48px; display: flex; align-items: center; border-top: 1px solid #E6DAC6; justify-content: flex-start; gap: 4px"><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #F8DCE3; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #E58BA3; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #A83A5A; width: 26px; height: 26px"></span><span style="flex: 1 1 0%; margin-left: 8px">Pink</span>
+          <sc-if value="{{ pick1.o2.on }}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1B6B61">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </sc-if></button>
+        <button aria-pressed="{{ pick1.o3.on }}" onClick="{{ pick1.o3.tap }}" style="width: 100%; min-height: 48px; display: flex; align-items: center; border-top: 1px solid #E6DAC6; justify-content: flex-start; gap: 4px"><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #D6E6F5; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #6FA3D6; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #245A8F; width: 26px; height: 26px"></span><span style="flex: 1 1 0%; margin-left: 8px">Blue</span>
+          <sc-if value="{{ pick1.o3.on }}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1B6B61">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </sc-if></button>
+        <button aria-pressed="{{ pick1.o4.on }}" onClick="{{ pick1.o4.tap }}" style="width: 100%; min-height: 48px; display: flex; align-items: center; border-top: 1px solid #E6DAC6; justify-content: flex-start; gap: 4px"><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #E4DAF5; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #A98BD9; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #5A3C99; width: 26px; height: 26px"></span><span style="flex: 1 1 0%; margin-left: 8px">Purple</span>
+          <sc-if value="{{ pick1.o4.on }}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1B6B61">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </sc-if></button>
+        <button aria-pressed="{{ pick1.o5.on }}" onClick="{{ pick1.o5.tap }}" style="width: 100%; min-height: 48px; display: flex; align-items: center; border-top: 1px solid #E6DAC6; justify-content: flex-start; gap: 4px"><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #E0EFC8; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #9CC96B; width: 26px; height: 26px"></span><span style="display: block; flex: 0 0 auto; border-radius: 50%; border: 1px solid #E6DAC6; background: #4E7D2B; width: 26px; height: 26px"></span><span style="flex: 1 1 0%; margin-left: 8px">Green</span>
+          <sc-if value="{{ pick1.o5.on }}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1B6B61">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </sc-if></button>
+      </section>
+      <h4 style="margin-top: 8px; font-size: 14px; color: #546A6F; flex: 0 0 auto">Banner</h4>
+      <section style="flex: 0 0 auto; padding: 0px 16px; border-radius: 14px; background: #FFFCF4">
+        <div tabindex="0" style="display: flex; gap: 10px; overflow-x: auto; padding: 4px; margin: 0px -4px; flex: 0 0 auto">
+          <button aria-label="Swallowtail banner" aria-pressed="{{ pick0.o0.on }}" onClick="{{ pick0.o0.tap }}" style="flex: 0 0 auto; width: 170px; height: 76px; display: grid; place-items: center; place-content: center; overflow: hidden; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: {{ pick0.o0.ring }}">
+            <div style="position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; max-width: 100%; text-align: center; padding: 6px 22px">
+              <svg width="91" height="49" aria-hidden="true" style="position: absolute; inset: 0px; overflow: visible">
+                <path d="M-0.6988412322005448 -1.76511955250293Q44.64081131068096 1.2205555761328695 89.71910775486339 -1.9495649896327243L73.54838543876465 23.613514608290753L91.46365680287762 50.17753170578626Q51.82970008362536 45.19054733598165 0.9552275850229095 50.79075664085837L19.613810874341898 24.764715357806868Z" fill="#5FB8A8" stroke="#1F3A40" stroke-width="1.5" stroke-linejoin="round"></path></svg><b style="position: relative; font: 700 34px / 1.2 'Dancing Script', cursive; font-size: 20px">Water</b><span style="position: relative; margin: 0px 6px; height: 5px">
+                <svg width="35" height="5" aria-hidden="true">
+                  <path d="M0.0 2.1L0.7 3.9L1.5 4.5L2.2 2.9L2.9 1.4L3.6 1.0L4.4 0.9L5.1 3.0L5.8 4.0L6.6 4.4L7.3 2.7L8.0 1.5L8.8 1.1L9.5 1.3L10.2 2.6L10.9 4.1L11.7 4.3L12.4 2.6L13.1 1.6L13.9 0.8L14.6 1.3L15.3 3.2L16.0 4.3L16.8 3.9L17.5 2.2L18.2 1.4L19.0 0.9L19.7 1.9L20.4 3.2L21.1 4.3L21.9 3.3L22.6 1.9L23.3 1.2L24.1 0.7L24.8 2.0L25.5 3.4L26.3 4.6L27.0 3.3L27.7 1.8L28.4 0.5L29.2 1.2L29.9 2.4L30.6 3.5L31.4 4.2L32.1 3.7L32.8 1.7L33.5 0.8L34.3 0.9L35.0 2.6" fill="none" stroke="#1F3A40" stroke-opacity="1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="position: relative; height: 4px; margin: 0px 14px">
+                <svg width="19" height="4" aria-hidden="true">
+                  <path d="M0.0 1.9L0.4 3.1L0.8 3.5L1.2 3.3L1.6 3.0L2.0 1.7L2.4 0.8L2.8 0.4L3.2 0.8L3.6 1.6L4.0 2.1L4.4 3.1L4.8 3.2L5.1 3.0L5.5 2.6L5.9 1.6L6.3 1.1L6.7 0.7L7.1 1.2L7.5 1.8L7.9 2.6L8.3 3.5L8.7 3.5L9.1 2.8L9.5 2.0L9.9 1.0L10.3 0.5L10.7 0.9L11.1 1.1L11.5 2.0L11.9 2.8L12.3 3.1L12.7 3.5L13.1 2.5L13.5 1.9L13.9 0.9L14.3 0.8L14.6 0.6L15.0 1.6L15.4 2.8L15.8 3.4L16.2 3.7L16.6 3.3L17.0 2.5L17.4 1.4L17.8 1.0L18.2 0.5L18.6 1.4L19.0 2.3" fill="none" stroke="#1F3A40" stroke-opacity="0.7" stroke-width="1.2000000000000002" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+          </button>
+          <button aria-label="Flag banner" aria-pressed="{{ pick0.o1.on }}" onClick="{{ pick0.o1.tap }}" style="flex: 0 0 auto; width: 170px; height: 76px; display: grid; place-items: center; place-content: center; overflow: hidden; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: {{ pick0.o1.ring }}">
+            <div style="position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; max-width: 100%; text-align: center; padding: 6px 22px">
+              <svg width="91" height="49" aria-hidden="true" style="position: absolute; inset: 0px; overflow: visible">
+                <path d="M-0.6988412322005448 -1.76511955250293Q44.64081131068096 1.2205555761328695 59.71910775486338 -1.9495649896327243L91.54838543876465 23.613514608290753L61.46365680287762 50.17753170578626Q51.82970008362536 45.19054733598165 0.9552275850229095 50.79075664085837Z" fill="#5FB8A8" stroke="#1F3A40" stroke-width="1.5" stroke-linejoin="round"></path></svg><b style="position: relative; font: 700 34px / 1.2 'Dancing Script', cursive; font-size: 20px">Water</b><span style="position: relative; margin: 0px 6px; height: 5px">
+                <svg width="35" height="5" aria-hidden="true">
+                  <path d="M0.0 2.8L0.7 3.9L1.5 3.8L2.2 3.2L2.9 1.9L3.6 0.5L4.4 1.1L5.1 3.0L5.8 3.7L6.6 4.4L7.3 2.9L8.0 1.7L8.8 0.5L9.5 1.5L10.2 3.3L10.9 3.9L11.7 3.6L12.4 2.8L13.1 1.6L13.9 0.7L14.6 2.0L15.3 3.2L16.0 3.9L16.8 3.9L17.5 2.6L18.2 1.1L19.0 0.5L19.7 2.1L20.4 3.4L21.1 4.3L21.9 3.5L22.6 2.3L23.3 0.6L24.1 0.5L24.8 2.2L25.5 3.4L26.3 4.2L27.0 3.4L27.7 2.3L28.4 0.6L29.2 0.7L29.9 1.9L30.6 4.0L31.4 4.3L32.1 3.1L32.8 1.8L33.5 1.1L34.3 1.0L35.0 2.5" fill="none" stroke="#1F3A40" stroke-opacity="1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="position: relative; height: 4px; margin: 0px 14px">
+                <svg width="19" height="4" aria-hidden="true">
+                  <path d="M0.0 1.8L0.4 2.9L0.8 3.3L1.2 3.5L1.6 2.9L2.0 1.8L2.4 1.3L2.8 0.5L3.2 0.5L3.6 1.2L4.0 2.4L4.4 3.2L4.8 3.2L5.1 3.1L5.5 2.1L5.9 1.3L6.3 1.0L6.7 0.7L7.1 1.3L7.5 1.9L7.9 2.8L8.3 3.3L8.7 3.2L9.1 3.0L9.5 2.2L9.9 1.1L10.3 0.7L10.7 0.6L11.1 1.1L11.5 2.4L11.9 2.8L12.3 3.2L12.7 3.0L13.1 2.2L13.5 1.9L13.9 0.8L14.3 0.9L14.6 0.9L15.0 1.9L15.4 2.3L15.8 3.2L16.2 3.6L16.6 3.2L17.0 2.5L17.4 1.6L17.8 1.0L18.2 0.8L18.6 1.4L19.0 1.8" fill="none" stroke="#1F3A40" stroke-opacity="0.7" stroke-width="1.2000000000000002" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+          </button>
+          <button aria-label="Scroll banner" aria-pressed="{{ pick0.o2.on }}" onClick="{{ pick0.o2.tap }}" style="flex: 0 0 auto; width: 170px; height: 76px; display: grid; place-items: center; place-content: center; overflow: hidden; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: {{ pick0.o2.ring }}">
+            <div tabindex="0" style="overflow: hidden auto; position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; max-width: 100%; text-align: center; padding: 6px 22px">
+              <svg width="91" height="49" aria-hidden="true" style="position: absolute; inset: 0px; overflow: visible">
+                <path d="M19.301158767799457 -1.76511955250293Q44.64081131068096 1.2205555761328695 69.71910775486339 -1.9495649896327243Q91.54838543876465 23.613514608290753 71.46365680287762 50.17753170578626Q51.82970008362536 45.19054733598165 20.95522758502291 50.79075664085837Q1.6138108743418988 24.764715357806868 18.075036695261968 0.09631699048742526Z" fill="#5FB8A8" stroke="#1F3A40" stroke-width="1.5" stroke-linejoin="round"></path></svg><b style="position: relative; font: 700 34px / 1.2 'Dancing Script', cursive; font-size: 20px">Water</b><span style="position: relative; margin: 0px 6px; height: 5px">
+                <svg width="35" height="5" aria-hidden="true">
+                  <path d="M0.0 2.8L0.7 3.6L1.5 4.0L2.2 3.4L2.9 1.3L3.6 1.1L4.4 1.2L5.1 3.0L5.8 3.8L6.6 4.2L7.3 3.3L8.0 1.3L8.8 0.4L9.5 1.5L10.2 3.3L10.9 4.0L11.7 4.4L12.4 2.7L13.1 1.0L13.9 0.8L14.6 1.8L15.3 3.2L16.0 3.9L16.8 4.2L17.5 2.6L18.2 1.2L19.0 0.6L19.7 1.9L20.4 3.0L21.1 3.9L21.9 3.9L22.6 2.1L23.3 1.0L24.1 0.7L24.8 2.3L25.5 3.3L26.3 4.0L27.0 3.2L27.7 2.3L28.4 1.0L29.2 0.7L29.9 2.3L30.6 4.1L31.4 4.1L32.1 3.4L32.8 1.6L33.5 0.9L34.3 1.0L35.0 2.8" fill="none" stroke="#1F3A40" stroke-opacity="1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="position: relative; height: 4px; margin: 0px 14px">
+                <svg width="19" height="4" aria-hidden="true">
+                  <path d="M0.0 2.2L0.4 2.9L0.8 3.6L1.2 3.2L1.6 2.4L2.0 1.6L2.4 1.1L2.8 0.7L3.2 0.6L3.6 1.4L4.0 2.1L4.4 3.0L4.8 3.6L5.1 3.2L5.5 2.7L5.9 1.6L6.3 0.9L6.7 0.6L7.1 0.9L7.5 2.0L7.9 2.9L8.3 3.3L8.7 3.4L9.1 2.7L9.5 1.8L9.9 1.3L10.3 0.5L10.7 0.6L11.1 1.1L11.5 1.9L11.9 3.2L12.3 3.3L12.7 3.5L13.1 2.6L13.5 1.9L13.9 0.6L14.3 0.6L14.6 1.1L15.0 1.8L15.4 2.8L15.8 3.5L16.2 3.7L16.6 3.1L17.0 2.4L17.4 1.1L17.8 1.0L18.2 0.9L18.6 0.9L19.0 1.7" fill="none" stroke="#1F3A40" stroke-opacity="0.7" stroke-width="1.2000000000000002" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+          </button>
+          <button aria-label="Tape banner" aria-pressed="{{ pick0.o3.on }}" onClick="{{ pick0.o3.tap }}" style="flex: 0 0 auto; width: 170px; height: 76px; display: grid; place-items: center; place-content: center; overflow: hidden; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: {{ pick0.o3.ring }}">
+            <div style="position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; max-width: 100%; text-align: center; padding: 6px 22px">
+              <svg width="91" height="49" aria-hidden="true" style="position: absolute; inset: 0px; overflow: visible">
+                <path d="M5 0L86 0L90.47586907584959 9.8L84.6761603356228 19.6L90.93556084830107 29.4L86.45770834104982 39.2L90.03933081614754 49L3.537826257775457 49L0.41128907907348555 39.2L4.335135956218064 29.4L0.34774260215821784 19.6L5.883148779339692 9.799999999999997L0.4747275062719022 0Z" fill="#5FB8A8" stroke="#1F3A40" stroke-width="1.5" stroke-linejoin="round"></path></svg><b style="position: relative; font: 700 34px / 1.2 'Dancing Script', cursive; font-size: 20px">Water</b><span style="position: relative; margin: 0px 6px; height: 5px">
+                <svg width="35" height="5" aria-hidden="true">
+                  <path d="M0.0 2.1L0.7 4.1L1.5 4.5L2.2 3.5L2.9 1.7L3.6 0.4L4.4 1.3L5.1 3.0L5.8 3.7L6.6 3.9L7.3 3.2L8.0 1.1L8.8 1.0L9.5 1.4L10.2 3.2L10.9 3.9L11.7 4.1L12.4 3.1L13.1 1.1L13.9 0.4L14.6 1.7L15.3 3.5L16.0 4.1L16.8 4.2L17.5 2.5L18.2 0.8L19.0 0.9L19.7 2.0L20.4 3.4L21.1 3.9L21.9 4.0L22.6 2.3L23.3 1.1L24.1 0.7L24.8 2.1L25.5 3.2L26.3 3.9L27.0 3.7L27.7 1.9L28.4 0.9L29.2 0.8L29.9 2.6L30.6 3.5L31.4 4.0L32.1 3.0L32.8 2.1L33.5 0.9L34.3 0.9L35.0 2.5" fill="none" stroke="#1F3A40" stroke-opacity="1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="position: relative; height: 4px; margin: 0px 14px">
+                <svg width="19" height="4" aria-hidden="true">
+                  <path d="M0.0 2.3L0.4 2.7L0.8 3.3L1.2 3.1L1.6 2.8L2.0 1.7L2.4 1.2L2.8 0.8L3.2 0.8L3.6 1.7L4.0 2.2L4.4 2.9L4.8 3.2L5.1 3.2L5.5 2.5L5.9 1.2L6.3 0.8L6.7 0.4L7.1 0.9L7.5 2.0L7.9 2.8L8.3 3.6L8.7 3.5L9.1 3.0L9.5 2.0L9.9 1.0L10.3 0.8L10.7 0.9L11.1 1.3L11.5 2.2L11.9 2.9L12.3 3.2L12.7 3.4L13.1 2.4L13.5 1.5L13.9 0.7L14.3 0.3L14.6 1.1L15.0 1.6L15.4 2.8L15.8 3.3L16.2 3.6L16.6 2.7L17.0 2.1L17.4 1.5L17.8 0.9L18.2 1.0L18.6 1.4L19.0 2.3" fill="none" stroke="#1F3A40" stroke-opacity="0.7" stroke-width="1.2000000000000002" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+          </button>
+          <button aria-label="Underline banner" aria-pressed="{{ pick0.o4.on }}" onClick="{{ pick0.o4.tap }}" style="flex: 0 0 auto; width: 170px; height: 76px; display: grid; place-items: center; place-content: center; overflow: hidden; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: {{ pick0.o4.ring }}">
+            <div style="position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; max-width: 100%; text-align: center; padding: 6px 22px"><b style="position: relative; font: 700 34px / 1.2 'Dancing Script', cursive; font-size: 20px">Water</b><span style="position: relative; margin: 0px 6px; height: 5px">
+                <svg width="35" height="5" aria-hidden="true">
+                  <path d="M0.0 2.4L0.7 3.5L1.5 4.2L2.2 3.3L2.9 1.4L3.6 0.4L4.4 1.4L5.1 2.6L5.8 4.1L6.6 4.4L7.3 3.1L8.0 1.1L8.8 0.9L9.5 1.8L10.2 3.3L10.9 4.2L11.7 3.6L12.4 2.7L13.1 1.5L13.9 0.5L14.6 1.4L15.3 3.4L16.0 3.8L16.8 4.2L17.5 2.5L18.2 1.4L19.0 0.6L19.7 1.9L20.4 3.7L21.1 4.1L21.9 3.3L22.6 2.3L23.3 1.3L24.1 0.8L24.8 2.4L25.5 3.6L26.3 3.9L27.0 3.6L27.7 2.2L28.4 0.9L29.2 0.7L29.9 2.6L30.6 3.8L31.4 4.3L32.1 3.2L32.8 1.9L33.5 0.4L34.3 0.8L35.0 2.7" fill="none" stroke="#1F3A40" stroke-opacity="1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="position: relative; height: 4px; margin: 0px 14px">
+                <svg width="19" height="4" aria-hidden="true">
+                  <path d="M0.0 1.9L0.4 2.8L0.8 3.2L1.2 3.5L1.6 2.5L2.0 1.6L2.4 0.7L2.8 0.8L3.2 0.9L3.6 1.3L4.0 2.4L4.4 3.4L4.8 3.3L5.1 3.1L5.5 2.2L5.9 1.6L6.3 0.7L6.7 0.8L7.1 1.2L7.5 1.8L7.9 3.0L8.3 3.2L8.7 3.1L9.1 2.6L9.5 2.0L9.9 1.2L10.3 0.4L10.7 0.7L11.1 1.1L11.5 2.0L11.9 3.2L12.3 3.5L12.7 3.5L13.1 2.7L13.5 1.8L13.9 0.9L14.3 0.5L14.6 1.1L15.0 1.8L15.4 2.5L15.8 3.2L16.2 3.3L16.6 2.8L17.0 2.4L17.4 1.1L17.8 0.6L18.2 0.5L18.6 0.8L19.0 2.2" fill="none" stroke="#1F3A40" stroke-opacity="0.7" stroke-width="1.2000000000000002" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+          </button>
+          <a href="BannerDrawPhone.dc.html" aria-label="Draw your own" style="flex: 0 0 auto; width: 170px; height: 76px; display: grid; place-items: center; place-content: center; overflow: hidden; border-radius: 12px; box-shadow: inset 0 0 0 1px #E6DAC6; font-size: 13px; font-weight: 700; color: inherit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1B6B61">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Draw your own</a>
+        </div>
+      </section>
+      <h4 style="margin-top: 8px; font-size: 14px; color: #546A6F; flex: 0 0 auto">Key</h4>
+      <section style="flex: 0 0 auto; padding: 0px 16px; border-radius: 14px; background: #FFFCF4">
+        <label style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: {{ level1 }}"></span>
+          <input type="text" value="A glass or two" placeholder="Level 1" aria-label="Level 1" style="flex: 1 1 0%; width: 100%; min-width: 0px; border: 0px; background: none; resize: none"></label>
+        <label style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #E6DAC6"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: {{ level2 }}"></span>
+          <input type="text" value="Halfway" placeholder="Level 2" aria-label="Level 2" style="flex: 1 1 0%; width: 100%; min-width: 0px; border: 0px; background: none; resize: none"></label>
+        <label style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #E6DAC6"><span style="width: 34px; height: 25px; flex: 0 0 auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #E6DAC6; display: grid; place-items: center; font-size: 11px; background: {{ level3 }}"></span>
+          <input type="text" value="All 8 cups" placeholder="Level 3" aria-label="Level 3" style="flex: 1 1 0%; width: 100%; min-width: 0px; border: 0px; background: none; resize: none"></label></section>
+      <button style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #A83A2A; font-weight: 700; flex: 0 0 auto">Delete tracker</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { pick0: 0, pick1: 0, levels: {} };
+  renderVals() {
+    const s = this.state || {};
+    // One choice out of n: o0, o1, ... each know if they are the chosen one.
+    const choice = (k, n, look) => Object.fromEntries(Array.from({ length: n }, (_, i) => {
+      const on = s[k] === i, at = on ? 0 : 1;
+      return ['o' + i, { on, mark: on ? '#FFFFFF' : 'transparent', ring: look.ring && look.ring[at], bg: look.bg && look.bg[at], tap: () => this.setState({ [k]: i }) }];
+    }));
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    // One digit per day: 0 not logged, 1 to 3 the level.
+    const logged = ['0032132132332311222032321001203','0211232223210002333321111122','2320230321022123102103030131112','030303120103112010322230303221','2332030023122221330232332120033','131032013231011302133122113003','2231223331122201311112313101303','2213121010022323133233332321133','332301103031103223210233203000','3011122320333313130000000000000','000000000000000000000000000000','0000000000000000000000000000000'];
+    const colors = ['#FFFCF4', '#DCEFEA', '#5FB8A8', '#1B6B61'];
+    const cells = [];
+    for (let d = 1; d <= 31; d++) {
+      cells.push({ isLabel: true, isCell: false, isBlank: false, text: d });
+      for (let m = 0; m < 12; m++) {
+        if (d > logged[m].length) { cells.push({ isLabel: false, isCell: false, isBlank: true }); continue; }
+        const key = m + '-' + d, level = s.levels[key] ?? +logged[m][d - 1];
+        cells.push({
+          isLabel: false, isCell: true, isBlank: false, bg: colors[level],
+          ring: key === '9-19' ? 'inset 0 0 0 2.5px #1B6B61' : level ? 'none' : 'inset 0 0 0 1px #8A7F69',
+          aria: months[m] + ' ' + d + ', ' + (level ? 'level ' + level : 'not logged'),
+          tap: () => this.setState({ levels: Object.assign({}, s.levels, { [key]: (level + 1) % 4 }) })
+        });
+      }
+    }
+    return {
+      pick0: choice('pick0', 5, { ring: ['inset 0 0 0 3px #1B6B61', 'inset 0 0 0 1px #E6DAC6'] }),
+      pick1: choice('pick1', 6, {}),
+      level1: ['#DCEFEA', '#FCE0C8', '#F8DCE3', '#D6E6F5', '#E4DAF5', '#E0EFC8'][s.pick1],
+      level2: ['#5FB8A8', '#F7A866', '#E58BA3', '#6FA3D6', '#A98BD9', '#9CC96B'][s.pick1],
+      level3: ['#1B6B61', '#B4501A', '#A83A5A', '#245A8F', '#5A3C99', '#4E7D2B'][s.pick1],
+      cells,
+    };
+  }
+}
+</script>
+</body>
+</html>

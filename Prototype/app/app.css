@@ -1,0 +1,306 @@
+/* Tokens from DayliDesignSystem. */
+:root { --bg: #F9F4EA; --paper: #FFFCF4; --ink: #1F3A40; --teal: #1B6B61; --muted: #546A6F; --sand: #E6DAC6; --border: #8A7F69; --danger: #A83A2A; --top: 56px; --pad: 24px }
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100%; overflow: hidden; touch-action: pan-y }
+body { background: var(--bg); color: var(--ink); font: 500 16px/1.35 Quicksand, system-ui, sans-serif }
+#app { height: 100%; display: flex; flex-direction: column }
+html.in-month #app { height: calc(100% - 64px) }
+button, input, select, textarea { font: inherit; color: inherit }
+button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0 }
+i, em { font-style: normal }
+svg { display: block; flex: none }
+[hidden] { display: none !important }
+.scroll { overflow-y: auto; overflow-x: hidden }
+.hscroll { display: flex; gap: 10px; overflow-x: auto; padding: 4px; margin: 0 -4px; flex: none }
+.muted { color: var(--muted) }
+.center { text-align: center }
+.title { font: 700 40px/1.1 'Dancing Script', cursive }
+.title.small { font-size: 34px }
+
+.bar { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: var(--top) 8px 0; height: calc(var(--top) + 48px); position: relative; z-index: 1 }
+.bar h1 { font: 700 30px/1 'Dancing Script', cursive; white-space: nowrap }
+.bar > div:last-child { display: flex; justify-content: flex-end }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; flex: none }
+.done { width: 40px; height: 40px; margin: 2px; border-radius: 20px; background: var(--teal); color: #FFF }
+.backlink { height: 44px; display: flex; align-items: center; gap: 2px; padding: 0 6px; font-weight: 600; max-width: 130px }
+.backlink span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.body { flex: 1; min-height: 0; padding: 20px var(--pad) var(--pad); display: flex; flex-direction: column; gap: 20px }
+.body > * { flex: none }
+.narrow > * { width: 100%; max-width: 560px; align-self: center }
+
+.primary, .secondary { min-height: 50px; padding: 0 20px; border-radius: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700 }
+.primary { background: var(--teal); color: #FFF }
+.secondary { width: 100%; border: 1.5px solid var(--teal); color: var(--teal) }
+.danger { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--danger); font-weight: 700 }
+.dashed { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed var(--border); border-radius: 12px; color: var(--muted); font-size: 14px; font-weight: 600 }
+.dashed.tall { min-height: 90px; color: var(--ink); font-size: 16px }
+.card { padding: 16px; border-radius: 16px; background: var(--paper); box-shadow: 0 1px 0 var(--sand) }
+.row { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.segmented { display: flex; padding: 3px; border-radius: 11px; background: #EFE6D3; flex: none }
+.segmented button { flex: 1; height: 36px; border-radius: 9px; text-align: center; font-size: 15px; font-weight: 600 }
+.segmented [aria-pressed=true] { background: var(--paper); box-shadow: 0 1px 4px rgba(31, 58, 64, .2) }
+.dot { display: block; flex: none; border-radius: 50%; border: 1px solid var(--sand) }
+
+/* Notebook */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px }
+.yearcard { min-height: 132px; padding: 16px; border-radius: 20px; display: flex; flex-direction: column; gap: 6px }
+.yearcard b { margin-top: auto; font-size: 17px }
+.yearcard span { font-size: 14px }
+.months-title { padding-top: 24px; font-size: 20px }
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px }
+.month { min-height: 96px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--sand); text-align: center; font: 600 28px 'Dancing Script', cursive }
+.month.now { box-shadow: inset 0 0 0 3px var(--ink) }
+
+/* Cover */
+.cover { flex: 1; min-height: 0; position: relative }
+.cover { overflow: hidden }
+.cover > svg { position: absolute; left: 0; top: calc(var(--top) + 44px); width: 100%; height: calc(100% - var(--top) - 44px); overflow: visible }
+
+/* Paper pages */
+.sheetpage { flex: 1; min-height: 0; position: relative; padding: 16px 16px 12px; display: flex }
+.paper { flex: 1; border-radius: 22px; background: var(--paper); padding: 28px 28px 28px 36px; box-shadow: 0 1px 0 var(--sand), 0 8px 12px rgba(31, 58, 64, .08) }
+.paper .muted + .muted, .paper .muted + .lines { margin-top: 14px }
+.holes { position: absolute; left: 16px; top: 112px; display: grid; gap: 166px; pointer-events: none; max-height: calc(100% - 130px); overflow: hidden }
+.holes i { width: 16px; height: 34px; border-radius: 0 17px 17px 0; background: var(--bg) }
+.writing { font: 500 24px/1.1 Caveat, cursive; min-height: 100%; outline: none; overflow-wrap: anywhere }
+.writing:empty::before { content: attr(data-placeholder); color: var(--muted) }
+.lines { list-style: none; display: grid; gap: 14px; font: 500 26px/1.1 Caveat, cursive }
+.lines li { display: flex; align-items: baseline; gap: 12px }
+.lines li > span { min-width: 30px; text-align: right; color: var(--muted) }
+.lines p { flex: 1; overflow-wrap: anywhere }
+.lines .done { all: unset; flex: 1; text-decoration: line-through; color: var(--muted) }
+.lines input { flex: 1; min-width: 0; border: 0; background: none; padding: 0; outline: none }
+.lines input::placeholder { color: var(--border) }
+.box { flex: none; position: relative; align-self: flex-start; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 7px; display: grid; place-items: center }
+.box::after { content: ''; position: absolute; inset: -9px }
+.box[aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: #FFF }
+.inks { flex: none; display: flex; align-self: center; max-width: calc(100% - 16px); margin: 0 8px 12px; padding: 8px 10px; overflow-x: auto; border-radius: 30px; background: var(--ink) }
+.inks button { width: 44px; height: 44px; flex: none; display: grid; place-items: center }
+.inks i { width: 28px; height: 28px; border-radius: 14px; border: 1.5px solid rgba(253, 249, 239, .6); display: grid; place-items: center; color: transparent }
+.inks [aria-pressed=true] i { color: #FFF; outline: 3px solid #FDF9EF; outline-offset: 3px }
+
+/* Week and Vacation */
+.days { padding-inline: 16px; gap: 8px }
+.days > .card, .days > .journal { margin-bottom: 4px }
+.big { font-size: 20px; font-weight: 600 }
+.journal { flex: none; min-height: 140px; padding: 20px 20px 20px 28px }
+.journal .writing { min-height: 100px }
+.dayrow { display: flex; border-radius: 16px; overflow: hidden; background: var(--paper); box-shadow: 0 1px 0 var(--sand) }
+.dayrow > div:first-child { width: 64px; min-height: 64px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600 }
+.dayrow > div:first-child b { font-size: 17px }
+.dayrow > div:last-child { flex: 1; min-width: 0; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px }
+.dayrow .muted { font-size: 14px }
+.event { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600 }
+.event i { width: 24px; height: 24px; flex: none; border: 2px solid var(--ink); border-radius: 12px; display: grid; place-items: center }
+.event small { margin-left: 8px; font-size: 13px; color: var(--muted) }
+.event[aria-pressed=true] i { background: var(--teal); border-color: var(--teal); color: #FFF }
+.event[aria-pressed=true] span { text-decoration: line-through; color: var(--muted) }
+.note { padding: 6px 0; font: 500 24px/1.1 Caveat, cursive; overflow-wrap: anywhere }
+.note + .note { border-top: 1px solid var(--sand) }
+.thumb { height: 72px; margin-top: 4px }
+
+/* Trackers */
+.banners { align-items: center }
+.banners > .title { align-self: stretch }
+.bannerrow { display: grid; gap: 6px; justify-items: center; font-size: 14px }
+.banner { position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 2px; max-width: 100%; padding: 12px 44px; text-align: center }
+.banner b { position: relative; font: 700 34px/1.2 'Dancing Script', cursive }
+.banner i { position: relative; height: 9px; margin: 0 6px }
+.banner i + i { height: 7px; margin: 0 28px }
+.banner .shape { position: absolute; inset: 0; overflow: visible }
+.banner.underline { padding-inline: 6px }
+.banner.compact { padding: 6px 22px }
+.banner.compact b { font-size: 20px }
+.banner.compact i { height: 5px }
+.banner.compact i + i { height: 4px; margin: 0 14px }
+.banner.drawn { padding: 0; width: 320px }
+.banner.drawn svg { width: 100% }
+.yeargrid { width: 100%; max-width: 660px; display: grid; grid-template-columns: 20px repeat(12, 1fr); gap: 3px }
+.yeargrid b { font-size: 11px; font-weight: 600; text-align: center; color: var(--muted) }
+.yeargrid .n { font-size: 14px; text-align: right; line-height: 25px }
+.yeargrid button { height: 25px; min-width: 0; border-radius: 4px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--border); text-align: center; font-size: 11px; font-weight: 600 }
+.yeargrid .today, .day.today { box-shadow: inset 0 0 0 2.5px var(--teal) }
+.key { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-size: 13px; font-weight: 600 }
+.key span { display: flex; align-items: center; gap: 8px }
+.key i, .level { width: 34px; height: 25px; flex: none; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--sand); display: grid; place-items: center; font-size: 11px }
+.chip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--border) }
+.chip[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--ink) }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px }
+.calendar > b { text-align: center; font-size: 14px; color: var(--muted) }
+.day { aspect-ratio: 1; border-radius: 8px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--border); display: grid; place-content: center; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.1 }
+.day small { font-size: 11px }
+.day small:empty { display: none }
+.expected, .key .expected { box-shadow: none; border: 2px dashed #D4655F }
+
+/* Cycle */
+.stats { display: flex; gap: 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--sand); text-align: center }
+.stats div { flex: 1; display: grid; gap: 4px }
+.stats span { font-size: 13px; font-weight: 700; color: var(--muted) }
+.stats b { font-size: 18px }
+.stats small { font-size: 12px; color: var(--muted) }
+.periods { display: grid; gap: 8px }
+.periods .card { min-height: 0 }
+
+/* Birthdays */
+.yearart { width: 100%; display: block }
+.names { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 12px; margin-top: 10px }
+.names button { min-height: 40px; display: flex; align-items: center; gap: 6px }
+.names i { width: 6px; height: 6px; flex: none; border-radius: 3px }
+.names .soon { font-weight: 700 }
+.names .soon i { background: #B4501A }
+.birthday { display: flex; align-items: center; gap: 12px }
+.birthday > span { flex: 1; display: grid }
+.birthday small { color: var(--muted); font-size: 14px }
+.birthday em { font-size: 14px; font-weight: 700 }
+.initial { width: 44px; height: 44px; flex: none; border-radius: 22px; display: grid; place-items: center; font-size: 18px; font-weight: 700 }
+.nextup { padding: 20px; border-radius: 20px; background: #FBE7B5; display: grid; gap: 4px }
+.nextup small { font-weight: 700; font-size: 14px }
+.nextup strong { font-size: 20px }
+.monthchips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
+.monthchips button { min-height: 48px; border-radius: 12px; background: var(--paper); display: grid; place-content: center; justify-items: center; gap: 3px; font-size: 15px; font-weight: 600 }
+.monthchips i { width: 6px; height: 6px; border-radius: 3px }
+.monthchips .has { background: #B4501A }
+.monthchips [aria-pressed=true] { background: var(--ink); color: #FDF9EF }
+.monthchips [aria-pressed=true] .has { background: #F58A3C }
+
+/* Sheets */
+.scrim { position: fixed; inset: 0; z-index: 2; background: rgba(31, 58, 64, .35) }
+.sheet { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; top: 64px; margin: auto; max-width: 620px; display: flex; flex-direction: column; border-radius: 26px 26px 0 0; background: var(--bg) }
+.sheet.full { top: 40px; max-width: 760px }
+.sheet > header { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 4px }
+.sheet > header b { font-size: 17px }
+.sheetbody { flex: 1; min-height: 0; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 12px }
+.sheetbody > * { flex: none }
+h4 { margin-top: 8px; font-size: 14px; color: var(--muted) }
+.form { padding: 0 16px; border-radius: 14px; background: var(--paper) }
+.form > * + * { border-top: 1px solid var(--sand) }
+.form textarea { padding: 12px 0; font: 500 22px/1.15 Caveat, cursive }
+.foot { margin-top: -4px; padding: 0 16px; font-size: 13px }
+.row span { flex: 1 }
+.card.row span { flex: none }
+.row input:not([type=checkbox]):not([type=date]), input.row, .form textarea { flex: 1; width: 100%; min-width: 0; border: 0; background: none; outline: none; resize: none }
+.form .row:focus-within, .form input:focus, .form textarea:focus { outline: none }
+select, input[type=date] { min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: #EFE6D3 }
+input::placeholder, textarea::placeholder { color: var(--muted) }
+.colorrow { justify-content: flex-start; gap: 4px }
+.colorrow span { margin-left: 8px }
+.colorrow svg, .form [aria-pressed] > svg { color: var(--teal) }
+.link { color: var(--teal); font-weight: 600 }
+.toggle input { appearance: none; -webkit-appearance: none; flex: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: #D9CDB6; cursor: pointer; position: relative; transition: background .15s }
+.toggle input::after { content: ''; position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; border-radius: 14px; background: #FFF; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); transition: transform .15s }
+.toggle input:checked { background: var(--teal) }
+.toggle input:checked::after { transform: translateX(20px) }
+.well, .wheel { background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red) }
+.well { position: relative; width: 32px; height: 32px; flex: none; border-radius: 16px }
+.well::after { content: ''; position: absolute; inset: 4px; border-radius: 12px; border: 2px solid #FFF; background: var(--c) }
+.order .row { background: var(--paper) }
+.order .dragging { background: #DCEFEA; margin: 0 -16px; padding: 0 16px; width: auto }
+[data-handle] { width: 44px; height: 44px; display: grid; place-items: center; color: var(--border); cursor: grab; touch-action: none }
+.menu { position: fixed; z-index: 3; left: 12px; right: 12px; bottom: 12px; max-height: 75%; max-width: 420px; margin: auto; padding: 8px; border-radius: 22px; background: var(--paper); display: flex; flex-direction: column }
+.menu > * { flex: none; min-height: 46px; display: grid; place-items: center; font-weight: 600 }
+.menu > * + * { border-top: 1px solid var(--sand) }
+.menu > b { color: var(--muted); font-size: 14px }
+.menu .cancel { color: var(--teal); font-weight: 700 }
+.swatches { display: flex; gap: 6px }
+.swatches button { flex: 1; height: 46px; padding: 5px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--border) }
+.swatches svg { width: 100%; height: 100% }
+.swatches [aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--ink) }
+.sheetbody > input, .full textarea { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--paper) }
+.full textarea { height: 240px; padding: 12px; font: 500 28px/1.1 Caveat, cursive; resize: none }
+
+/* Drawing */
+.pad { width: 100%; height: 100%; display: block; overflow: visible; touch-action: none; cursor: crosshair }
+.covercanvas { overflow: hidden; border-radius: 16px; align-self: center; width: 100%; height: 520px; box-shadow: inset 0 0 0 1px var(--sand) }
+.covercanvas.details { height: 260px }
+.drawing { align-self: center; width: 100%; max-width: 480px; aspect-ratio: 320 / 220; overflow: hidden; border-radius: 20px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--sand) }
+.drawing.wide { max-width: 600px; aspect-ratio: 600 / 180 }
+.tools { align-self: center; width: 100%; max-width: 420px; height: 72px; padding: 0 12px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow: hidden; border-radius: 24px; background: #FFF; box-shadow: 0 4px 18px rgba(0, 0, 0, .16) }
+.pens { display: flex; align-self: stretch }
+.pens button { width: 40px; display: flex; justify-content: center; align-items: flex-start; padding-top: 28px; transition: padding .15s }
+.pens [aria-pressed=true] { padding-top: 12px }
+.colors { display: grid; grid-template-columns: repeat(3, 32px) }
+.colors button { height: 32px; display: grid; place-items: center }
+.colors .wheel { width: 24px; height: 24px }
+.colors [aria-pressed=true] i { box-shadow: 0 0 0 2px #FFF, 0 0 0 4px #0A84FF }
+.bannerchoice { flex: none; width: 170px; height: 76px; display: grid; place-items: center; place-content: center; overflow: hidden; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--sand); font-size: 13px; font-weight: 700 }
+.bannerchoice[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--teal) }
+.bannerchoice .banner.drawn { width: 150px }
+
+@media (min-width: 700px) {
+  :root { --top: 28px; --pad: 40px }
+  .bar { padding-inline: 32px }
+  .bar h1 { font-size: 36px }
+  .backlink { max-width: 260px }
+  .sheet { bottom: 40px; top: 40px; border-radius: 26px }
+  .sheet:not(.full) { top: 80px; bottom: 80px }
+  .menu { bottom: auto; top: 90px }
+  .days, .sheetpage { padding-inline: 40px }
+  .holes { left: 40px }
+  .days > * { width: 100%; max-width: 820px; align-self: center }
+  .yeargrid b { font-size: 14px }
+  .covercanvas { height: 450px }
+}
+
+/* Mood */
+.moodgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px }
+.moodgrid button { position: relative; aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 1px dashed var(--border); background: var(--paper); display: grid; place-items: center; font-size: 14px; font-weight: 700 }
+.moodgrid .logged { border-style: solid }
+.moodgrid svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px) }
+.moodgrid span { position: relative }
+.dot.mood { border: 1.5px solid var(--ink) }
+.moodkey { display: flex; flex-wrap: wrap; gap: 16px; align-self: flex-start; font-size: 15px; font-weight: 600 }
+.moodkey span { display: flex; align-items: center; gap: 8px }
+.moodpick { gap: 14px }
+.moodpick button { flex: none; display: grid; justify-items: center; gap: 6px; font-size: 14px }
+.moodpick [aria-pressed=true] { font-weight: 700 }
+.moodpick [aria-pressed=true] i { border-width: 3px }
+.drawing.square { aspect-ratio: 320 / 300 }
+.pickdot { width: 36px; height: 36px }
+.minus { flex: none; width: 28px; height: 44px; display: grid; place-items: center; color: var(--danger) }
+
+/* Finances */
+.finances { padding: 20px; gap: 16px }
+h3 { font-size: 18px }
+.finances > .row { min-height: 0 }
+.finances > .row b { font-size: 18px }
+.money { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px }
+.money > div { min-width: 0 }
+.money header { display: flex; align-items: center; justify-content: space-between; min-height: 24px }
+.money header .icon { margin: -10px -8px -10px 0; color: var(--teal) }
+.line { display: flex; align-items: center; gap: 8px }
+.line > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.line .amount { flex: none; width: 90px; text-align: right }
+.line input { border: 0; background: none; padding: 0; min-height: 32px }
+.line.head { font-size: 14px; font-weight: 700; color: var(--muted) }
+.line.head i { width: 28px }
+.line .minus { height: 32px }
+.repeats { min-height: 28px; font-size: 14px; font-weight: 600; color: var(--teal) }
+.finances .row input.amount.boxed { flex: none; width: 140px; min-height: 42px; padding: 0 8px; text-align: right; border: 1.5px solid var(--border); border-radius: 10px; background: #FFF }
+.progress { display: flex; align-items: center; gap: 8px; font-size: 14px }
+.progress > i { flex: 1; height: 4px; border-radius: 2px; background: var(--sand); overflow: hidden }
+.progress i i { display: block; height: 100%; background: var(--teal) }
+.error { color: var(--danger); font-size: 14px; font-weight: 600 }
+.small { font-size: 14px }
+.fields { display: grid; gap: 12px }
+.fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted) }
+.fields input { min-height: 46px; width: 100%; padding: 0 12px; font-size: 16px; font-weight: 500; color: var(--ink); border: 1.5px solid var(--border); border-radius: 12px; background: #FFF }
+.choices { display: grid; gap: 12px }
+.choice { width: 100%; padding: 12px; border-radius: 14px; display: flex; align-items: flex-start; gap: 12px }
+.choice[aria-pressed=true] { background: #DCEFEA }
+.choice i { flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--border) }
+.choice[aria-pressed=true] i { border: 6px solid var(--teal) }
+.choice span { display: grid; gap: 2px }
+.choice small { font-size: 14px; color: var(--muted) }
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-left: 20px; text-align: center }
+.stepper button { width: 56px; height: 48px; flex: none; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 24px }
+.duemonths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-left: 20px }
+.duemonths button { min-height: 40px; border-radius: 20px; text-align: center; font-size: 15px; font-weight: 600; background: var(--paper); border: 1.5px solid var(--border) }
+.duemonths [aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: #FFF }
+.sheet.scope { z-index: 5; top: auto; max-width: 560px }
+.sheet ~ .scrim { z-index: 4 }
+.sheet.scope .row > * { width: auto; min-width: 110px }
+.sheet.scope .secondary { border-color: var(--ink); color: var(--ink) }
+@media (min-width: 700px) { .drawing.square { max-width: 400px } .sheet.scope:not(.full) { top: auto; bottom: 120px; height: fit-content } }

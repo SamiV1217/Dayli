@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{box-sizing:border-box;scrollbar-width:none}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block;flex:none}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; position: relative; overflow: hidden; background: #F9F4EA; color: #1F3A40; font: 500 16px/1.35 Quicksand, system-ui, sans-serif">
+  <div style="height: 820px; display: flex; flex-direction: column">
+    <header style="padding: 40px 48px">
+      <h2 style="font: 700 40px / 1.1 'Dancing Script', cursive">Notebooks</h2></header>
+  </div>
+  <div style="position: absolute; inset: 0px; z-index: 2; background: rgba(31, 58, 64, 0.35)"></div>
+  <div role="dialog" aria-label="Settings" style="position: absolute; z-index: 3; inset: 64px 0px 0px; margin: auto; max-width: 620px; display: flex; flex-direction: column; background: #F9F4EA; border-radius: 26px; top: 80px; bottom: 80px">
+    <header style="flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 4px">
+      <div style="width: 44px"></div><b style="font-size: 17px">Settings</b>
+      <a href="NotebooksPad.dc.html" aria-label="Save" style="display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; margin: 2px; border-radius: 20px; background: #1B6B61; color: #FFFFFF">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a>
+    </header>
+    <div tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; min-height: 0px; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+      <h4 style="margin-top: 8px; font-size: 14px; color: #546A6F; flex: 0 0 auto">Accessibility</h4>
+      <section style="flex: 0 0 auto; padding: 0px 16px; border-radius: 14px; background: #FFFCF4">
+        <label style="width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">Show numbers on colors
+          <sc-if value="{{ isOff }}" hint-placeholder-val="{{ true }}">
+            <button role="switch" aria-checked="false" aria-label="Show numbers on colors" onClick="{{ goOn }}" style="flex: 0 0 auto; width: 52px; height: 32px; margin: 0px; border-radius: 16px; background: #D9CDB6; position: relative"><span style="position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.25)"></span></button>
+          </sc-if>
+          <sc-if value="{{ isOn }}" hint-placeholder-val="{{ false }}">
+            <button role="switch" aria-checked="true" aria-label="Show numbers on colors" onClick="{{ goOff }}" style="flex: 0 0 auto; width: 52px; height: 32px; margin: 0px; border-radius: 16px; position: relative; background: #1B6B61"><span style="position: absolute; left: 22px; top: 2px; width: 28px; height: 28px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.25)"></span></button>
+          </sc-if>
+        </label>
+      </section>
+      <p style="color: #546A6F; flex: 0 0 auto; margin-top: -4px; padding: 0px 16px; font-size: 13px">Writes 1, 2 or 3 on each tracker color, so you can tell levels apart without relying on color.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  state = { view: 'Off' };
+  renderVals() {
+    const s = this.state || {};
+    return {
+      isOff: ['Off'].includes(s.view),
+      isOn: ['On'].includes(s.view),
+      goOff: () => this.setState({ view: 'Off' }),
+      goOn: () => this.setState({ view: 'On' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

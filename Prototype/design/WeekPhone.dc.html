@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{box-sizing:border-box;scrollbar-width:none}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block;flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F9F4EA; color: #1F3A40; font: 500 16px/1.35 Quicksand, system-ui, sans-serif">
+  <div style="height: 780px; display: flex; flex-direction: column">
+    <header style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 56px 8px 0; height: 104px; position: relative; z-index: 1; background: #F7B27A; color: #1F3A40">
+      <div>
+        <sc-if value="{{ isRead }}" hint-placeholder-val="{{ true }}">
+          <a href="Menu.dc.html" aria-label="Back to 2026" style="height: 44px; display: flex; align-items: center; gap: 2px; padding: 0px 6px; font-weight: 600; max-width: 130px; color: inherit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">2026</span></a>
+        </sc-if>
+        <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="Discard changes" onClick="{{ goRead }}" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </sc-if>
+      </div>
+      <h1 style="font: 700 30px / 1 'Dancing Script', cursive; white-space: nowrap">Week of October 19</h1>
+      <div style="display: flex; justify-content: flex-end">
+        <sc-if value="{{ isRead }}" hint-placeholder-val="{{ true }}">
+          <button aria-label="Edit" onClick="{{ goEdit }}" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg></button>
+        </sc-if>
+        <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="Save" onClick="{{ goRead }}" style="display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; margin: 2px; border-radius: 20px; background: #1B6B61; color: #FFFFFF">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+        </sc-if>
+      </div>
+    </header>
+    <main tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; min-height: 0px; padding: 20px 24px 24px; display: flex; flex-direction: column; padding-inline: 16px; gap: 8px">
+      <sc-if value="{{ isRead }}" hint-placeholder-val="{{ true }}">
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F2B8C6"><b style="font-size: 17px">Mon</b>19</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event0.on }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event0.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">9:30 AM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Team standup</span></button>
+            </sc-if>
+            <sc-if value="{{ event0.off }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event0.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">9:30 AM</small><span style="flex: 1 1 0%">Team standup</span></button>
+            </sc-if>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F4A58A"><b style="font-size: 17px">Tue</b>20</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event1.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event1.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">2:00 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Dentist</span></button>
+            </sc-if>
+            <sc-if value="{{ event1.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event1.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">2:00 PM</small><span style="flex: 1 1 0%">Dentist</span></button>
+            </sc-if>
+            <div style="font: 500 24px / 1.1 Caveat, cursive; overflow-wrap: anywhere; display: flex; align-items: flex-start; gap: 8px; padding: 4px 0px 4px 8px"><span style="flex: 1 1 0%; min-width: 0px">Bring the blue folder</span></div>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F6C56F"><b style="font-size: 17px">Wed</b>21</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event2.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event2.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">6:00 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Yoga with Ana</span></button>
+            </sc-if>
+            <sc-if value="{{ event2.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event2.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">6:00 PM</small><span style="flex: 1 1 0%">Yoga with Ana</span></button>
+            </sc-if>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #D7E27A"><b style="font-size: 17px">Thu</b>22</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <p style="color: #546A6F; font-size: 14px; padding-left: 8px">Nothing scheduled</p></div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #8CCBF0"><b style="font-size: 17px">Fri</b>23</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event3.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event3.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">7:30 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Dinner at Theo’s</span></button>
+            </sc-if>
+            <sc-if value="{{ event3.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event3.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">7:30 PM</small><span style="flex: 1 1 0%">Dinner at Theo’s</span></button>
+            </sc-if>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #9DB4F0"><b style="font-size: 17px">Sat</b>24</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event4.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event4.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">10:00 AM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Farmers market</span></button>
+            </sc-if>
+            <sc-if value="{{ event4.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event4.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">10:00 AM</small><span style="flex: 1 1 0%">Farmers market</span></button>
+            </sc-if>
+            <div style="font: 500 24px / 1.1 Caveat, cursive; overflow-wrap: anywhere; display: flex; align-items: flex-start; gap: 8px; padding: 4px 0px 4px 8px"><span style="flex: 1 1 0%; min-width: 0px">Pumpkins, cider, wool socks</span>
+              <svg viewBox="0 0 320 220" aria-hidden="true" style="margin: 0px; width: 80px; height: 55px">
+                <path d="M170,130 L168,143 L164,156 L157,167 L147,175 L136,180 L124,182 L112,180 L101,175 L91,167 L84,156 L80,143 L78,130 L80,117 L84,104 L91,93 L101,85 L112,80 L124,78 L136,80 L147,85 L157,93 L164,104 L168,117 L170,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M242,130 L240,143 L236,156 L229,167 L219,175 L208,180 L196,182 L184,180 L173,175 L163,167 L156,156 L152,143 L150,130 L152,117 L156,104 L163,93 L173,85 L184,80 L196,78 L208,80 L219,85 L229,93 L236,104 L240,117 L242,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M194,130 L193,144 L189,158 L184,170 L177,178 L169,184 L160,186 L151,184 L143,178 L136,170 L131,158 L127,144 L126,130 L127,116 L131,102 L136,90 L143,82 L151,76 L160,74 L169,76 L177,82 L184,90 L189,102 L193,116 L194,130" stroke="#E8741F" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M160,74 L162,73 L164,71 L166,70 L168,69 L170,67 L172,66 L173,64 L174,62 L175,60 L176,58 L176,56 L176,54 L176,51 L176,49 L176,46 L176,44" stroke="#1D6B2A" stroke-width="6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M172,56 L174,52 L177,49 L179,46 L181,43 L184,41 L186,39 L189,38 L191,37 L194,37 L197,38 L200,39 L202,41 L205,43 L208,46 L211,49 L214,52" stroke="#1D6B2A" stroke-width="4" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #BBA6EE"><b style="font-size: 17px">Sun</b>25</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <p style="color: #546A6F; font-size: 14px; padding-left: 8px">Nothing scheduled</p></div>
+        </section>
+      </sc-if>
+      <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}">
+        <label style="flex: 0 0 auto; padding: 16px; border-radius: 16px; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px">Week<span style="min-height: 40px; padding: 0px 10px; border: 0px; border-radius: 10px; background: #EFE6D3; display: flex; align-items: center; flex: none">Week of October 19</span></label>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F2B8C6"><b style="font-size: 17px">Mon</b>19</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event0.on }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event0.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">9:30 AM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Team standup</span></button>
+            </sc-if>
+            <sc-if value="{{ event0.off }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event0.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">9:30 AM</small><span style="flex: 1 1 0%">Team standup</span></button>
+            </sc-if>
+            <a href="DayNotePhone.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F4A58A"><b style="font-size: 17px">Tue</b>20</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event1.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event1.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">2:00 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Dentist</span></button>
+            </sc-if>
+            <sc-if value="{{ event1.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event1.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">2:00 PM</small><span style="flex: 1 1 0%">Dentist</span></button>
+            </sc-if>
+            <div style="font: 500 24px / 1.1 Caveat, cursive; overflow-wrap: anywhere; display: flex; align-items: flex-start; gap: 8px; padding: 4px 0px 4px 8px"><span style="flex: 1 1 0%; min-width: 0px">Bring the blue folder</span></div>
+            <a href="DayNotePhone.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Edit note</a>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #F6C56F"><b style="font-size: 17px">Wed</b>21</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event2.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event2.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">6:00 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Yoga with Ana</span></button>
+            </sc-if>
+            <sc-if value="{{ event2.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event2.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">6:00 PM</small><span style="flex: 1 1 0%">Yoga with Ana</span></button>
+            </sc-if>
+            <a href="DayNotePhone.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #D7E27A"><b style="font-size: 17px">Thu</b>22</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <a href="DayNotePhone.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #8CCBF0"><b style="font-size: 17px">Fri</b>23</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event3.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event3.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">7:30 PM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Dinner at Theo’s</span></button>
+            </sc-if>
+            <sc-if value="{{ event3.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event3.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">7:30 PM</small><span style="flex: 1 1 0%">Dinner at Theo’s</span></button>
+            </sc-if>
+            <a href="DayNotePhone.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #9DB4F0"><b style="font-size: 17px">Sat</b>24</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <sc-if value="{{ event4.on }}" hint-placeholder-val="{{ false }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event4.tap }}" role="checkbox" aria-checked="true"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px; background: #1B6B61; border-color: #1B6B61; color: #FFFFFF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">10:00 AM</small><span style="flex: 1 1 0%; text-decoration: line-through; color: #546A6F">Farmers market</span></button>
+            </sc-if>
+            <sc-if value="{{ event4.off }}" hint-placeholder-val="{{ true }}">
+              <button style="display: flex; align-items: center; min-height: 44px; font-weight: 600; gap: 4px; font-size: 15px" onClick="{{ event4.tap }}" role="checkbox" aria-checked="false"><span style="width: 24px; height: 24px; flex: 0 0 auto; border: 2px solid #1F3A40; display: grid; place-items: center; border-radius: 7px; margin: 0px 10px"></span><small style="color: #546A6F; margin: 0px; min-width: 62px; font-size: 13px; font-weight: 700">10:00 AM</small><span style="flex: 1 1 0%">Farmers market</span></button>
+            </sc-if>
+            <div style="font: 500 24px / 1.1 Caveat, cursive; overflow-wrap: anywhere; display: flex; align-items: flex-start; gap: 8px; padding: 4px 0px 4px 8px"><span style="flex: 1 1 0%; min-width: 0px">Pumpkins, cider, wool socks</span>
+              <svg viewBox="0 0 320 220" aria-hidden="true" style="margin: 0px; width: 80px; height: 55px">
+                <path d="M170,130 L168,143 L164,156 L157,167 L147,175 L136,180 L124,182 L112,180 L101,175 L91,167 L84,156 L80,143 L78,130 L80,117 L84,104 L91,93 L101,85 L112,80 L124,78 L136,80 L147,85 L157,93 L164,104 L168,117 L170,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M242,130 L240,143 L236,156 L229,167 L219,175 L208,180 L196,182 L184,180 L173,175 L163,167 L156,156 L152,143 L150,130 L152,117 L156,104 L163,93 L173,85 L184,80 L196,78 L208,80 L219,85 L229,93 L236,104 L240,117 L242,130" stroke="#CC7000" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M194,130 L193,144 L189,158 L184,170 L177,178 L169,184 L160,186 L151,184 L143,178 L136,170 L131,158 L127,144 L126,130 L127,116 L131,102 L136,90 L143,82 L151,76 L160,74 L169,76 L177,82 L184,90 L189,102 L193,116 L194,130" stroke="#E8741F" stroke-width="5" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M160,74 L162,73 L164,71 L166,70 L168,69 L170,67 L172,66 L173,64 L174,62 L175,60 L176,58 L176,56 L176,54 L176,51 L176,49 L176,46 L176,44" stroke="#1D6B2A" stroke-width="6" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M172,56 L174,52 L177,49 L179,46 L181,43 L184,41 L186,39 L189,38 L191,37 L194,37 L197,38 L200,39 L202,41 L205,43 L208,46 L211,49 L214,52" stroke="#1D6B2A" stroke-width="4" stroke-opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+            <a href="DayNotePhone.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Edit note</a>
+          </div>
+        </section>
+        <section style="flex: 0 0 auto; display: flex; border-radius: 16px; overflow: hidden; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6">
+          <div style="width: 64px; min-height: 64px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #BBA6EE"><b style="font-size: 17px">Sun</b>25</div>
+          <div style="flex: 1 1 0%; min-width: 0px; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+            <a href="DayNotePhone.dc.html" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #8A7F69; border-radius: 12px; color: #546A6F; font-size: 14px; font-weight: 600; margin: 4px 0px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg>Write or draw</a>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+  <nav aria-label="Pages in October 2026" ref="{{ strip }}" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 64px; padding: 0px 20px; display: flex; align-items: center; gap: 10px; overflow: auto hidden; scrollbar-width: none; background: #F9F4EA; border-top: 1px solid #E6DAC6"><b style="flex: 0 0 auto; margin-right: 6px; font: 700 24px 'Dancing Script', cursive">October 2026</b>
+    <a href="Cover.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cover</a>
+    <a href="MoodPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Mood</a>
+    <a href="Thoughts.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Thoughts</a>
+    <a href="WeekPhone.dc.html" aria-current="page" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; background: #F7B27A; box-shadow: inset 0 0 0 2px #1F3A40; display: flex; align-items: center; justify-content: center; color: inherit">Week of October 19</a>
+    <a href="WorkoutsPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Workouts</a>
+    <a href="SchedulePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Schedule</a>
+    <a href="VacationPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Vacation</a>
+    <a href="GratitudePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Gratitude</a>
+    <a href="BestOfPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Best of</a>
+    <a href="FinancesPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Finances</a>
+    <a href="MonthTrackersPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Trackers</a>
+    <a href="CyclePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cycle</a>
+    <a href="GoalsMonthPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Goals</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { view: 'Read', ticks: {event0:true,event1:false,event2:false,event3:false,event4:false} };
+  // Keeps the current page's chip in sight.
+  strip = (el) => { if (el && !el.dataset.placed) { el.dataset.placed = '1'; el.scrollLeft = 334; } };
+  renderVals() {
+    const s = this.state || {};
+    const tick = (id) => ({ on: s.ticks[id], off: !s.ticks[id], tap: () => this.setState({ ticks: Object.assign({}, s.ticks, { [id]: !s.ticks[id] }) }) });
+    return {
+      isRead: ['Read'].includes(s.view),
+      isEdit: ['Edit'].includes(s.view),
+      goRead: () => this.setState({ view: 'Read' }),
+      goEdit: () => this.setState({ view: 'Edit' }),
+      event0: tick('event0'),
+      event1: tick('event1'),
+      event2: tick('event2'),
+      event3: tick('event3'),
+      event4: tick('event4'),
+      strip: this.strip,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+* { box-sizing: border-box }
+body { margin: 0; height: 100vh; display: flex; background: #E9DFCC; color: #1F3A40; font: 500 15px/1.4 Quicksand, system-ui, sans-serif }
+aside { width: 260px; flex: none; display: flex; flex-direction: column; gap: 14px; padding: 24px 16px 0; background: #FFFCF4 }
+h1 { margin: 0 8px; font: 700 40px/1 'Dancing Script', cursive }
+button { font: inherit; font-weight: 700; color: inherit; min-height: 44px; border: 0; border-radius: 12px; background: #F3EBDA; cursor: pointer }
+button:disabled { opacity: .45; cursor: default }
+:focus-visible { outline: 3px solid #1B6B61; outline-offset: 2px }
+.row, .segmented { display: flex; gap: 8px }
+.row button, .segmented button { flex: 1 }
+.segmented { padding: 4px; gap: 4px; border-radius: 14px; background: #F3EBDA }
+.segmented [aria-pressed=true] { background: #1F3A40; color: #FDF9EF }
+.check { display: flex; align-items: center; gap: 8px; padding: 0 8px; cursor: pointer }
+.check input { width: 18px; height: 18px; accent-color: #1B6B61 }
+nav { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 24px }
+nav h2 { margin: 16px 8px 4px; font-size: 13px; font-weight: 600; color: #546A6F }
+nav button { display: block; width: 100%; min-height: 36px; padding: 6px 8px; text-align: left; font-weight: 500; background: none }
+nav button:hover { background: #F3EBDA }
+nav [aria-current] { background: #DCEFEA; font-weight: 700 }
+main { flex: 1; min-width: 0; position: relative; overflow: hidden }
+#device { position: absolute; left: 50%; top: 50%; padding: 12px; background: #1F3A40 }
+#glass { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F9F4EA }
+#glass iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden }
+#glass iframe.shown { visibility: visible }
+#strip { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 64px; padding: 0 20px; display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none; background: #F9F4EA; border-top: 1px solid #E6DAC6 }
+#strip[hidden], #chipmenu[hidden] { display: none }
+#strip b { flex: none; margin-right: 6px; font: 700 24px 'Dancing Script', cursive }
+#strip button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 20px; background: #FFFCF4; font-weight: 600; box-shadow: inset 0 0 0 1px #E6DAC6; user-select: none; -webkit-user-select: none }
+#strip [aria-pressed=true] { box-shadow: inset 0 0 0 2px #1F3A40 }
+#chipmenu { position: absolute; z-index: 4; bottom: 62px }
+#chipmenu button { width: 172px; min-height: 48px; background: #FFFCF4; color: #A83A2A; box-shadow: 0 6px 24px rgba(31, 58, 64, .28) }
+#toast { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); max-width: 90%; padding: 12px 18px; border-radius: 14px; background: #1F3A40; color: #FDF9EF; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none }
+#toast.on { opacity: 1 }
+@media (max-width: 720px) {
+  body { flex-direction: column }
+  aside { width: auto; padding: 12px; gap: 8px }
+  h1, nav, .check { display: none }
+}

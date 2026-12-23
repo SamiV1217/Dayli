@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit moods on iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 32px 48px 28px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 56px; flex: none"><div style="display: flex; align-items: center; min-width: 48px"><a href="Mood.dc.html" aria-label="Cancel" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></a></div><div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 40px; text-align: center">Edit moods</div><div style="display: flex; align-items: center; justify-content: flex-end; min-width: 48px"><a href="Mood.dc.html" aria-label="Save moods" style="width: 48px; height: 48px; border-radius: 24px; background: #1B6B61; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a></div></div><div style="flex: 1; min-height: 0; display: flex; gap: 32px"><div style="width: 560px; flex: none; display: flex; flex-direction: column; gap: 14px"><div style="background: #FFFCF4; border-radius: 22px; display: flex; flex-direction: column; flex: none; overflow: hidden"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 18px; border-bottom: 1px solid #E6DAC6"><button onClick="{{ r.next }}" aria-label="Color for mood {{ r.n }}: {{ r.cname }}. Tap to change." style="width: 48px; height: 48px; flex: none; border: 1.5px solid #1F3A40; border-radius: 12px; background: {{ r.hex }}; cursor: pointer"></button><input aria-label="Name of mood {{ r.n }}" defaultValue="{{ r.name }}" maxlength="14" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border: 1.5px solid #8A7F69; border-radius: 12px; background: #FFFCF4; padding: 0 12px; font-family: inherit; font-weight: 700; font-size: 18px; color: #1F3A40"><span style="flex: none; font-size: 15px; color: #546A6F; font-weight: 600; min-width: 90px">{{ r.cname }}</span></div></sc-for></div><div style="display: flex; gap: 10px; flex: none"><sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}"><button onClick="{{ add }}" style="flex: 1; height: 52px; border: 1.5px solid #8A7F69; border-radius: 14px; background: transparent; color: #1F3A40; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg> Add a mood</button></sc-if><sc-if value="{{ canRemove }}" hint-placeholder-val="{{ true }}"><button onClick="{{ remove }}" style="flex: 1; height: 52px; border: 1.5px solid #8A7F69; border-radius: 14px; background: transparent; color: #A83A2A; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"></path></svg> Remove last</button></sc-if></div><div style="font-size: 15px; color: #546A6F; flex: none">From 2 to 8 moods. Colors are shared by the legend, the tree and Trends.</div><button onClick="{{ reset }}" style="height: 44px; border: 0; background: transparent; color: #1B6B61; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; flex: none">Reset to defaults</button></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: #FFFCF4; border-radius: 22px"><div style="padding: 24px 28px 0"><div style="font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #546A6F; flex: none">Preview</div></div><div role="img" aria-label="Preview of the month page with your colors" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-content: center; flex: 1; padding: 20px"><sc-for list="{{ leaves }}" as="l" hint-placeholder-count="31"><span style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 22px; background: {{ l.bg }}; border: {{ l.bd }}; color: {{ l.tc }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">{{ l.n }}</span></sc-for></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  state = { items: [[ 'Happy', 0 ], [ 'Upset', 1 ], [ 'Meh', 2 ], [ 'Tired', 3 ], [ 'Content', 4 ]] };
+  renderVals() {
+    const palette = ['#F5B83C', '#7A2B52', '#B9A98C', '#6C7FA3', '#5FB8A8', '#F58A3C', '#1F5F58', '#C46F9A'];
+    const colorNames = ['Gold', 'Plum', 'Stone', 'Slate blue', 'Teal', 'Orange', 'Deep green', 'Pink'];
+    const lum = (hex) => {
+      const c = [1, 3, 5].map((i) => parseInt(hex.substr(i, 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const items = this.state.items;
+    const rows = items.map((it, i) => ({
+      n: i + 1, name: it[0], hex: palette[it[1]], cname: colorNames[it[1]],
+      next: () => { const a = items.map((x) => x.slice()); a[i][1] = (a[i][1] + 1) % palette.length; this.setState({ items: a }); }
+    }));
+    const leaves = [];
+    for (let i = 0; i < 31; i++) {
+      const hex = palette[items[(i * 3 + 1) % items.length][1]];
+      leaves.push({ n: i + 1, hex, fg: lum(hex) > 0.3 ? '#1F3A40' : '#FFFFFF', bd: i < 19 ? '2px solid #1F3A40' : '2px dashed #8A7F69', bg: i < 19 ? hex : 'transparent', tc: i < 19 ? (lum(hex) > 0.3 ? '#1F3A40' : '#FFFFFF') : '#546A6F' });
+    }
+    const used = items.map((x) => x[1]);
+    return {
+      rows, leaves, count: items.length,
+      canAdd: items.length < 8, canRemove: items.length > 2,
+      add: () => {
+        let c = 0;
+        while (used.indexOf(c) >= 0 && c < palette.length) c++;
+        this.setState({ items: items.concat([['New mood', c % palette.length]]) });
+      },
+      remove: () => this.setState({ items: items.slice(0, -1) }),
+      reset: () => this.setState({ items: [['Happy', 0], ['Upset', 1], ['Meh', 2], ['Tired', 3], ['Content', 4]] })
+    };
+  }
+}
+</script>
+</body>
+</html>

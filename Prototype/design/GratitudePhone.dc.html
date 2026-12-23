@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gratitude</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{box-sizing:border-box;scrollbar-width:none}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block;flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F9F4EA; color: #1F3A40; font: 500 16px/1.35 Quicksand, system-ui, sans-serif">
+  <div style="height: 780px; display: flex; flex-direction: column">
+    <header style="flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 56px 8px 0; height: 104px; position: relative; z-index: 1; background: #F7B27A; color: #1F3A40">
+      <div>
+        <sc-if value="{{ isRead }}" hint-placeholder-val="{{ true }}">
+          <a href="Menu.dc.html" aria-label="Back to 2026" style="height: 44px; display: flex; align-items: center; gap: 2px; padding: 0px 6px; font-weight: 600; max-width: 130px; color: inherit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">2026</span></a>
+        </sc-if>
+        <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="Discard changes" onClick="{{ goRead }}" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </sc-if>
+      </div>
+      <h1 style="font: 700 30px / 1 'Dancing Script', cursive; white-space: nowrap">Gratitude</h1>
+      <div style="display: flex; justify-content: flex-end">
+        <sc-if value="{{ isRead }}" hint-placeholder-val="{{ true }}">
+          <button aria-label="Edit" onClick="{{ goEdit }}" style="width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"></path></svg></button>
+        </sc-if>
+        <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="Save" onClick="{{ goRead }}" style="display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; margin: 2px; border-radius: 20px; background: #1B6B61; color: #FFFFFF">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+        </sc-if>
+      </div>
+    </header>
+    <div style="flex: 1 1 0%; min-height: 0px; position: relative; padding: 16px 16px 12px; display: flex">
+      <section tabindex="0" style="overflow: hidden auto; flex: 1 1 0%; border-radius: 22px; background: #FFFCF4; padding: 28px 28px 28px 36px; box-shadow: 0 1px 0 #E6DAC6, 0 8px 12px rgba(31, 58, 64, .08)">
+        <ol style="list-style: none; display: grid; gap: 14px; font: 500 26px / 1.1 Caveat, cursive">
+          <sc-if value="{{ isRead }}" hint-placeholder-val="{{ true }}">
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">1.</span>
+              <p style="flex: 1 1 0%; overflow-wrap: anywhere">Soup weather</p></li>
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">2.</span>
+              <p style="flex: 1 1 0%; overflow-wrap: anywhere">Ana calling just to talk</p></li>
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">3.</span>
+              <p style="flex: 1 1 0%; overflow-wrap: anywhere">The walk home on Thursday</p></li>
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">4.</span>
+              <p style="flex: 1 1 0%; overflow-wrap: anywhere">Clean sheets</p></li>
+          </sc-if>
+          <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}">
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">1.</span>
+              <input type="text" value="Soup weather" placeholder="What are you grateful for?" aria-label="What are you grateful for?" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: none; padding: 0px"></li>
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">2.</span>
+              <input type="text" value="Ana calling just to talk" placeholder="What are you grateful for?" aria-label="What are you grateful for?" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: none; padding: 0px"></li>
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">3.</span>
+              <input type="text" value="The walk home on Thursday" placeholder="What are you grateful for?" aria-label="What are you grateful for?" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: none; padding: 0px"></li>
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">4.</span>
+              <input type="text" value="Clean sheets" placeholder="What are you grateful for?" aria-label="What are you grateful for?" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: none; padding: 0px"></li>
+            <li style="display: flex; align-items: baseline; gap: 12px"><span style="min-width: 30px; text-align: right; color: #546A6F">5.</span>
+              <input type="text" value="" placeholder="What are you grateful for?" aria-label="What are you grateful for?" style="flex: 1 1 0%; min-width: 0px; border: 0px; background: none; padding: 0px"></li>
+          </sc-if>
+        </ol>
+      </section>
+      <div aria-hidden="true" style="position: absolute; left: 16px; top: 112px; display: grid; gap: 166px; max-height: calc(100% - 130px); overflow: hidden"><span style="width: 16px; height: 34px; border-radius: 0px 17px 17px 0px; background: #F9F4EA"></span><span style="width: 16px; height: 34px; border-radius: 0px 17px 17px 0px; background: #F9F4EA"></span><span style="width: 16px; height: 34px; border-radius: 0px 17px 17px 0px; background: #F9F4EA"></span></div>
+    </div>
+  </div>
+  <nav aria-label="Pages in October 2026" ref="{{ strip }}" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 64px; padding: 0px 20px; display: flex; align-items: center; gap: 10px; overflow: auto hidden; scrollbar-width: none; background: #F9F4EA; border-top: 1px solid #E6DAC6"><b style="flex: 0 0 auto; margin-right: 6px; font: 700 24px 'Dancing Script', cursive">October 2026</b>
+    <a href="Cover.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cover</a>
+    <a href="MoodPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Mood</a>
+    <a href="Thoughts.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Thoughts</a>
+    <a href="WeekPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Week of October 19</a>
+    <a href="WorkoutsPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Workouts</a>
+    <a href="SchedulePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Schedule</a>
+    <a href="VacationPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Vacation</a>
+    <a href="GratitudePhone.dc.html" aria-current="page" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; background: #F7B27A; box-shadow: inset 0 0 0 2px #1F3A40; display: flex; align-items: center; justify-content: center; color: inherit">Gratitude</a>
+    <a href="BestOfPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Best of</a>
+    <a href="FinancesPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Finances</a>
+    <a href="MonthTrackersPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Trackers</a>
+    <a href="CyclePhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cycle</a>
+    <a href="GoalsMonthPhone.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Goals</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { view: 'Read' };
+  // Keeps the current page's chip in sight.
+  strip = (el) => { if (el && !el.dataset.placed) { el.dataset.placed = '1'; el.scrollLeft = 803; } };
+  renderVals() {
+    const s = this.state || {};
+    return {
+      isRead: ['Read'].includes(s.view),
+      isEdit: ['Edit'].includes(s.view),
+      goRead: () => this.setState({ view: 'Read' }),
+      goEdit: () => this.setState({ view: 'Edit' }),
+      strip: this.strip,
+    };
+  }
+}
+</script>
+</body>
+</html>

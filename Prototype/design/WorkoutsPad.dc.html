@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workouts on iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{scrollbar-width:none}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; position: relative; overflow: hidden; padding: 90px 40px 78px; display: flex; flex-direction: column; gap: 12px">
+
+  <div style="position: absolute; left: 0; right: 0; top: 0; z-index: 4; box-sizing: border-box; height: 76px; padding: 28px 32px 0; background: #F7B27A; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      
+      <a href="MenuPad.dc.html" aria-label="Back to 2026" style="height: 44px; display: flex; align-items: center; gap: 2px; padding: 0 6px; font-size: 16px; font-weight: 600; color: inherit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>2026</a>
+    </div>
+    <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 36px; line-height: 1; white-space: nowrap">Workouts</div>
+    <div></div>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: flex; gap: 20px">
+
+    <div style="flex: 1; min-width: 0; background: #FFFCF4; border-radius: 22px; box-shadow: 0 1px 0 #E6DAC6, 0 8px 24px rgba(31,58,64,0.08); padding: 12px; display: flex; flex-direction: column; gap: 6px">
+      <div style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{ heads }}" as="h" hint-placeholder-count="7">
+          <div style="height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #546A6F">{{ h.t }}</div>
+        </sc-for>
+      </div>
+      <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+          <button onClick="{{ c.cycle }}" disabled="{{ c.off }}" aria-label="{{ c.aria }}" style="min-width: 0; min-height: 0; box-sizing: border-box; padding: 8px 8px 6px; border: {{ c.border }}; border-radius: 14px; background: {{ c.bg }}; color: #1F3A40; font-family: inherit; text-align: left; cursor: {{ c.cursor }}; display: flex; flex-direction: column; gap: 3px; overflow: hidden; visibility: {{ c.vis }}">
+            <span style="display: flex; align-items: center; justify-content: space-between">
+              <span style="font-weight: 700; font-size: 16px">{{ c.n }}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg>
+            </span>
+            <span style="font-size: 12px; font-weight: 600; color: #546A6F; line-height: 1.2">Plan: {{ c.plan }}</span>
+            <span style="font-size: 13px; font-weight: 700; line-height: 1.2">{{ c.did }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="width: 300px; flex: none; display: flex; flex-direction: column; gap: 14px">
+      <div style="border-radius: 22px; background: #D98BB1; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase">October so far</div>
+        <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 56px; line-height: 1">{{ done }} of {{ planned }}</div>
+        <div style="font-size: 16px; font-weight: 600">planned workouts done</div>
+        <div role="img" aria-label="{{ done }} done, {{ partial }} partly, {{ skipped }} skipped" style="display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: rgba(255,252,244,0.55); margin-top: 6px">
+          <div style="width: {{ doneW }}%; background: #1F5F58"></div>
+          <div style="width: {{ partialW }}%; background: #F6C56F"></div>
+          <div style="width: {{ skippedW }}%; background: #A83A2A"></div>
+        </div>
+      </div>
+
+      <div style="border-radius: 22px; background: #FFFCF4; box-shadow: 0 1px 0 #E6DAC6; padding: 8px 18px; display: flex; flex-direction: column">
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid #E6DAC6">
+            <span style="width: 28px; height: 28px; flex: none; border-radius: 14px; background: {{ l.bg }}; display: flex; align-items: center; justify-content: center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ l.icon }}"></path></svg>
+            </span>
+            <span style="flex: 1; font-weight: 700; font-size: 16px">{{ l.label }}</span>
+            <span style="font-weight: 700; font-size: 18px">{{ l.count }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 14px; color: #546A6F; padding: 0 6px">Tap a day to change what you actually did.</div>
+    </div>
+  </div>
+  <nav aria-label="Pages in October 2026" ref="{{ strip }}" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 64px; box-sizing: border-box; z-index: 4; padding: 0px 20px; display: flex; align-items: center; gap: 10px; overflow: auto hidden; scrollbar-width: none; background: #F9F4EA; border-top: 1px solid #E6DAC6"><b style="flex: 0 0 auto; margin-right: 6px; font: 700 24px 'Dancing Script', cursive">October 2026</b>
+    <a href="CoverPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cover</a>
+    <a href="Mood.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Mood</a>
+    <a href="ThoughtsPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Thoughts</a>
+    <a href="Week.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Week of October 19</a>
+    <a href="WorkoutsPad.dc.html" aria-current="page" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; background: #F7B27A; box-shadow: inset 0 0 0 2px #1F3A40; display: flex; align-items: center; justify-content: center; color: inherit">Workouts</a>
+    <a href="Schedule.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Schedule</a>
+    <a href="VacationPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Vacation</a>
+    <a href="GratitudePad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Gratitude</a>
+    <a href="BestOfPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Best of</a>
+    <a href="Finances.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Finances</a>
+    <a href="MonthTrackersPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Trackers</a>
+    <a href="CyclePad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cycle</a>
+    <a href="GoalsMonthPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Goals</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  // Keeps the current page's chip in sight.
+  strip = (el) => { if (el && !el.dataset.placed) { el.dataset.placed = '1'; const c = el.querySelector('[aria-current]'); if (c) el.scrollLeft = c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2; } };
+  state = { st: {} };
+  renderVals() {
+    const TODAY = 19;
+    const planByWd = { 1: 'Run 5k', 2: 'Strength: upper', 3: 'Rest', 4: 'Run 5k', 5: 'Strength: legs', 6: 'Hike', 0: 'Yoga' };
+    const ov = {
+      1: ['done', null], 2: ['done', 'Strength: legs, 40 min'], 3: ['extra', 'Long walk, 6k'], 4: ['skipped', null], 5: ['partial', 'Run 4k'],
+      6: ['done', null], 7: ['rest', null], 8: ['done', null], 9: ['skipped', null], 10: ['done', 'Hike, 2 h'], 11: ['done', 'Yoga, 30 min'],
+      12: ['done', null], 13: ['done', null], 14: ['rest', null], 15: ['partial', 'Run 3k'], 16: ['done', null], 17: ['skipped', null], 18: ['done', null]
+    };
+    const styles = {
+      done: { label: 'Done', bg: '#CFE8E3', icon: 'M5 12.5l4.5 4.5L19 7.5' },
+      partial: { label: 'Partly', bg: '#F6E3A1', icon: 'M12 4a8 8 0 100 16 8 8 0 000-16zM12 4v16' },
+      skipped: { label: 'Skipped', bg: '#F5CFC4', icon: 'M6 6l12 12M18 6L6 18' },
+      extra: { label: 'Extra', bg: '#D6E5C8', icon: 'M12 5v14M5 12h14' },
+      rest: { label: 'Rest', bg: '#E6DAC6', icon: 'M7 12h10' },
+      pending: { label: 'Log it', bg: '#FFFCF4', icon: 'M12 7v5l3 2' },
+      planned: { label: 'Planned', bg: '#FFFCF4', icon: '' }
+    };
+    const days = [];
+    for (let d = 1; d <= 31; d++) {
+      const wd = new Date(2026, 9, d).getDay();
+      const plan = d === 3 ? 'Rest' : planByWd[wd];
+      const o = ov[d];
+      const base = d < TODAY ? o[0] : (d === TODAY ? 'pending' : 'planned');
+      const status = this.state.st[d] || base;
+      let did = '';
+      if (status === 'done') did = (o && o[0] === 'done' && o[1]) || plan;
+      else if (status === 'partial') did = (o && o[0] === 'partial' && o[1]) || 'Part of it';
+      else if (status === 'skipped') did = 'Not done';
+      else if (status === 'extra') did = (o && o[0] === 'extra' && o[1]) || 'Something else';
+      else if (status === 'rest') did = 'Rest day';
+      else if (status === 'pending') did = 'Not logged yet';
+      days.push({ d, wd, plan, status, did });
+    }
+    let planned = 0, done = 0, partial = 0, skipped = 0, extra = 0;
+    days.forEach((x) => {
+      if (x.d >= TODAY) { if (x.d === TODAY && x.status === 'extra') extra++; return; }
+      if (x.status === 'extra') extra++;
+      if (x.plan !== 'Rest') {
+        planned++;
+        if (x.status === 'done') done++;
+        if (x.status === 'partial') partial++;
+        if (x.status === 'skipped') skipped++;
+      }
+    });
+    const pc = (n) => (planned ? Math.round((n / planned) * 100) : 0);
+    // Oct 1 2026 is a Thursday: 3 blank cells first (Mon start), 1 blank at the end
+    const cells = [];
+    for (let i = 0; i < 3; i++) cells.push({ n: '', plan: '', did: '', icon: '', bg: 'transparent', border: '2px solid transparent', off: true, cursor: 'default', vis: 'hidden', aria: '', cycle: () => {} });
+    days.forEach((x) => {
+      const s = styles[x.status];
+      const tappable = x.d <= TODAY;
+      const order = x.plan === 'Rest' ? ['rest', 'extra'] : (x.d === TODAY ? ['pending', 'done', 'partial', 'skipped', 'extra'] : ['done', 'partial', 'skipped', 'extra']);
+      const next = order[(order.indexOf(x.status) + 1) % order.length];
+      cells.push({
+        n: x.d, plan: x.plan, did: x.did, icon: s.icon, bg: s.bg,
+        border: x.d === TODAY ? '3px solid #1F3A40' : '3px solid transparent',
+        off: !tappable, cursor: tappable ? 'pointer' : 'default', vis: 'visible',
+        aria: tappable ? 'October ' + x.d + ': ' + s.label + '. Change status' : 'October ' + x.d + ': planned ' + x.plan,
+        cycle: () => this.setState({ st: Object.assign({}, this.state.st, { [x.d]: next }) })
+      });
+    });
+    cells.push({ n: '', plan: '', did: '', icon: '', bg: 'transparent', border: '2px solid transparent', off: true, cursor: 'default', vis: 'hidden', aria: '', cycle: () => {} });
+    const counts = { done, partial, skipped, extra };
+    const legend = ['done', 'partial', 'skipped', 'extra'].map((k) => ({ label: styles[k].label, bg: styles[k].bg, icon: styles[k].icon, count: counts[k] }));
+    legend.push({ label: 'Rest day', bg: styles.rest.bg, icon: styles.rest.icon, count: days.filter((x) => x.d < TODAY && x.status === 'rest').length });
+    return { strip: this.strip,
+      heads: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((t) => ({ t })),
+      cells, legend, done, planned, partial, skipped, extra,
+      doneW: pc(done), partialW: pc(partial), skippedW: pc(skipped)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Schedule</title>
+<script src="../bridge.js"></script>
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+*{scrollbar-width:none}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; position: relative; overflow: hidden; padding: 90px 40px 78px; display: flex; flex-direction: column; gap: 12px">
+
+  <div style="position: absolute; left: 0; right: 0; top: 0; z-index: 4; box-sizing: border-box; height: 76px; padding: 28px 32px 0; background: #F7B27A; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center">
+    <div style="display: flex; align-items: center; gap: 8px">
+      
+      <a href="MenuPad.dc.html" aria-label="Back to 2026" style="height: 44px; display: flex; align-items: center; gap: 2px; padding: 0 6px; font-size: 16px; font-weight: 600; color: inherit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>2026</a>
+    </div>
+    <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 36px; line-height: 1; white-space: nowrap">Schedule</div>
+    <div style="justify-self: end; width: 104px; display: flex; justify-content: flex-end"></div>
+  </div>
+
+  <div style="flex: 1; display: flex; gap: 16px; min-height: 0">
+    <div style="flex: 1; min-width: 0; background: #FFFCF4; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 0 #E6DAC6, 0 8px 24px rgba(31,58,64,0.08); display: grid; grid-template-columns: 84px repeat(7, minmax(0, 1fr)); grid-auto-rows: 44px; align-content: start">
+      <sc-for list="{{ cells }}" as="c" hint-placeholder-count="120">
+        <div style="box-sizing: border-box; border-right: 1px solid #CFC3AC; border-bottom: 1px solid #CFC3AC; background: {{ c.bg }}; display: flex; align-items: center; justify-content: {{ c.just }}; padding: 0 12px; font-family: {{ c.font }}; font-weight: {{ c.weight }}; font-size: {{ c.size }}px; color: {{ c.color }}; overflow: hidden; white-space: nowrap">{{ c.text }}</div>
+      </sc-for>
+    </div>
+    <div role="toolbar" aria-label="Drawing tools" style="position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 3;"><sc-if value="{{ pkOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Colors" style="position: absolute; right: 0; bottom: calc(100% + 10px); width: 288px; box-sizing: border-box; padding: 8px 12px 12px; border-radius: 18px; background: #F2F2F7; box-shadow: 0 8px 32px rgba(0,0,0,0.22); color: #1C1C1E"><div style="display: flex; align-items: center; justify-content: space-between; height: 44px"><span style="font-weight: 700; font-size: 17px">Colors</span><button onClick="{{ pkToggle }}" aria-label="Close colors" style="width: 44px; height: 44px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><div role="radiogroup" aria-label="Color grid" style="display: grid; grid-template-columns: repeat(6, 44px)"><sc-for list="{{ pkGrid }}" as="g" hint-placeholder-count="30"><button role="radio" aria-checked="{{ g.on }}" aria-label="{{ g.name }}" onClick="{{ g.pick }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 8px; box-sizing: border-box; background: {{ g.hex }}; border: {{ g.ring }}; display: block"></span></button></sc-for></div><div style="font-size: 13px; font-weight: 700; color: #6C6C70; margin: 10px 0 2px; text-transform: uppercase; letter-spacing: 0.04em">Favorites</div><div role="radiogroup" aria-label="Favorite colors" style="display: grid; grid-template-columns: repeat(6, 44px)"><sc-for list="{{ pkFavs }}" as="f" hint-placeholder-count="8"><button role="radio" aria-checked="{{ f.on }}" aria-label="{{ f.name }}" onClick="{{ f.pick }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; box-sizing: border-box; background: {{ f.hex }}; border: {{ f.ring }}; display: block"></span></button></sc-for></div></div></sc-if><div style="display: flex; align-items: flex-start; gap: 2px; box-sizing: border-box; height: 60px; padding: 4px 8px 0; border-radius: 24px; background: #F2F2F7; border: 1px solid rgba(60,60,67,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.16); overflow: hidden"><button onClick="{{ pkUndo }}" aria-label="Undo" style="width: 48px; height: 48px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h9a5 5 0 010 10h-3"></path></svg></button><button onClick="{{ pkRedo }}" aria-label="Redo" style="width: 48px; height: 48px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l5 5-5 5M20 11h-9a5 5 0 000 10h3"></path></svg></button><span aria-hidden="true" style="width: 1px; height: 28px; background: rgba(60,60,67,0.2); flex: none; margin: 0 2px"></span><button onClick="{{ pkPick0 }}" aria-label="Pen" aria-pressed="{{ pkOn0 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY0 }}); transition: transform 0.15s"><path d="M10 24L15 4l5 20z" fill="#636366"></path><path d="M13.6 12L15 4l1.4 8z" fill="#1C1C1E"></path><rect x="9" y="24" width="12" height="40" rx="2" fill="#3A3A3C"></rect><rect x="9" y="30" width="12" height="3" fill="#8E8E93"></rect></svg></button><button onClick="{{ pkPick1 }}" aria-label="Marker" aria-pressed="{{ pkOn1 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY1 }}); transition: transform 0.15s"><path d="M9 22l2-12h8l2 12z" fill="{{ pkInk }}"></path><rect x="8" y="22" width="14" height="42" rx="2" fill="#636366"></rect><rect x="8" y="28" width="14" height="3" fill="#AEAEB2"></rect></svg></button><button onClick="{{ pkPick2 }}" aria-label="Pencil" aria-pressed="{{ pkOn2 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY2 }}); transition: transform 0.15s"><path d="M9 26L15 6l6 20z" fill="#E8C99B"></path><path d="M13 14l2-8 2 8z" fill="{{ pkInk }}"></path><rect x="9" y="26" width="12" height="38" fill="#F5C842"></rect><rect x="9" y="26" width="12" height="3" fill="#D9A92B"></rect></svg></button><button onClick="{{ pkPick3 }}" aria-label="Eraser" aria-pressed="{{ pkOn3 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY3 }}); transition: transform 0.15s"><rect x="7" y="14" width="16" height="50" rx="4" fill="#F2A6B0"></rect><rect x="7" y="38" width="16" height="26" rx="2" fill="#8E8E93"></rect></svg></button><button onClick="{{ pkPick4 }}" aria-label="Lasso" aria-pressed="{{ pkOn4 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY4 }}); transition: transform 0.15s"><g fill="none" stroke="#3A3A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 14)"><path d="M12 4c5 0 9 2.2 9 5s-4 5-9 5-9-2.2-9-5 4-5 9-5z" stroke-dasharray="3 3"></path><path d="M8 14c-1 2-1 4 1 5"></path></g></svg></button><button onClick="{{ pkPick5 }}" aria-label="Ruler" aria-pressed="{{ pkOn5 }}" style="width: 48px; height: 56px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY5 }}); transition: transform 0.15s"><rect x="4" y="12" width="22" height="52" rx="3" fill="#D1D1D6" stroke="#8E8E93"></rect><path d="M4 22h8M4 30h5M4 38h8M4 46h5M4 54h8" stroke="#636366" stroke-width="1.5"></path></svg></button><span aria-hidden="true" style="width: 1px; height: 28px; background: rgba(60,60,67,0.2); flex: none; margin: 0 2px"></span><button onClick="{{ pkToggle }}" aria-label="Ink color: {{ pkName }}. Open color picker." aria-expanded="{{ pkOpen }}" style="width: 48px; height: 48px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(#FF3B30, #FFCC00, #34C759, #32ADE6, #5856D6, #FF2D55, #FF3B30); display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; background: {{ pkInk }}; border: 2px solid #F2F2F7; display: block"></span></span></button></div></div>
+  </div>
+  <nav aria-label="Pages in October 2026" ref="{{ strip }}" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 64px; box-sizing: border-box; z-index: 4; padding: 0px 20px; display: flex; align-items: center; gap: 10px; overflow: auto hidden; scrollbar-width: none; background: #F9F4EA; border-top: 1px solid #E6DAC6"><b style="flex: 0 0 auto; margin-right: 6px; font: 700 24px 'Dancing Script', cursive">October 2026</b>
+    <a href="CoverPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cover</a>
+    <a href="Mood.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Mood</a>
+    <a href="ThoughtsPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Thoughts</a>
+    <a href="Week.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Week of October 19</a>
+    <a href="WorkoutsPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Workouts</a>
+    <a href="Schedule.dc.html" aria-current="page" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; font-size: 15px; font-weight: 600; background: #F7B27A; box-shadow: inset 0 0 0 2px #1F3A40; display: flex; align-items: center; justify-content: center; color: inherit">Schedule</a>
+    <a href="VacationPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Vacation</a>
+    <a href="GratitudePad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Gratitude</a>
+    <a href="BestOfPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Best of</a>
+    <a href="Finances.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Finances</a>
+    <a href="MonthTrackersPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Trackers</a>
+    <a href="CyclePad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Cycle</a>
+    <a href="GoalsMonthPad.dc.html" style="flex: 0 0 auto; min-height: 40px; padding: 0px 16px; border-radius: 20px; background: #FFFCF4; font-size: 15px; font-weight: 600; box-shadow: #E6DAC6 0px 0px 0px 1px inset; display: flex; align-items: center; justify-content: center; color: inherit">Goals</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  // Keeps the current page's chip in sight.
+  strip = (el) => { if (el && !el.dataset.placed) { el.dataset.placed = '1'; const c = el.querySelector('[aria-current]'); if (c) el.scrollLeft = c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2; } };
+  state = { pk: 2, pkInk: '#1B6B61', pkOpen: false, tool: 0 };
+  renderVals() { window.__screen = this;
+    return Object.assign(this.renderVals_(), this.pickerVals());
+  }
+
+  pickerVals() {
+    const s = this.state;
+    const hsl = (h, sat, l) => {
+      sat /= 100; l /= 100;
+      const k = (n) => (n + h / 30) % 12;
+      const a = sat * Math.min(l, 1 - l);
+      const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return '#' + [f(0), f(8), f(4)].map((x) => ('0' + Math.round(x * 255).toString(16)).slice(-2)).join('').toUpperCase();
+    };
+    const hexes = ['#000000', '#48484A', '#8E8E93', '#C7C7CC', '#E5E5EA', '#FFFFFF'];
+    [34, 50, 68, 84].forEach((l) => [0, 28, 48, 140, 210, 280].forEach((h) => hexes.push(hsl(h, 72, l))));
+    const ring = (hex) => (s.pkInk === hex ? '3px solid #0A84FF' : '1px solid rgba(60,60,67,0.25)');
+    const favDefs = [['Ink', '#1F3A40'], ['Orange', '#E8741F'], ['Teal', '#1B6B61'], ['Happy', '#F5B83C'], ['Upset', '#7A2B52'], ['Meh', '#B9A98C'], ['Tired', '#6C7FA3'], ['Content', '#5FB8A8']];
+    if (s.protoMoods) favDefs.splice(3, Infinity, ...s.protoMoods);
+    const fav = favDefs.find((f) => f[1] === s.pkInk);
+    const out = {
+      pkInk: s.pkInk, pkOpen: s.pkOpen,
+      pkName: fav ? fav[0] : 'custom color',
+      pkToggle: () => this.setState({ pkOpen: !s.pkOpen }),
+      pkGrid: hexes.map((hex) => ({ hex, name: 'Color ' + hex, on: s.pkInk === hex, ring: ring(hex), pick: () => this.setState({ pkInk: hex }) })),
+      pkFavs: favDefs.map((f, i) => ({ hex: f[1], name: (i > 2 ? 'Mood color: ' : 'Color: ') + f[0], on: s.pkInk === f[1], ring: ring(f[1]), pick: () => this.setState({ pkInk: f[1] }) })),
+      pkUndo: () => {}, pkRedo: () => {}
+    };
+    for (let i = 0; i < 6; i++) {
+      out['pkOn' + i] = s.pk === i;
+      out['pkY' + i] = s.pk === i ? '0px' : '14px';
+      out['pkPick' + i] = () => this.setState({ pk: i });
+    }
+    return out;
+  }
+  renderVals_() {
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const hours = ['7 am', '8 am', '9 am', '10 am', '11 am', '12 pm', '1 pm', '2 pm', '3 pm', '4 pm', '5 pm', '6 pm', '7 pm', '8 pm'];
+    const ink = {
+      '0-2': ['Stand-up', '#1B6B61'], '0-5': ['Lunch, Ana', '#B4501A'], '0-8': ['Design review', '#1B6B61'], '0-11': ['Yoga', '#6A4C9C'],
+      '1-3': ['Dentist', '#B4501A'], '2-2': ['Stand-up', '#1B6B61'], '2-12': ['Book club', '#6A4C9C'],
+      '3-2': ['Stand-up', '#1B6B61'], '3-7': ['Planning', '#1B6B61'], '4-2': ['Stand-up', '#1B6B61'], '4-10': ['Drinks', '#A8325E'],
+      '5-3': ['Market', '#B4501A'], '6-4': ['Brunch', '#A8325E']
+    };
+    const colors = ['#F2B8C6', '#F4A58A', '#F6C56F', '#D7E27A', '#8CCBF0', '#9DB4F0', '#BBA6EE'];
+    const cells = [{ text: 'Times', bg: '#E6DAC6', just: 'center', font: 'Quicksand, sans-serif', weight: 700, size: 15, color: '#1F3A40' }];
+    days.forEach((d, i) => cells.push({ text: d, bg: colors[i], just: 'center', font: 'Quicksand, sans-serif', weight: 700, size: 15, color: '#1F3A40' }));
+    hours.forEach((h, r) => {
+      cells.push({ text: h, bg: '#F3EBDA', just: 'flex-start', font: 'Quicksand, sans-serif', weight: 700, size: 15, color: '#1F3A40' });
+      for (let d = 0; d < 7; d++) {
+        const k = ink[d + '-' + r];
+        cells.push({ text: k ? k[0] : '', bg: colors[d] + '40', just: 'flex-start', font: 'Caveat, cursive', weight: 600, size: 24, color: k ? k[1] : '#1F3A40' });
+      }
+    });
+    const defs = [
+      { label: 'Pen', d: 'M4 20l1.5-5L16 4.5a2.1 2.1 0 013 3L8.5 18zM13.5 7l3.5 3.5' },
+      { label: 'Marker', d: 'M14 4l6 6-8 8-6-6zM6 12l-2 6 6-2' },
+      { label: 'Pencil', d: 'M5 19l1-4L17 4l3 3L9 18zM5 19l4-1' },
+      { label: 'Eraser', d: 'M8 19L3.5 14.5a2 2 0 010-3L12 3l8 8-8.5 8zM8 19h12M7 8l8 8' },
+      { label: 'Lasso', d: 'M12 4c5 0 9 2.2 9 5s-4 5-9 5-9-2.2-9-5 4-5 9-5zM8 14c-1 2-1 4 1 5' }
+    ];
+    const tools = defs.map((t, i) => ({
+      label: t.label, d: t.d,
+      on: this.state.tool === i,
+      bg: this.state.tool === i ? '#F58A3C' : 'transparent',
+      fg: this.state.tool === i ? '#1F3A40' : '#FDF9EF',
+      pick: () => this.setState({ tool: i })
+    }));
+    return { strip: this.strip, cells, tools };
+  }
+}
+</script>
+</body>
+</html>

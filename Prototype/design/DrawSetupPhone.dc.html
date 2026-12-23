@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drawing setup on iPhone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 56px 16px 20px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none"><div style="display: flex; align-items: center; min-width: 44px"><a href="WelcomePhone.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg></a></div><div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 30px; text-align: center">Drawing</div><div style="display: flex; align-items: center; justify-content: flex-end; min-width: 44px"></div></div><div style="flex: none; font-size: 15px; line-height: 1.4; color: #546A6F; padding: 0 4px">Choose how you want to draw. You can change this later in Settings.</div><div role="radiogroup" aria-label="How do you want to draw" style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ options }}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 8px 16px; border: {{ o.ring }}; border-radius: 16px; background: #FFFCF4; cursor: pointer; text-align: left; font-family: inherit; color: #1F3A40"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 17px">{{ o.name }}</span><span style="font-size: 14px; color: #546A6F">{{ o.sub }}</span></span><span style="visibility: {{ o.mark }}; color: #1B6B61"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></button></sc-for></div><div style="position: relative; border-radius: 22px; background: #FFFCF4; border: 2px dashed #8A7F69; height: 220px; box-sizing: border-box; overflow: hidden"><div style="position: absolute; left: 0; top: 0; right: 0; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #546A6F">Try it here</div><svg viewBox="0 0 320 140" style="position: absolute; left: 50%; top: 50%; width: 300px; transform: translate(-50%, -42%)" role="img" aria-label="A sample squiggle drawn with the pen"><path d="M20 90c20-50 40-50 60 0s40 50 60 0 40-50 60 0 40 50 60 0" fill="none" stroke="#1B6B61" stroke-width="6" stroke-linecap="round"></path><path d="M40 118c60 10 140 10 240 0" fill="none" stroke="#F58A3C" stroke-width="6" stroke-linecap="round"></path></svg></div><div role="toolbar" aria-label="Drawing tools" style="position: relative; align-self: center; flex: none;"><sc-if value="{{ pkOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Colors" style="position: absolute; right: 0; bottom: calc(100% + 10px); width: 288px; box-sizing: border-box; padding: 8px 12px 12px; border-radius: 18px; background: #F2F2F7; box-shadow: 0 8px 32px rgba(0,0,0,0.22); color: #1C1C1E"><div style="display: flex; align-items: center; justify-content: space-between; height: 44px"><span style="font-weight: 700; font-size: 17px">Colors</span><button onClick="{{ pkToggle }}" aria-label="Close colors" style="width: 44px; height: 44px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><div role="radiogroup" aria-label="Color grid" style="display: grid; grid-template-columns: repeat(6, 44px)"><sc-for list="{{ pkGrid }}" as="g" hint-placeholder-count="30"><button role="radio" aria-checked="{{ g.on }}" aria-label="{{ g.name }}" onClick="{{ g.pick }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 8px; box-sizing: border-box; background: {{ g.hex }}; border: {{ g.ring }}; display: block"></span></button></sc-for></div><div style="font-size: 13px; font-weight: 700; color: #6C6C70; margin: 10px 0 2px; text-transform: uppercase; letter-spacing: 0.04em">Favorites</div><div role="radiogroup" aria-label="Favorite colors" style="display: grid; grid-template-columns: repeat(6, 44px)"><sc-for list="{{ pkFavs }}" as="f" hint-placeholder-count="8"><button role="radio" aria-checked="{{ f.on }}" aria-label="{{ f.name }}" onClick="{{ f.pick }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 36px; height: 36px; border-radius: 18px; box-sizing: border-box; background: {{ f.hex }}; border: {{ f.ring }}; display: block"></span></button></sc-for></div></div></sc-if><div style="display: flex; align-items: flex-start; gap: 2px; box-sizing: border-box; height: 56px; padding: 4px 8px 0; border-radius: 22px; background: #F2F2F7; border: 1px solid rgba(60,60,67,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.16); overflow: hidden"><button onClick="{{ pkUndo }}" aria-label="Undo" style="width: 44px; height: 44px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h9a5 5 0 010 10h-3"></path></svg></button><button onClick="{{ pkRedo }}" aria-label="Redo" style="width: 44px; height: 44px; border: 0; background: transparent; color: #3A3A3C; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l5 5-5 5M20 11h-9a5 5 0 000 10h3"></path></svg></button><span aria-hidden="true" style="width: 1px; height: 28px; background: rgba(60,60,67,0.2); flex: none; margin: 0 2px"></span><button onClick="{{ pkPick0 }}" aria-label="Pen" aria-pressed="{{ pkOn0 }}" style="width: 44px; height: 52px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY0 }}); transition: transform 0.15s"><path d="M10 24L15 4l5 20z" fill="#636366"></path><path d="M13.6 12L15 4l1.4 8z" fill="#1C1C1E"></path><rect x="9" y="24" width="12" height="40" rx="2" fill="#3A3A3C"></rect><rect x="9" y="30" width="12" height="3" fill="#8E8E93"></rect></svg></button><button onClick="{{ pkPick1 }}" aria-label="Marker" aria-pressed="{{ pkOn1 }}" style="width: 44px; height: 52px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY1 }}); transition: transform 0.15s"><path d="M9 22l2-12h8l2 12z" fill="{{ pkInk }}"></path><rect x="8" y="22" width="14" height="42" rx="2" fill="#636366"></rect><rect x="8" y="28" width="14" height="3" fill="#AEAEB2"></rect></svg></button><button onClick="{{ pkPick2 }}" aria-label="Pencil" aria-pressed="{{ pkOn2 }}" style="width: 44px; height: 52px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY2 }}); transition: transform 0.15s"><path d="M9 26L15 6l6 20z" fill="#E8C99B"></path><path d="M13 14l2-8 2 8z" fill="{{ pkInk }}"></path><rect x="9" y="26" width="12" height="38" fill="#F5C842"></rect><rect x="9" y="26" width="12" height="3" fill="#D9A92B"></rect></svg></button><button onClick="{{ pkPick3 }}" aria-label="Eraser" aria-pressed="{{ pkOn3 }}" style="width: 44px; height: 52px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY3 }}); transition: transform 0.15s"><rect x="7" y="14" width="16" height="50" rx="4" fill="#F2A6B0"></rect><rect x="7" y="38" width="16" height="26" rx="2" fill="#8E8E93"></rect></svg></button><button onClick="{{ pkPick4 }}" aria-label="Lasso" aria-pressed="{{ pkOn4 }}" style="width: 44px; height: 52px; border: 0; background: transparent; cursor: pointer; padding: 0; overflow: hidden; display: block; flex: none"><svg width="30" height="64" viewBox="0 0 30 64" aria-hidden="true" style="display: block; margin: 0 auto; transform: translateY({{ pkY4 }}); transition: transform 0.15s"><g fill="none" stroke="#3A3A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 14)"><path d="M12 4c5 0 9 2.2 9 5s-4 5-9 5-9-2.2-9-5 4-5 9-5z" stroke-dasharray="3 3"></path><path d="M8 14c-1 2-1 4 1 5"></path></g></svg></button><span aria-hidden="true" style="width: 1px; height: 28px; background: rgba(60,60,67,0.2); flex: none; margin: 0 2px"></span><button onClick="{{ pkToggle }}" aria-label="Ink color: {{ pkName }}. Open color picker." aria-expanded="{{ pkOpen }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(#FF3B30, #FFCC00, #34C759, #32ADE6, #5856D6, #FF2D55, #FF3B30); display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; background: {{ pkInk }}; border: 2px solid #F2F2F7; display: block"></span></span></button></div></div><div style="flex: 1"></div><a href="Main.dc.html" style="flex: none; height: 56px; border-radius: 16px; background: #1B6B61; color: #FFFFFF; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center">Continue</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { pk: 2, pkInk: '#1B6B61', pkOpen: false, mode: 'pencil', tool: 0 };
+  renderVals() {
+    return Object.assign(this.renderVals_(), this.pickerVals());
+  }
+
+  pickerVals() {
+    const s = this.state;
+    const hsl = (h, sat, l) => {
+      sat /= 100; l /= 100;
+      const k = (n) => (n + h / 30) % 12;
+      const a = sat * Math.min(l, 1 - l);
+      const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return '#' + [f(0), f(8), f(4)].map((x) => ('0' + Math.round(x * 255).toString(16)).slice(-2)).join('').toUpperCase();
+    };
+    const hexes = ['#000000', '#48484A', '#8E8E93', '#C7C7CC', '#E5E5EA', '#FFFFFF'];
+    [34, 50, 68, 84].forEach((l) => [0, 28, 48, 140, 210, 280].forEach((h) => hexes.push(hsl(h, 72, l))));
+    const ring = (hex) => (s.pkInk === hex ? '3px solid #0A84FF' : '1px solid rgba(60,60,67,0.25)');
+    const favDefs = [['Ink', '#1F3A40'], ['Orange', '#E8741F'], ['Teal', '#1B6B61'], ['Happy', '#F5B83C'], ['Upset', '#7A2B52'], ['Meh', '#B9A98C'], ['Tired', '#6C7FA3'], ['Content', '#5FB8A8']];
+    const fav = favDefs.find((f) => f[1] === s.pkInk);
+    const out = {
+      pkInk: s.pkInk, pkOpen: s.pkOpen,
+      pkName: fav ? fav[0] : 'custom color',
+      pkToggle: () => this.setState({ pkOpen: !s.pkOpen }),
+      pkGrid: hexes.map((hex) => ({ hex, name: 'Color ' + hex, on: s.pkInk === hex, ring: ring(hex), pick: () => this.setState({ pkInk: hex }) })),
+      pkFavs: favDefs.map((f, i) => ({ hex: f[1], name: (i > 2 ? 'Mood color: ' : 'Color: ') + f[0], on: s.pkInk === f[1], ring: ring(f[1]), pick: () => this.setState({ pkInk: f[1] }) })),
+      pkUndo: () => {}, pkRedo: () => {}
+    };
+    for (let i = 0; i < 6; i++) {
+      out['pkOn' + i] = s.pk === i;
+      out['pkY' + i] = s.pk === i ? '0px' : '14px';
+      out['pkPick' + i] = () => this.setState({ pk: i });
+    }
+    return out;
+  }
+  renderVals_() {
+    const opts = [['pencil', 'Apple Pencil only', 'Draw with the Pencil. Your finger scrolls and taps.'], ['both', 'Pencil and finger', 'Draw with either. Use two fingers to scroll.']];
+    const options = opts.map((o) => ({ key: o[0], name: o[1], sub: o[2], on: this.state.mode === o[0],
+      ring: this.state.mode === o[0] ? '3px solid #1F3A40' : '3px solid transparent', mark: this.state.mode === o[0] ? 'visible' : 'hidden', pick: () => this.setState({ mode: o[0] }) }));
+    const defs = [
+      { label: 'Pen', sub: 'Crisp lines for writing', d: 'M4 20l1.5-5L16 4.5a2.1 2.1 0 013 3L8.5 18zM13.5 7l3.5 3.5' },
+      { label: 'Marker', sub: 'Bold color for headers', d: 'M14 4l6 6-8 8-6-6zM6 12l-2 6 6-2' },
+      { label: 'Pencil', sub: 'Soft shading', d: 'M5 19l1-4L17 4l3 3L9 18zM5 19l4-1' },
+      { label: 'Eraser', sub: 'Rub out a mistake', d: 'M8 19L3.5 14.5a2 2 0 010-3L12 3l8 8-8.5 8zM8 19h12M7 8l8 8' },
+      { label: 'Lasso', sub: 'Select and move ink', d: 'M12 4c5 0 9 2.2 9 5s-4 5-9 5-9-2.2-9-5 4-5 9-5zM8 14c-1 2-1 4 1 5' }
+    ];
+    const tools = defs.map((t, i) => ({ label: t.label, sub: t.sub, d: t.d, on: this.state.tool === i,
+      bg: this.state.tool === i ? '#F58A3C' : 'transparent', fg: this.state.tool === i ? '#1F3A40' : '#FDF9EF', pick: () => this.setState({ tool: i }) }));
+    return { options, tools };
+  }
+}
+</script>
+</body>
+</html>

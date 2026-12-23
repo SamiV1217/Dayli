@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trends</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 56px 16px 28px; display: flex; flex-direction: column; gap: 16px">
+
+  <div style="display: flex; align-items: center; height: 44px; gap: 4px">
+    <a href="TrackerGrid.dc.html" aria-label="Back to anxiety tracker" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+  </div>
+  <div style="padding: 0 4px; display: flex; flex-direction: column; gap: 4px">
+    <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 48px; line-height: 1">Trends</div>
+    <div style="font-size: 15px; color: #546A6F">Anxiety tracker · days with an entry</div>
+  </div>
+
+  <sc-for list="{{ rings }}" as="r" hint-placeholder-count="3">
+    <div style="display: flex; align-items: center; gap: 24px; padding: 20px 24px; background: #FFFCF4; border-radius: 20px; box-shadow: 0 1px 0 #E6DAC6, 0 8px 24px rgba(31,58,64,0.06)">
+      <svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="{{ r.aria }}">
+        <circle cx="56" cy="56" r="46" fill="none" stroke="#E6DAC6" stroke-width="12"></circle>
+        <circle cx="56" cy="56" r="46" fill="none" stroke="{{ r.color }}" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ r.dash }}" transform="rotate(-90 56 56)"></circle>
+        <text x="56" y="63" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="22" fill="#1F3A40">{{ r.pct }}%</text>
+      </svg>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 700; font-size: 20px">{{ r.label }}</div>
+        <div style="font-size: 14px; color: #546A6F">{{ r.sub }}</div>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = 2 * Math.PI * 46;
+    const mk = (label, sub, pct, color) => ({
+      label, sub, pct, color,
+      aria: label + ': ' + pct + ' percent',
+      dash: (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1)
+    });
+    return {
+      rings: [
+        mk('This month', 'October 2026', 90, '#1B6B61'),
+        mk('This year', '2026', 40, '#B4501A'),
+        mk('Last year', '2025', 64, '#1F3A40')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

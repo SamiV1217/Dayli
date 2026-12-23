@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome, iCloud off on iPad</title>
+<script src="../bridge.js"></script>
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B6B61}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; display: flex; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; background: #F9F4EA">
+  <div style="width: 540px; flex: none; color: #FDF9EF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px; box-sizing: border-box; background-color: #1b6b61">
+    <div style="width: 168px; height: 168px; border-radius: 38px; overflow: hidden; position: relative; background: #FDF9EF">
+      <img src="../assets/icon.png" alt="Dayli app icon" style="position: absolute; width: 216px; height: 216px; left: -24px; top: -24px; max-width: none">
+    </div>
+    <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 88px; line-height: 1">Dayli</div>
+    <div style="font-size: 20px; text-align: center; color: #F0E6D2">Your bullet journal, written by hand.</div>
+  </div>
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px">
+    <div style="width: 440px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 20px; background: #E6DAC6; ">
+        <span style="width: 44px; height: 44px; flex: none; border-radius: 22px; background: #FFFCF4; color: #1F3A40; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18zM4 4l16 16"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-weight: 700; font-size: 19px">iCloud is off</span><span style="font-size: 15px; line-height: 1.45; color: #1F3A40">Until you turn it on in Settings, your journal stays on this device only. It won&rsquo;t sync or back up, and can&rsquo;t be recovered if this device is lost.</span></span></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <a href="#settings" style="box-sizing: border-box; width: 100%; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #1B6B61; color: #FFFFFF; font-size: 18px; font-weight: 700">Open Settings</a>
+        <a href="NotebooksPad.dc.html" style="box-sizing: border-box; width: 100%; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 1.5px solid #1F3A40; color: #1F3A40; font-size: 17px; font-weight: 700">Continue on this device only</a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { window.__screen = this; return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manage calendars</title>
+<script src="../bridge.js"></script>
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 56px 16px 28px; display: flex; flex-direction: column; gap: 20px">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+    <a href="SettingsPhone.dc.html" aria-label="Back to settings" style="min-width: 44px; height: 44px; display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 16px; color: #1B6B61">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      Settings
+    </a>
+    <div style="font-weight: 700; font-size: 17px">Manage</div>
+    <button data-proto-dead="true" aria-label="Add account" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1B6B61; cursor: pointer; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 700; color: #546A6F; padding: 0 4px; letter-spacing: 0.04em; text-transform: uppercase">Accounts</div>
+    <div style="background: #FFFCF4; border-radius: 16px; display: flex; flex-direction: column">
+      <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px 16px; border-bottom: 1px solid #E6DAC6">
+          <div style="width: 6px; align-self: stretch; margin: 8px 0; border-radius: 3px; background: {{ a.bar }}"></div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+            <div style="font-weight: 700; font-size: 16px">{{ a.title }}</div>
+            <div style="font-size: 13px; color: #546A6F">{{ a.sub }}</div>
+          </div>
+          <button role="switch" aria-checked="{{ a.on }}" aria-label="{{ a.label }}" onClick="{{ a.toggle }}" style="width: 52px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center">
+            <span style="width: 52px; height: 32px; border-radius: 16px; background: {{ a.track }}; position: relative; display: block">
+              <span style="position: absolute; top: 3px; left: {{ a.knob }}px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; display: block"></span>
+            </span>
+          </button>
+        </div>
+      </sc-for>
+      <button data-proto-dead="true" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border: 0; background: transparent; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 700; color: #1B6B61; text-align: left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        Add another account
+      </button>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 700; color: #546A6F; padding: 0 4px; letter-spacing: 0.04em; text-transform: uppercase">Tasks</div>
+    <div style="background: #FFFCF4; border-radius: 16px; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px 16px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <div style="font-weight: 700; font-size: 16px">Show tasks and reminders</div>
+        <div style="font-size: 13px; color: #546A6F">Appear alongside events in Calendar</div>
+      </div>
+      <button role="switch" aria-checked="{{ tasksOn }}" aria-label="Show tasks and reminders" onClick="{{ toggleTasks }}" style="width: 52px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center">
+        <span style="width: 52px; height: 32px; border-radius: 16px; background: {{ tasksTrack }}; position: relative; display: block">
+          <span style="position: absolute; top: 3px; left: {{ tasksKnob }}px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; display: block"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div style="font-size: 13px; line-height: 1.4; color: #546A6F; padding: 0 4px">Dayli only reads from these accounts. Events are never created or changed here.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { personal: true, work: true, tasks: true };
+  renderVals() { window.__screen = this;
+    const mk = (key, title, sub, bar) => {
+      const on = this.state[key];
+      return {
+        title, sub, bar, on,
+        label: 'Sync ' + title,
+        track: on ? '#1B6B61' : '#8A7F69',
+        knob: on ? 23 : 3,
+        toggle: () => this.setState({ [key]: !on })
+      };
+    };
+    const t = this.state.tasks;
+    return {
+      accounts: [
+        mk('personal', 'Personal', 'iCloud', '#1B6B61'),
+        mk('work', 'Work', 'Outlook', '#F58A3C')
+      ],
+      tasksOn: t,
+      tasksTrack: t ? '#1B6B61' : '#8A7F69',
+      tasksKnob: t ? 23 : 3,
+      toggleTasks: () => this.setState({ tasks: !t })
+    };
+  }
+}
+</script>
+</body>
+</html>

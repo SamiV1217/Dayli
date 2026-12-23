@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a song on iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Dancing+Script:wght@600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 32px 48px 28px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 56px; flex: none"><div style="display: flex; align-items: center; min-width: 48px"><a href="BestOfAddPad.dc.html" aria-label="Back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg></a></div><div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 40px; text-align: center">Add a song</div><div style="display: flex; align-items: center; justify-content: flex-end; min-width: 48px"><a href="BestOfPad.dc.html" aria-label="Add to Best of" style="width: 48px; height: 48px; border-radius: 24px; background: #1B6B61; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a></div></div><div style="flex: 1; min-height: 0; display: flex; gap: 28px"><div style="width: 520px; flex: none; display: flex; flex-direction: column; gap: 12px"><label style="position: relative; display: block; flex: none"><span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #546A6F; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"></path></svg></span><input type="search" aria-label="Search Spotify" value="late october" style="width: 100%; box-sizing: border-box; height: 52px; padding: 0 14px 0 44px; border: 1.5px solid #8A7F69; border-radius: 14px; background: #FFFCF4; font-family: inherit; font-size: 17px; color: #1F3A40"></label><div style="font-size: 14px; color: #546A6F; flex: none">Songs come from your connected Spotify account. Connect it in Settings.</div><div role="radiogroup" aria-label="Results" style="display: flex; flex-direction: column; gap: 8px; flex: none"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><button role="radio" aria-checked="{{ r.on }}" aria-label="{{ r.aria }}" onClick="{{ r.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; box-sizing: border-box; padding: 6px 14px; border: {{ r.border }}; border-radius: 16px; background: #FFFCF4; cursor: pointer; text-align: left; font-family: inherit; color: #1F3A40; width: 100%"><span aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 12px; background: {{ r.grad }}; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 11-6 0 3 3 0 016 0zM19 16a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 17px">{{ r.a }}</span><span style="font-size: 14px; color: #546A6F">{{ r.b }}</span></span><span style="font-size: 13px; font-weight: 600; color: #546A6F; flex: none">{{ r.c }}</span><span style="visibility: {{ r.mark }}; color: #1B6B61; display: flex; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></button></sc-for></div></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px"><div style="flex: 1"></div><textarea aria-label="Caption" placeholder="Why this one?" style="box-sizing: border-box; width: 100%; height: 84px; flex: none; border: 1.5px dashed #8A7F69; border-radius: 14px; background: #FFFCF4; padding: 10px 14px; font-family: Caveat, cursive; font-weight: 600; font-size: 26px; color: #1F3A40; resize: none"></textarea><a href="BestOfPad.dc.html" style="height: 52px; border-radius: 14px; background: #1B6B61; color: #FFFFFF; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex: none">Add song</a></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  state = { sel: 0 };
+  renderVals() {
+    const data = [["Late October", "The Paper Lanterns", "3:42", "linear-gradient(135deg, #5FB8A8, #F58A3C)"], ["Late October (Acoustic)", "The Paper Lanterns", "3:58", "linear-gradient(135deg, #6C7FA3, #F6C56F)"], ["October Light", "Hollis Lane", "4:10", "linear-gradient(135deg, #F2B8C6, #BBA6EE)"], ["Late Octobers", "Marlow and Finch", "2:57", "linear-gradient(135deg, #D7E27A, #1B6B61)"]];
+    return { rows: data.map((r, i) => ({ a: r[0], b: r[1], c: r[2], grad: r[3], on: this.state.sel === i,
+      border: this.state.sel === i ? '3px solid #1F3A40' : '3px solid transparent', mark: this.state.sel === i ? 'visible' : 'hidden',
+      aria: r[0] + ', ' + r[1], pick: () => this.setState({ sel: i }) })) };
+  }
+}
+</script>
+</body>
+</html>

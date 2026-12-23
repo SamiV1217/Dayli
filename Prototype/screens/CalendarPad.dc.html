@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calendar on iPad</title>
+<script src="../bridge.js"></script>
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B6B61}a:hover{color:#124A43}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 36px 48px 32px; display: flex; flex-direction: column; gap: 24px">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 56px">
+    <a href="MenuPad.dc.html" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #1F3A40">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </a>
+    <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 44px">Calendar</div>
+    <button data-proto-dead="true" aria-label="Sync calendars now" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1B6B61; cursor: pointer; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4.5L4 9M4 5v4h4M4 13a8 8 0 0014 4.5l2-2.5M20 19v-4h-4"></path></svg>
+    </button>
+  </div>
+
+  <div style="flex: 1; display: flex; gap: 40px; min-height: 0">
+    <div style="width: 480px; flex: none; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFCF4; border-radius: 24px; padding: 12px 16px 16px; box-shadow: 0 1px 0 #E6DAC6, 0 10px 24px rgba(31,58,64,0.08)">
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 52px">
+          <button data-proto-dead="true" aria-label="Previous month" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1F3A40; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div style="font-weight: 700; font-size: 20px">October 2026</div>
+          <button data-proto-dead="true" aria-label="Next month" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1F3A40; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 14px; font-weight: 700; color: #546A6F; height: 28px; align-items: center">
+          <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+            <button onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" style="height: 60px; padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px">
+              <div style="width: 46px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.n }}</div>
+              <div style="width: 6px; height: 6px; border-radius: 3px; background: {{ d.dot }}"></div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="font-size: 15px; line-height: 1.45; color: #546A6F; padding: 0 6px">Dayli shows events from your calendar apps. Add or edit them there. Choose which calendars to show in <a href="SettingsPad.dc.html" style="font-weight: 700">Settings</a>.</div>
+    </div>
+
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 40px; line-height: 1.1">{{ dayTitle }}</div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{ events }}" as="e" hint-placeholder-count="4">
+          <a href="EventPad.dc.html" style="display: flex; align-items: stretch; height: 80px; border-radius: 16px; background: #FFFCF4; overflow: hidden; box-shadow: 0 1px 0 #E6DAC6">
+            <div style="width: 8px; background: {{ e.bar }}"></div>
+            <div style="width: 100px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px">{{ e.time }}</div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+              <div style="font-weight: 700; font-size: 19px">{{ e.title }}</div>
+              <div style="font-size: 15px; color: #546A6F">{{ e.place }} · {{ e.source }}</div>
+            </div>
+          </a>
+        </sc-for>
+        <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="height: 80px; border-radius: 16px; border: 1.5px dashed #8A7F69; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #546A6F">Nothing on this day</div></sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:820}}">
+class Component extends DCLogic {
+  state = { sel: 19 };
+  renderVals() { window.__screen = this;
+    const data = {
+      6: [['10:00', 'Dentist', 'Dr. Okafor', 'Personal', '#1B6B61']],
+      12: [['11:00', 'Brunch with family', 'Maple House', 'Personal', '#1B6B61']],
+      19: [['9:00', 'Team stand-up', 'Video call', 'Work', '#F58A3C'], ['12:30', 'Lunch with Ana', 'Caf\u00e9 Lumen', 'Personal', '#1B6B61'], ['15:00', 'Design review', 'Room 4B', 'Work', '#F58A3C'], ['18:30', 'Yoga', 'Studio North', 'Personal', '#1B6B61']],
+      22: [['9:00', 'Team stand-up', 'Video call', 'Work', '#F58A3C'], ['14:00', 'Planning', 'Room 2A', 'Work', '#F58A3C']],
+      27: [['16:30', 'Car service', 'Northside Garage', 'Personal', '#1B6B61']]
+    };
+    const wk = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const sel = this.state.sel;
+    const days = [];
+    for (let i = 0; i < 35; i++) {
+      const n = i - 3;
+      if (n < 1 || n > 31) { days.push({ n: '', bg: 'transparent', fg: '#1F3A40', dot: 'transparent', label: '', on: false, pick: () => {} }); continue; }
+      const on = n === sel;
+      days.push({
+        n, on,
+        label: wk[new Date(2026, 9, n).getDay()] + ', October ' + n,
+        bg: on ? '#1F3A40' : 'transparent',
+        fg: on ? '#FDF9EF' : '#1F3A40',
+        dot: data[n] ? (on ? '#F58A3C' : '#B4501A') : 'transparent',
+        pick: () => this.setState({ sel: n })
+      });
+    }
+    const list = (data[sel] || []).map((e) => ({ time: e[0], title: e[1], place: e[2], source: e[3], bar: e[4] }));
+    return {
+      days, events: list, none: list.length === 0,
+      dayTitle: wk[new Date(2026, 9, sel).getDay()] + ', October ' + sel
+    };
+  }
+}
+</script>
+
+
+<x-dc>
+<helmet>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B6B61}a:hover{color:#124A43}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 36px 48px 32px; display: flex; flex-direction: column; gap: 24px">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 56px">
+    <a href="MenuPad.dc.html" aria-label="Open menu" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #1F3A40">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </a>
+    <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 44px">Calendar</div>
+    <button data-proto-dead="true" aria-label="Sync calendars now" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1B6B61; cursor: pointer; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4.5L4 9M4 5v4h4M4 13a8 8 0 0014 4.5l2-2.5M20 19v-4h-4"></path></svg>
+    </button>
+  </div>
+
+  <div style="flex: 1; display: flex; gap: 40px; min-height: 0">
+    <div style="width: 480px; flex: none; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFCF4; border-radius: 24px; padding: 12px 16px 16px; box-shadow: 0 1px 0 #E6DAC6, 0 10px 24px rgba(31,58,64,0.08)">
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 52px">
+          <button data-proto-dead="true" aria-label="Previous month" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1F3A40; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div style="font-weight: 700; font-size: 20px">October 2026</div>
+          <button data-proto-dead="true" aria-label="Next month" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1F3A40; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 14px; font-weight: 700; color: #546A6F; height: 28px; align-items: center">
+          <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+            <button onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" style="height: 60px; padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px">
+              <div style="width: 46px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.n }}</div>
+              <div style="width: 6px; height: 6px; border-radius: 3px; background: {{ d.dot }}"></div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="font-size: 15px; line-height: 1.45; color: #546A6F; padding: 0 6px">Dayli shows events from your calendar apps. Add or edit them there. Choose which calendars to show in <a href="SettingsPad.dc.html" style="font-weight: 700">Settings</a>.</div>
+    </div>
+
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 40px; line-height: 1.1">{{ dayTitle }}</div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{ events }}" as="e" hint-placeholder-count="4">
+          <a href="EventPad.dc.html" style="display: flex; align-items: stretch; height: 80px; border-radius: 16px; background: #FFFCF4; overflow: hidden; box-shadow: 0 1px 0 #E6DAC6">
+            <div style="width: 8px; background: {{ e.bar }}"></div>
+            <div style="width: 100px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px">{{ e.time }}</div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+              <div style="font-weight: 700; font-size: 19px">{{ e.title }}</div>
+              <div style="font-size: 15px; color: #546A6F">{{ e.place }} · {{ e.source }}</div>
+            </div>
+          </a>
+        </sc-for>
+        <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="height: 80px; border-radius: 16px; border: 1.5px dashed #8A7F69; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #546A6F">Nothing on this day</div></sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const withEvents = [6, 12, 19, 22, 27];
+    const days = [];
+    for (let i = 0; i < 35; i++) {
+      const n = i - 3;
+      if (n < 1 || n > 31) { days.push({ n: '', bg: 'transparent', fg: '#1F3A40', dot: 'transparent' }); continue; }
+      const sel = n === 19;
+      days.push({
+        n,
+        bg: sel ? '#1F3A40' : 'transparent',
+        fg: sel ? '#FDF9EF' : '#1F3A40',
+        dot: withEvents.indexOf(n) >= 0 ? (sel ? '#F58A3C' : '#B4501A') : 'transparent'
+      });
+    }
+    const events = [
+      { time: '9:00', title: 'Team stand-up', place: 'Video call', source: 'Work', bar: '#F58A3C' },
+      { time: '12:30', title: 'Lunch with Ana', place: 'Café Lumen', source: 'Personal', bar: '#1B6B61' },
+      { time: '15:00', title: 'Design review', place: 'Room 4B', source: 'Work', bar: '#F58A3C' },
+      { time: '18:30', title: 'Yoga', place: 'Studio North', source: 'Personal', bar: '#1B6B61' }
+    ];
+    return { days, events };
+  }
+}
+</script>
+</body>
+</html>

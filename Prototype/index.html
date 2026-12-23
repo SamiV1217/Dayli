@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayli prototype</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<aside>
+  <h1>Dayli</h1>
+  <div class="segmented" role="group" aria-label="Device">
+    <button data-device="phone">iPhone</button>
+    <button data-device="pad">iPad</button>
+  </div>
+  <div class="row">
+    <button id="back">Back</button>
+    <button id="restart">Start over</button>
+  </div>
+  <label class="check"><input type="checkbox" id="hints"> Outline what you can tap</label>
+  <nav id="list" aria-label="All screens"></nav>
+</aside>
+<main id="stage">
+  <div id="device"><div id="glass"><div id="strip" role="group" aria-label="Pages in this month" hidden></div><div id="chipmenu" hidden><button>Remove page</button></div></div></div>
+  <div id="toast" role="status"></div>
+</main>
+<script src="screens.js"></script>
+<script src="app/model.js"></script>
+<script src="app/money.js"></script>
+<script src="flow.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>

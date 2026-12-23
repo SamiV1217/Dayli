@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit bill on iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3A40;text-decoration:none}
+input::placeholder{color:#6B6552;opacity:1}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; background: #F9F4EA; font-family: Quicksand, system-ui, sans-serif; color: #1F3A40; padding: 32px 48px 28px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 56px; flex: none">
+  <a href="Finances.dc.html" aria-label="Discard changes" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></a>
+  <div style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 44px">Edit bill</div>
+  <sc-if value="{{ notOnce }}" hint-placeholder-val="{{ true }}"><button onClick="{{ askScope }}" aria-label="Save bill" aria-haspopup="dialog" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #1B6B61; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></sc-if><sc-if value="{{ isOnce }}" hint-placeholder-val="{{ false }}"><a href="Finances.dc.html" aria-label="Save bill" style="width: 48px; height: 48px; border-radius: 24px; background: #1B6B61; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></a></sc-if>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 40px">
+    <div style="width: 420px; flex: none; display: flex; flex-direction: column; gap: 18px"><div style="display: flex; flex-direction: column; gap: 6px"><label for="bname" style="font-size: 15px; font-weight: 700">Name</label><input id="bname" type="text" value="Phone" placeholder="Rent, phone, insurance" style="height: 56px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #8A7F69; border-radius: 12px; background: #FFFCF4; font-family: inherit; font-size: 18px; color: #1F3A40"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><label for="bcost" style="font-size: 15px; font-weight: 700">Cost</label><input id="bcost" type="text" inputmode="decimal" value="$44.38" placeholder="$0.00" style="height: 56px; box-sizing: border-box; padding: 0 14px; border: 1.5px solid #8A7F69; border-radius: 12px; background: #FFFCF4; font-family: inherit; font-size: 18px; color: #1F3A40"></div>
+      <div style="flex: 1"></div><sc-if value="{{ notOnce }}" hint-placeholder-val="{{ true }}"><a href="Finances.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; color: #A83A2A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>Stop this bill after October</a></sc-if></div>
+    <div style="flex: 1; min-width: 0; overflow-y: auto; background: #FFFCF4; border-radius: 24px; box-shadow: 0 1px 0 #E6DAC6, 0 10px 24px rgba(31,58,64,0.08); padding: 24px 32px"><div role="radiogroup" aria-labelledby="rlabel" style="display: flex; flex-direction: column; gap: 8px">
+        <div id="rlabel" style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 30px; line-height: 1.1">Repeats</div>
+        <button role="radio" aria-checked="{{ onceOn }}" onClick="{{ oncePick }}" style="width: 100%; min-height: 56px; box-sizing: border-box; text-align: left; font-family: inherit; color: #1F3A40; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: {{ onceBorder }}; background: {{ onceBg }}">
+          <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 12px; box-sizing: border-box; border: 2px solid #1F3A40; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{ onceDot }}; display: block"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">One time</span><span style="font-size: 14px; color: #546A6F; line-height: 1.35">Only in October. It won&rsquo;t carry into other months.</span></span></button>
+        <button role="radio" aria-checked="{{ everyOn }}" onClick="{{ everyPick }}" style="width: 100%; min-height: 56px; box-sizing: border-box; text-align: left; font-family: inherit; color: #1F3A40; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: {{ everyBorder }}; background: {{ everyBg }}">
+          <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 12px; box-sizing: border-box; border: 2px solid #1F3A40; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{ everyDot }}; display: block"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">Every month</span><span style="font-size: 14px; color: #546A6F; line-height: 1.35">Rent, phone, subscriptions.</span></span></button>
+        <button role="radio" aria-checked="{{ nOn }}" onClick="{{ nPick }}" style="width: 100%; min-height: 56px; box-sizing: border-box; text-align: left; font-family: inherit; color: #1F3A40; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: {{ nBorder }}; background: {{ nBg }}">
+          <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 12px; box-sizing: border-box; border: 2px solid #1F3A40; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{ nDot }}; display: block"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">Every few months</span><span style="font-size: 14px; color: #546A6F; line-height: 1.35">Pick how many months between bills.</span></span></button>
+        <sc-if value="{{ isN }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 16px; border-radius: 14px; background: #FFFCF4; min-height: 56px">
+            <span id="nlabel" style="font-weight: 700; font-size: 17px">{{ nText }}</span>
+            <span style="display: flex; align-items: center"><button onClick="{{ nDec }}" aria-label="Fewer months between bills" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1F3A40; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button onClick="{{ nInc }}" aria-label="More months between bills" style="width: 48px; height: 48px; border: 0; background: transparent; color: #1B6B61; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></span>
+          </div>
+        </sc-if>
+        <button role="radio" aria-checked="{{ mOn }}" onClick="{{ mPick }}" style="width: 100%; min-height: 56px; box-sizing: border-box; text-align: left; font-family: inherit; color: #1F3A40; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: {{ mBorder }}; background: {{ mBg }}">
+          <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 12px; box-sizing: border-box; border: 2px solid #1F3A40; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{ mDot }}; display: block"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">Specific months</span><span style="font-size: 14px; color: #546A6F; line-height: 1.35">Pick the months it is due. Yearly bills are every 12 months.</span></span></button>
+        <sc-if value="{{ isM }}" hint-placeholder-val="{{ false }}">
+          <div role="group" aria-label="Months this bill is due" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 4px 0">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="12">
+              <button role="checkbox" aria-checked="{{ c.on }}" aria-label="{{ c.full }}" onClick="{{ c.toggle }}" style="height: 48px; border-radius: 12px; border: 1.5px solid #1F3A40; background: {{ c.bg }}; color: {{ c.fg }}; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px">{{ c.short }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div aria-live="polite" style="padding: 10px 14px; border-radius: 12px; background: #DCEFEA; font-size: 15px; line-height: 1.4"><span style="font-weight: 700">Next due:</span> {{ summary }}</div>
+        <sc-if value="{{ notOnce }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; color: #546A6F; line-height: 1.4">Bills are set up once and carry into every notebook, including next year.</div></sc-if><sc-if value="{{ isOnce }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #546A6F; line-height: 1.4">A one-time bill stays in October only. It isn&rsquo;t copied into other months.</div></sc-if>
+      </div></div>
+  </div>
+<sc-if value="{{ prompt }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(31,58,64,0.5); display: flex; align-items: center; justify-content: center; padding: 0">
+  <div role="dialog" aria-modal="true" aria-labelledby="stitle" style="width: 460px; max-width: 100%; box-sizing: border-box; background: #FFFCF4; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgba(31,58,64,0.3)">
+    <div id="stitle" style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 32px; line-height: 1.1">Apply this change to&hellip;</div>
+    <div style="font-size: 14px; line-height: 1.4; color: #546A6F">You changed the cost and when this bill repeats.</div>
+    <div role="radiogroup" aria-label="How far the change reaches" style="display: flex; flex-direction: column; gap: 8px">
+      <button role="radio" aria-checked="{{ fromOn }}" onClick="{{ fromPick }}" style="width: 100%; min-height: 64px; box-sizing: border-box; text-align: left; font-family: inherit; color: #1F3A40; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: {{ fromBorder }}; background: {{ fromBg }}">
+            <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 12px; box-sizing: border-box; border: 2px solid #1F3A40; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{ fromDot }}; display: block"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 16px">This month and later</span><span style="font-size: 13.5px; color: #546A6F; line-height: 1.35">October and every month after. Earlier months stay as they are.</span></span></button>
+      <button role="radio" aria-checked="{{ allOn }}" onClick="{{ allPick }}" style="width: 100%; min-height: 64px; box-sizing: border-box; text-align: left; font-family: inherit; color: #1F3A40; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: {{ allBorder }}; background: {{ allBg }}">
+            <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 12px; box-sizing: border-box; border: 2px solid #1F3A40; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{ allDot }}; display: block"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 16px">All months</span><span style="font-size: 13.5px; color: #546A6F; line-height: 1.35">Every month this bill appears in, past and future.</span></span></button>
+    </div>
+    <div style="font-size: 13px; line-height: 1.4; color: #546A6F">Months you edited by hand keep your edits. Changing when a bill repeats never rewrites past months.</div>
+    <div style="display: flex; gap: 10px; margin-top: 4px">
+      <button onClick="{{ cancelScope }}" style="flex: 1; height: 52px; border: 1.5px solid #8A7F69; border-radius: 14px; background: transparent; color: #1F3A40; font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer">Cancel</button>
+      <a href="Finances.dc.html" style="flex: 1; height: 52px; border-radius: 14px; background: #1B6B61; color: #FFFFFF; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center">Apply</a>
+    </div>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  state = { mode: 'every', n: 3, months: [9], prompt: false, scope: 'from' };
+  renderVals() {
+    const s = this.state;
+    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const set = (o) => this.setState(o);
+    const radio = (on) => ({ Bg: on ? '#DCEFEA' : '#FFFCF4', Border: on ? '2px solid #1B6B61' : '2px solid transparent', Dot: on ? '#1B6B61' : 'transparent' });
+    const out = {};
+    [['once', s.mode === 'once', () => set({ mode: 'once' })], ['every', s.mode === 'every', () => set({ mode: 'every' })], ['n', s.mode === 'n', () => set({ mode: 'n' })], ['m', s.mode === 'months', () => set({ mode: 'months' })], ['from', s.scope === 'from', () => set({ scope: 'from' })], ['all', s.scope === 'all', () => set({ scope: 'all' })]].forEach((r) => {
+      const st = radio(r[1]);
+      out[r[0] + 'On'] = r[1]; out[r[0] + 'Pick'] = r[2];
+      out[r[0] + 'Bg'] = st.Bg; out[r[0] + 'Border'] = st.Border; out[r[0] + 'Dot'] = st.Dot;
+    });
+    const due = (off) => (s.mode === 'once' ? off === 0 : s.mode === 'every' ? true : s.mode === 'n' ? off % s.n === 0 : s.months.indexOf((9 + off) % 12) >= 0);
+    const found = [];
+    for (let off = 0; off < 48 && found.length < 4; off++) {
+      if (due(off)) { const m = (9 + off) % 12; const y = 2026 + Math.floor((9 + off) / 12); found.push(MON[m].slice(0, 3) + ' ' + y); }
+    }
+    const summary = found.length ? found.join(', ') : 'Pick at least one month';
+    const nText = s.n === 1 ? 'Every month' : s.n === 12 ? 'Every 12 months (yearly)' : 'Every ' + s.n + ' months';
+    const chips = MON.map((m, i) => { const on = s.months.indexOf(i) >= 0; return {
+      short: m.slice(0, 3), full: m, on, bg: on ? '#1B6B61' : '#FFFCF4', fg: on ? '#FFFFFF' : '#1F3A40',
+      toggle: () => set({ months: on ? s.months.filter((x) => x !== i) : s.months.concat([i]) })
+    }; });
+    return Object.assign(out, {
+      isOnce: s.mode === 'once', notOnce: s.mode !== 'once', isN: s.mode === 'n', isM: s.mode === 'months', prompt: s.prompt, nText, summary, chips,
+      nDec: () => set({ n: Math.max(1, s.n - 1) }), nInc: () => set({ n: Math.min(12, s.n + 1) }),
+      askScope: () => set({ prompt: true }), cancelScope: () => set({ prompt: false })
+    });
+  }
+}
+</script>
+</body>
+</html>
