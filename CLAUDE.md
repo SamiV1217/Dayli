@@ -258,7 +258,19 @@ versions SignInPad / SignInNoICloudPad.
   the next-period estimate, drawn as dashed "Expected" days; nothing derived
   is stored. `DuplicateResolver` keeps one mark per day. Flow colors are named
   in the key and show digits with "Show numbers on colors".
-- [ ] Remaining pages (cover, workouts, schedule,
+- [x] Cover page (month): the month's name (no year) on colored paper that
+  fills the screen, with the person's drawing over it. The title is typed
+  (blank = month name, three letterings) or drawn ("Draw it" prints nothing).
+  Title, guide and strokes are placed against one 358×676 page centered on the
+  screen (`CoverLayout`), so art lines up on iPhone and iPad; strokes may run
+  past that page, and ones far out to the side are cut off on a narrower
+  screen. The only way in is the edit (pencil) button: `CoverEditorSheet`
+  (draft, full screen) shows the cover in its on-screen shape, with Draw and
+  Details: paper (default the notebook's), lettering and a trace guide that
+  never shows on the cover, all in `CoverPageSettings` in `Page.payload`. The
+  drawing is an asset whose ID is derived from notebook and month
+  (`AssetIDs.coverDrawingID`), so duplicate or re-added Cover pages share it.
+- [ ] Remaining pages (workouts, schedule,
   best of, birthdays), Settings with sync
   status and "Delete all my data", Edit moods (uses `MoodRecolor`), trends,
   Manage calendars.

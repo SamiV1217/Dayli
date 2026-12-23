@@ -54,7 +54,7 @@ struct MonthView: View {
                 .tabViewStyle(.page(indexDisplayMode: .never))
             }
         }
-        .dayliBackground()
+        .background(backdrop(current).ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if !pages.isEmpty { pageStrip(current: current) }
         }
@@ -81,6 +81,15 @@ struct MonthView: View {
     /// The Cover fills the whole screen, so the bar loses its color there.
     private func showsCover(_ current: UUID?) -> Bool {
         pages.first { $0.id == current }?.kind == .cover
+    }
+
+    /// What's behind the page. On the Cover it's the cover's paper, so the
+    /// paper also runs up under the bar to the top of the screen.
+    private func backdrop(_ current: UUID?) -> Color {
+        guard showsCover(current), let cover = pages.first(where: { $0.id == current }) else {
+            return DayliColor.background
+        }
+        return Color(hex: cover.coverSettings.paperHex ?? notebook.paperHex)
     }
 
     // MARK: Toolbar
@@ -151,6 +160,8 @@ struct MonthView: View {
             }
         }
         .background(DayliColor.background.shadow(color: DayliColor.sand, radius: 0, x: 0, y: -1))
+        // And down to the screen's edge, past the home indicator.
+        .background(DayliColor.background.ignoresSafeArea(edges: .bottom))
     }
 
     private func chip(for page: Page, isCurrent: Bool) -> some View {
